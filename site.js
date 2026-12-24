@@ -12,6 +12,8 @@
     const w = ok && b.querySelector('[data-done]'); if (w && !b.classList.contains('done')) { const was = w.textContent; w.textContent = w.dataset.done; b.classList.add('done'); setTimeout(() => { w.textContent = was; b.classList.remove('done'); }, 2200); }
   };
 
+  if (!$('video')) return; /* the guide pages need no more than copying */
+
   /* film: nothing is downloaded until someone presses play. The smaller, newer format first; every browser plays the second */
   const film = $('video'), screen = $('.screen');
   const play = () => {
