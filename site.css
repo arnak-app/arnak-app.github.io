@@ -158,3 +158,4 @@ footer a{white-space:nowrap}
 .gx{padding:12px 0;font-weight:600;color:var(--ink)}.gx:hover,.gx[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#ae3ef6;text-decoration-thickness:2px}.allg{justify-self:start;margin:8px 0}
 @media(max-width:699px){.allg{justify-self:stretch;text-align:center}}@media(max-width:359px){.nav{gap:9px;font-size:14.5px}.nav .lang{gap:9px}}
 .nav>*{flex:none}@media(max-width:699px){.nav .lang [aria-current]{display:none}}
+@media(max-width:699px){.guides footer.r span{display:none}}
