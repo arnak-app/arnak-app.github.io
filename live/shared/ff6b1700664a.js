@@ -18,6 +18,8 @@
   ];
   /* pages this owner doesn't have at all (ARNAK_ME.removedPages): no menu, setting or link offers them, on any device and after a reset */
   const gone = (window.ARNAK_ME || {}).removedPages; if (Array.isArray(gone)) for (let i = LIST.length - 1; i >= 0; i--) if (LIST[i].id !== HOME && gone.includes(LIST[i].id)) LIST.splice(i, 1);
+  /* the map can only show places it knows (ARNAK_ME.places). Without any it would be an empty globe, so no menu offers it until the first one is added */
+  if (!Object.keys(((window.ARNAK_ME || {}).places || {}).P || {}).length) { const i = LIST.findIndex((m) => m.id === 'globe'); if (i >= 0) LIST.splice(i, 1); }
   /* pages of the owner's own (ARNAK_ME.pages), filled by personal/extra.js */
   for (const p of (Array.isArray((window.ARNAK_ME || {}).pages) ? window.ARNAK_ME.pages : [])) if (p && /^my-[a-z0-9-]+$/.test(p.id) && !LIST.some((m) => m.id === p.id)) LIST.push({ icon: '<circle cx="12" cy="12" r="8.5"></circle>', group: 'main', phone: 'more', needs: [], ...p, name: String(p.name || p.id), own: true });
   const by = new Map(LIST.map((m) => [m.id, m])), arr = (x) => (Array.isArray(x) ? x : []), uniq = (a) => [...new Set(a)];

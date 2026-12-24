@@ -3,7 +3,7 @@
    No figure is worked out here: book, returns and funds come from mnBookView (core/book-data.js). A period without a return says so and names what is missing; it is never filled with a shorter one. */
 (function () {
   'use strict';
-  const M = window.MN, el = M.el, T = window.ArnakText, C = window.ArnakSettings, MQ = matchMedia('(max-width:640px)'), OWN = '#c77dff', COL = ['#EE5F1E', '#5B8DEF', '#B8892B', '#9B72E6', '#2A9FB8'], GREY = '#5A5C63';
+  const M = window.MN, el = M.el, T = window.ArnakText, C = window.ArnakSettings, MQ = matchMedia('(max-width:640px)'), OWN = '#EE5F1E', COL = ['#EE5F1E', '#5B8DEF', '#B8892B', '#9B72E6', '#2A9FB8'], GREY = '#5A5C63';
   const add = (p, ...k) => { p.append(...k.filter((x) => x != null && x !== false)); return p; }, iso = (s) => '\u2066' + s + '\u2069', fsi = (s) => '\u2068' + s + '\u2069', num = (v, d) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), zero = (v, d) => !/[1-9]/.test(num(v, d));
   const btn = (c, x, f) => { const b = el('button', c, x); b.type = 'button'; if (f) b.onclick = f; return b; }, warn = (x) => add(el('span', 'pb-warn'), Object.assign(el('i', '', '!'), { ariaHidden: 'true' }), x), cl = (v) => (v == null || Math.abs(v) < 5e-5 ? '' : v > 0 ? 'up' : 'dn');
   const both = (a, b) => (a == null || b == null ? null : a + b);
@@ -214,8 +214,8 @@
     for (const [v, g] of P) { const c = el('span', 'n ' + cl(g), g != null && v / A.sum > 0.06 ? arrow(g) : ''); c.style.cssText = `flex:${v} 1 0;min-width:0`; over.append(c); }
     return add(card, add(el('div', 'pb-ahd'), el('div', 'mn-ct pb-fg', $t('common.myPortfolio')), add(el('div', 'pb-tot'), add(el('span'), $t('investments.portfolioTotal') + ' ', el('b', 'n', m(total()))), good.length ? add(el('span'), $t('investments.totalProfit') + (most ? ' (' + $t('common.partial') + ')' : '') + ' ', el('b', 'n ' + cl(gain), sm(gain) + (cost ? ' · ' + pc(gain / cost) : ''))) : null)), over, bar, add(el('div', 'mn-tbox'), table(A)));
   }
-  function computer(host, alone) {
-    const wl = alone ? null : document.getElementById('watchlist'), r = result(), good = ok(r), l = list(), miss = shown().flatMap((a) => (a.value == null ? [a.name] : a.miss)), own_ = alone ? [] : [...document.querySelectorAll('#stocks .my-card')], can = has(r), T_ = tiles(assets(true)), grid = host.classList.contains('inv-gs-wrap'), main = el('div', 'pb-main'); if (!grid) { host.replaceChildren(); if (wl) host.append(wl); host.append(main); if (T_.length) main.append(add(el('div', 'mn-tick'), ...T_.map((t) => t[1]))); }
+  function computer(host) {
+    const wl = document.getElementById('watchlist'), r = result(), good = ok(r), l = list(), miss = shown().flatMap((a) => (a.value == null ? [a.name] : a.miss)), own_ = [...document.querySelectorAll('#stocks .my-card')], can = has(r), T_ = tiles(assets(true)), grid = host.classList.contains('inv-gs-wrap'), main = el('div', 'pb-main'); if (!grid) { host.replaceChildren(); if (wl) host.append(wl); host.append(main); if (T_.length) main.append(add(el('div', 'mn-tick'), ...T_.map((t) => t[1]))); }
     const P = el('section', 'mn-card pb-pf'), t = el('div', 'pb-ttl'), box = el('div', 'mn-pl pb-ch'), name = title() + (base !== T.currency ? ' · ' + base : ''); P.id = 'pb-chart'; t.append(btn('pb-name', name, () => menu(t, [...(l.length > 1 ? [[accItems(), S.acc, setAcc]] : []), [curItems(), base, setBase, $t('returns.showIn')]])));
     const chip = good ? el('span', 'mn-chip n ' + (zero(pct(r) * 100, 1) ? 'flat' : pct(r) > 0 ? 'good' : 'bad'), (r.gain == null ? '' : sm(r.gain) + ' ') + iso('(' + pc(pct(r)) + ')') + ' · ' + ago(r)) : null, notes = add(el('div', 'pb-notes'), miss.length ? warn($t('returns.without', { x: iso([...new Set(miss)].slice(0, 2).join(', ')) + (new Set(miss).size > 2 ? ' +' + (new Set(miss).size - 2) : '') })) : null, part() ? cover() : null, good && r.exact === false ? warn($t('returns.estimated')) : null);
     P.append(add(el('div', 'pb-hd'), add(el('div', 'mn-hd pf-hd'), add(el('div', 'mn-v'), el('span', 'n', m(total(), '', 2)), chip), t), notes.children.length ? notes : null));
@@ -250,16 +250,14 @@
   /* the chart follows its card: the window, or the owner's hand on the corner */
   const sizes = new ResizeObserver((l) => { const b = l[l.length - 1].target, now = b.clientWidth + 'x' + b.clientHeight; if (!b.isConnected || !b.clientWidth || now === size) return; const first = !size; size = now; if (!first || !b.querySelector('svg')) { if (has(result())) draw(b); } });
   const home = () => { const wl = document.getElementById('watchlist'); if (host && !host.classList.contains('inv-gs-wrap') && host.contains(wl)) { const w = document.querySelector('.inv-gs [gs-id="watchlist"] .grid-stack-item-content') || document.querySelector('#stocks .mn-g.inv2'); if (w) w.prepend(wl); } if (host && !host.classList.contains('inv-gs-wrap')) { document.querySelector('#stocks .inv-main').append(...host.querySelectorAll('.my-card')); host.remove(); } const was = host; host = null; document.getElementById('stocks').classList.remove('pb-on'); if (was && was.classList.contains('inv-gs-wrap')) { was.classList.remove('pb'); if (window.mnInvGrid) window.mnInvGrid.clear(); } };
-  let slot = null; const mini = (b) => { slot = b; if (!refresh()) return; const t = el('div'); computer(t, true); const c = t.querySelector('.pb-pf'); c.id = 'my-chart'; b.replaceChildren(c); draw(c.querySelector('.pb-ch')); };
   function paint() {
-    if (slot && slot.offsetWidth) mini(slot);
     const page = document.getElementById('stocks'); if (!page) return; if (MQ.matches) { if (host) home(); page.classList.toggle('pb-on', !!refresh()); if (window.M3KIT) window.M3KIT.render(); return; } if (!refresh()) { if (host || page.classList.contains('pb-on')) home(); return; } page.classList.add('pb-on'); if (page.hidden) return;
     const G = window.mnInvGrid && window.mnInvGrid.wrap(); if (host && G && host !== G) { home(); page.classList.add('pb-on'); } if (!host) { if (G) { host = G; G.classList.add('pb'); } else { host = el('div', 'pb'); page.prepend(host); } } const box = host.querySelector('.pb-as .mn-tbox'), down = box ? box.scrollTop : 0, a = document.activeElement, k = host.contains(a) && a.dataset.k, y = page.scrollTop; computer(host); page.scrollTop = y; if (down) { const t = host.querySelector('.pb-as .mn-tbox'); if (t) t.scrollTop = down; } if (k) { const b = host.querySelector('[data-k="' + CSS.escape(k) + '"]'); if (b) b.focus({ preventScroll: true }); } sig = V; held = get('holdings');
   }
   /* only when the figures changed: a redraw under the owner's hand would close an open list */
   const maybe = () => { const v = view(); if (MQ.matches) return; if (v !== sig || get('holdings') !== held || !v || !host || !host.isConnected || !host.contains(document.getElementById('watchlist'))) paint(); };
   window.dash.onData(maybe); document.addEventListener('mn:go', () => { sig = null; requestAnimationFrame(maybe); }); MQ.addEventListener('change', () => { sig = null; paint(); }); document.addEventListener('mn:settings', (e) => { if (/^inv\./.test(e.detail) && host && !document.getElementById('stocks').hidden) { if (e.detail === 'inv.range') S.range = null; sig = null; requestAnimationFrame(maybe); } });
-  window.ArnakPortfolio = { chart: mini, on: () => !!refresh(), phone, paint, fundList, state: S, leave: () => { if (host) home(); }, keys: () => (refresh() ? tileList().map((t) => t.key) : []), rows: () => { if (!refresh()) return null; const A = assets(true); return { open: [...A.l, ...A.only, ...(zero(A.cash, 2) ? [] : [1])], closed: sold(true) }; } };
+  window.ArnakPortfolio = { on: () => !!refresh(), phone, paint, fundList, state: S, leave: () => { if (host) home(); }, keys: () => (refresh() ? tileList().map((t) => t.key) : []), rows: () => { if (!refresh()) return null; const A = assets(true); return { open: [...A.l, ...A.only, ...(zero(A.cash, 2) ? [] : [1])], closed: sold(true) }; } };
 })();
 
 ;
@@ -1163,7 +1161,9 @@
 
 ;
 /* the app's version and what changed, newest first. One entry per release */
-window.ARNAK_VERSION = { v: '2026.12.5', log: [
+window.ARNAK_VERSION = { v: '2026.12.7', log: [
+  { d: '2026-12-24', v: '2026.12.7', t: [$t('news.alertsSayNotConnected'), $t('news.onlyWhatYouHave'), $t('news.watchlistWithoutAGap')] },
+  { d: '2026-12-24', v: '2026.12.6', t: [$t('news.importBankCardBroker'), $t('news.investmentsAllAccounts'), $t('news.monthWithoutIncome'), $t('news.runsInYourSheet'), $t('news.makeItYours')] },
   { d: '2026-12-22', v: '2026.12.5', t: [$t('news.everyCardBankFundAnd'), $t('news.swipeBetweenCardsOnThe'), $t('news.fastLoadingEvenWithA'), $t('news.moreAccurateDetectionOfCard')] },
   { d: '2026-12-22', v: '2026.12.4', t: [$t('news.alertsInAWindowBy'), $t('news.dragOnTheComparisonChart'), $t('news.aMonthInProgressIs'), $t('news.accuracyFixesInCashFlow')] },
   { d: '2026-12-22', v: '2026.12.3', t: [$t('news.settingsMenuAndTabBar'), $t('news.comparisonWithTheTa125'), $t('news.hideAmountsOnThePhone')] },
@@ -1215,6 +1215,8 @@ window.ARNAK_VERSION = { v: '2026.12.5', log: [
   const A = { own: {}, wait: new Set(), busy: false, bad: false }, CELL = { near: 2, atr: 3, paused: 4, lists: 5 }, FIRST = { near: 3, atr: 1.5, lists: 'all' }, J = JSON.stringify;
   const lists = () => { const w = dash.data('watchlist'), o = []; if (w.status === 'ok') w.data.forEach((r) => { if (r && r.List && r['Google symbol'] && !o.includes(String(r.List))) o.push(String(r.List)); }); return o; };
   const alertCfg = () => { const c = window.mnWatch.cfg(); for (const k in A.own) if (!A.wait.has(k) && J(c[k]) === J(A.own[k])) delete A.own[k]; return { ...c, ...A.own }; };
+  /* can anything send them? The script says so itself, in the Health tab. An Arnak from before the first setup may have a script that doesn't report, so nothing changes there. null = not known yet */
+  const sends = () => { if (!window.ArnakFirst.on()) return true; const h = health(); return h === null || (!h.length && dash.data('health_status').status === 'loading') ? null : h.some((x) => x.key === 'alerts' && x.success); };
   const cell = (k, v) => (k === 'paused' ? (v ? 'TRUE' : 'FALSE') : k === 'lists' ? (v === 'all' ? 'all' : v.join('|') || 'none') : v);
   function setAlert(k, v) { A.own[k] = v; A.wait.add(k); sendAlerts(); if (slot) slot(); }
   async function sendAlerts() {
@@ -1256,7 +1258,8 @@ window.ARNAK_VERSION = { v: '2026.12.5', log: [
         group($t('settings.foreignIndices'), [amount('sim.fx', $t('settings.currencyConversionCost'), '%', au('fx')), amount('sim.trade', $t('settings.feePerTrade'), '$', au('trade'))]),
         group($t('settings.israeliFunds'), [amount('sim.buy', $t('settings.buyingFee'), '%', au('buy')), amount('sim.sell', $t('settings.sellingFee'), '%', au('sell'))]),
         back($t('settings.backToAutomaticValues'), $t('settings.allValuesAreAutomaticAgain'), SIM)); } },
-    alerts: { name: () => $t('settings.telegramAlerts'), live: () => dash.data('alert_cfg').status + lists(), fill(b, again) {
+    alerts: { name: () => $t('settings.telegramAlerts'), live: () => dash.data('alert_cfg').status + lists() + sends(), fill(b, again) {
+      const s = sends(); if (!s) { b.append(s === null ? empty(health() ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !health()) : group(null, [fact($t('settings.telegramAlerts'), $t('settings.notConnected'))], $t('settings.alertsNeedAScript'))); return; }
       const st = dash.data('alert_cfg').status; if (st !== 'ok') { b.append(empty(st === 'loading' ? $t('common.loading') : $t('settings.couldntReadTheAlertSettings'), st !== 'loading')); return; }
       const c = alertCfg(), names = lists(), on = !c.paused, has = (x) => c.lists === 'all' || c.lists.includes(x), hint = (t) => (s) => s.append(t);
       b.append(group(null, [flip($t('settings.sendAlerts'), null, on, (v) => { setAlert('paused', !v); again(); })], $t('settings.youGetAMessageWhen')));
@@ -1267,12 +1270,14 @@ window.ARNAK_VERSION = { v: '2026.12.5', log: [
         resetter($t('settings.resetAlertSettings'), $t('settings.alertSettingsWereReset'), () => { const q = alertCfg(); return Object.keys(FIRST).some((k) => J(q[k]) !== J(FIRST[k])); }, () => { const was = alertCfg(), ch = Object.keys(FIRST).filter((k) => J(was[k]) !== J(FIRST[k])); ch.forEach((k) => setAlert(k, FIRST[k])); return () => ch.forEach((k) => setAlert(k, was[k])); })); } },
     data: { name: () => $t('settings.dataAndMaintenance'), read: true, note: () => sick(), live: () => J(health()) + sick(), fill(b) {
       const h = health() || [], of = (k) => h.find((x) => x.key === k), last = (k) => (of(k) ? of(k).lastOk : $t('settings.noReport')), lv = (k) => (of(k) && of(k).level) || 0, c = sick(), w = dash.data('st_log'), wait = w.status === 'ok' ? w.data.filter((r) => r.Status === 'ready for approval').length : 0;
-      b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]),
-        group($t('common.lastUpdated'), [fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), fact($t('settings.backup'), last('backup'), null, lv('backup'))]),
+      /* a new owner sees only what reports in their Sheet; a line that was never set up isn't a missing report */
+      const has = (k) => !window.ArnakFirst.on() || of(k), upd = [has('quick_log') && fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), has('bank_check') && fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), (wait || has('statements')) && fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), has('backup') && fact($t('settings.backup'), last('backup'), null, lv('backup'))].filter(Boolean);
+      b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]), ...(upd.length ? [group($t('common.lastUpdated'), upd)] : []),
         group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null, window.ArnakSettingsUI.kit.answers ? window.ArnakSettingsUI.kit.answers() : null])); } },
-    health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + sick(), fill(b) {
-      const list = health(), iss = window.mnHealth.issues(); if (!list || !list.length) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
+    health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + dash.data('health_status').status + sick(), fill(b) {
+      const list = health(), iss = window.mnHealth.issues(); const none = list && !list.length && dash.data('health_status').status === 'ok'; if (!list || (!list.length && !none)) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
       if (iss.length) b.append(group($t('settings.needsAttention'), [link('issues', String(iss.length), 1)]));
+      if (none) { b.append(empty($t('settings.nothingRunsByItself'))); return; }
       b.append(group($t('settings.automaticUpdates'), list.slice().sort((a, z) => z.level - a.level).map((s) => { const t = el('div', 'st-s', s.level ? $t('settings.lastSuccess', { x: s.lastOk }) : $t('settings.updated', { x: s.lastOk })); if (s.level && s.lastTry !== s.lastOk) t.append($t('settings.lastAttempt', { x: s.lastTry })); if (s.error && s.level > 0) t.append(el('div', 'er', String(s.error).slice(0, 140))); const r = line(s.label, t, el('span', 'st-v l' + s.level, s.stateText)); r.prepend(dot(s.level)); r.classList.add('st-hl'); return r; }))); } },
     issues: { up: 'health', read: true, name: () => $t('settings.transactionsToReview'), live: () => String(sick()), fill(b) {
       const iss = window.mnHealth.issues(), K = window.M3KIT; if (!iss.length) { b.append(empty($t('settings.noTransactionsToReview'))); return; }

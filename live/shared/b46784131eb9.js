@@ -48,7 +48,7 @@
     },
   });
 
-  const HE = { quick_log: $t('health.purchaseLogging'), daily_review: $t('health.nightlyReview'), nw_snapshot: $t('health.dailyNetWorth'), bank_check: $t('health.bankCheck'), backup: $t('health.dailyBackup'), data_check: $t('health.dataCheck'), statements: $t('health.statementImport'), market: $t('health.marketPrices'), fund_prices: $t('health.ta125Price') };
+  const HE = { quick_log: $t('health.purchaseLogging'), daily_review: $t('health.nightlyReview'), nw_snapshot: $t('health.dailyNetWorth'), bank_check: $t('health.bankCheck'), backup: $t('health.dailyBackup'), data_check: $t('health.dataCheck'), statements: $t('health.statementImport'), market: $t('health.marketPrices'), fund_prices: $t('health.ta125Price'), alerts: $t('health.telegramAlerts') };
   const STATE = { ok: $t('health.ok'), running: $t('health.runningNow'), late: $t('health.didntRunOnTime'), never: $t('health.hasntReportedYet'), partial: $t('health.partlyCompleted'), unknown: $t('health.statusUnknown'), failed: $t('health.failed2'), interrupted: $t('health.interrupted') };
   const when = (t) => { if (!t) return '—'; const w = wall(t); if (w == null) return String(t); const h = (nowWall() - w) / 60; if (h < 1) return $t('health.minAgo', { x: Math.max(1, Math.round(h * 60)) }); if (h < 24) return $t('health.ago', { x: Math.round(h) }); return $t('health.ago2', { x: Math.round(h / 24) }); };
 
