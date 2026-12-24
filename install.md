@@ -18,7 +18,7 @@ No AI has done a whole setup yet, so check each step yourself.
 
 ## Without AI
 
-Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1GQNPbpuNwQxW4L_9c1hEVELrtcfgXhpyrHFU9HI44G4/copy
+Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1OSUTRgsNoKxm4wdetee1buLF1lH6pgXOYdGbZK_qV7Y/copy
 
 1. On a computer, open the Arnak link and press **Make a copy**. The app comes with the Google Sheet.
 2. In your copy, open **Extensions**, then **Apps Script**.
@@ -31,13 +31,13 @@ Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1G
 - A Google account.
 - A computer browser, once, to install. After that a computer or a phone.
 - Nothing hosted by Arnak.
-- An AI for setting it up or changing it. Not for using it.
+- An AI for setting it up, adding statements or changing it. Not for looking at it.
 
 ## Adding data after the setup
 
-- In the app: Import a CSV or Excel file from your bank, card or broker.
-- Through your AI: Give it a PDF, a scan or a photo of a bank, card or investment statement. If it can edit Google Sheets, it adds the lines straight to yours.
-- The app itself does not read PDF files. Your AI, and the company behind it, see the document. Not every bank or document will work.
+- Attach your statements: PDF, photo or Excel, up to 10 at a time. It adds the lines straight to your Google Sheet.
+- Or use a folder: Keep your statements in one Google Drive folder. It adds only what is new.
+- The app itself does not read files. Without an AI that can edit Google Sheets, a person can type balances, but not bring in statements. Your AI must be able to edit Google Sheets, and it sees the documents, as does the company behind it. Tried only with Claude and invented statements.
 
 ## What was tried without AI
 

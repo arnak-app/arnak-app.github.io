@@ -15,6 +15,11 @@
     { id: 'subs', icon: '<path d="M4 9h13l-3-3M20 15H7l3 3"></path>', name: $t('common.subscriptions'), group: 'fixed', phone: 'more', needs: ['subscriptions'], value: perMonth('subs_summary') },
     { id: 'ins', icon: '<path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"></path>', name: $t('common.insurance'), group: 'fixed', phone: 'more', needs: ['insurance'], value: perMonth('ins_summary') },
     { id: 'pension', icon: '<path d="M5 10.5 12 5l7 5.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"></path><path d="M10 20.5V15h4v5.5"></path>', name: $t('common.pension'), group: 'fixed', phone: 'more', needs: ['investments', 'pension_history'], value: (one, ils) => { const s = one('pension_sum'); return s ? ils(s.total) : ''; } },
+    /* screens that are off until the owner adds them in Explore (app/explore/) */
+    { id: 'x-household', icon: '<path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-6h4v6"></path>', name: $t('explore.household'), group: 'main', phone: 'more', glow: '124,108,240', needs: ['transactions', 'income', 'bank'], optional: true, own: true },
+    { id: 'x-goal', icon: '<circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12h.01"></path>', name: $t('explore.goal'), group: 'main', phone: 'more', glow: '61,214,140', needs: [], optional: true, own: true },
+    { id: 'x-trip', icon: '<path d="M10.5 13.5L3 11l1.500-1.500 7.500 1L16.500 6a2 2 0 0 1 3 3L15 13.500l1 7.500-1.500 1.500-2.500-7.500"></path>', name: $t('explore.trip'), group: 'main', phone: 'more', glow: '62,143,230', needs: ['transactions'], optional: true, own: true },
+    { id: 'x-loan', icon: '<path d="M4 11l8-7 8 7v9H4z"></path><path d="M9.5 16h5M12 13.5v5"></path>', name: $t('explore.loan'), group: 'main', phone: 'more', glow: '79,163,255', needs: [], optional: true, own: true },
   ];
   /* pages this owner doesn't have at all (ARNAK_ME.removedPages): no menu, setting or link offers them, on any device and after a reset */
   const gone = (window.ARNAK_ME || {}).removedPages; if (Array.isArray(gone)) for (let i = LIST.length - 1; i >= 0; i--) if (LIST[i].id !== HOME && gone.includes(LIST[i].id)) LIST.splice(i, 1);
@@ -42,6 +47,8 @@
     for (const [g, t] of [['main', $t('menu.mainMenu')], ['fixed', $t('menu.recurring')]]) { head[g] = mk('div', 'mn-sh'); head[g].textContent = t; }
     for (const m of LIST) { const b = btn[m.id] = mk('button', 'mn-nav' + (m.id === HOME ? ' on' : '')); b.type = 'button'; b.dataset.go = m.id; b.id = 'nav-' + m.id; b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.icon + '</svg>'; b.append(m.name); }
     document.head.append(css);
+    /* Explore isn't one of the pages: it can't be moved or hidden. explore.js puts it last */
+    { const b = mk('button', 'mn-nav xp-nav'); b.type = 'button'; b.dataset.go = 'explore'; b.id = 'nav-explore'; b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"></circle><path d="M15.500 8.500l-2 5-5 2 2-5z"></path></svg>'; b.append($t('explore.menu')); side.append(b); }
   }
   function apply() {
     if (!side) return; const s = state(), hid = (x) => s.desk.hidden.includes(x), cut = s.desk.order.indexOf('|'), a = s.desk.order.slice(0, cut), z = s.desk.order.slice(cut + 1);
@@ -53,7 +60,7 @@
   }
   const save = (key, v) => { ST.set('nav.' + key, v); apply(); document.dispatchEvent(new CustomEvent('mn:nav')); };
   const EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"></path><circle cx="12" cy="12" r="3"></circle><path class="sl" d="M4 20L20 4"></path></svg>';
-  window.ArnakModules = { EYE, LIST, GLOW: BLUE, MAX, MIN, HOME, resolve, state, apply, save, get: (id) => by.get(id) || {}, active: (id) => by.has(id) && !state().off.includes(id), phone: () => state().phone, onPhone: (id) => !by.has(id) || by.get(id).phone !== 'off' };
+  window.ArnakModules = { EYE, LIST, GLOW: BLUE, MAX, MIN, HOME, resolve, state, apply, save, get: (id) => by.get(id) || {}, active: (id) => id === 'explore' || (by.has(id) && !state().off.includes(id)), phone: () => state().phone, onPhone: (id) => !by.has(id) || by.get(id).phone !== 'off' };
   apply(); if (ST.ready) ST.ready.then(apply); if (ST.onChange) ST.onChange(apply);
 })();
 

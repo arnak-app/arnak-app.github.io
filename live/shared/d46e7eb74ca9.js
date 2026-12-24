@@ -1,6 +1,6 @@
 /* ---------- navigation (listener only: sets hidden and class) ---------- */
 (function () {
-  for (const m of window.ArnakModules.LIST) if (m.own) { const p = document.createElement('section'), b = document.createElement('div'); p.className = 'mn-page'; p.id = m.id; p.hidden = true; p.setAttribute('aria-label', m.name); b.className = 'my-page'; p.append(b); document.querySelector('.mn-main').append(p); }
+  for (const m of [...window.ArnakModules.LIST, { id: 'explore', name: $t('explore.menu'), own: true }]) if (m.own) { const p = document.createElement('section'), b = document.createElement('div'); p.className = 'mn-page'; p.id = m.id; p.hidden = true; p.setAttribute('aria-label', m.name); b.className = 'my-page'; p.append(b); document.querySelector('.mn-main').append(p); }
   function go(id) {
     if (!window.ArnakModules.active(id)) id = 'summary';
     document.querySelectorAll('.mn-page').forEach((s) => { s.hidden = s.id !== id; });
@@ -660,10 +660,16 @@ dash.loader('upcoming', {
   const NUM = ['quantity', 'price', 'amount', 'in', 'out', 'fee', 'tax', 'value', 'cost', 'average', 'balance'], day = (v) => String(v).replace(/,?\s+\d{1,2}:\d\d.*$/, '');
   /* the order of the date and the decimal mark, when the column itself settles them */
   function look(lines, m) { const d = cellsOf(lines, m, ['date']).map(day); m.order = R.order(d); m.mixed = !m.order && d.some((v) => /^\d{1,2}[/.\-]\d{1,2}[/.\-]\d/.test(v)) && ['DMY', 'MDY'].every((x) => d.some((v) => R.date(v) && R.date(v, x) !== R.date(v))); if (m.order === 'YMD') m.order = ''; m.decimal = R.decimal(cellsOf(lines, m, NUM)); return m; }
+  /* is this a statement at all? 'yes': its columns are known and hold days and amounts. 'maybe': nothing is known, but one column holds days and another amounts, so the owner may name them. '' = something else: a list of people, a timetable */
+  function statement(file, m) {
+    const rows = linesOf(file, m).filter((l, i) => i > m.head && !l.broken && !l.other && l.cells.filter(Boolean).length > 1), isDay = (v) => ['', 'DMY', 'MDY'].some((o) => R.date(day(v), o || undefined)), isSum = (v) => /\d/.test(v) && !isDay(v) && !/[:@]|\d-\d/.test(v) && (String(v).match(/\p{L}/gu) || []).length < 4 && ['.', ','].some((d) => R.number(v, { decimal: d }) != null);
+    if (m.kind) { const has = (fs, ok) => { const l = cellsOf(linesOf(file, m), m, fs); return !l.length || l.some(ok); }; return !rows.length || ((m.kind === 'positions' || has(['date'], isDay)) && has(m.kind === 'positions' ? ['quantity'] : ['amount', 'in', 'out', 'price', 'quantity'], isSum)) ? 'yes' : ''; }
+    const most = (i, ok) => { const l = rows.map((r) => r.cells[i]).filter(Boolean); return l.length > 0 && l.length >= rows.length / 3 && l.filter(ok).length >= l.length * 0.6; }, cols = [...Array(file.width).keys()]; return rows.length && cols.some((i) => most(i, isDay)) && cols.some((i) => most(i, isSum)) ? 'maybe' : '';
+  }
   const HASH = (s) => '#' + F.hash(String(s)), coded = (t) => Object.fromEntries(Object.entries(t || {}).map(([k, v]) => [k[0] === '#' ? k : HASH(k), v]));          // a bank's descriptions can hold names of people
   /* what is worth keeping for the next file. Account numbers of the file are kept only as a code */
   const remember = (m, name) => ({ name, kind: m.kind, header: m.header, columns: m.columns, order: m.order, decimal: m.decimal, types: m.kind === 'cash' ? coded(m.types) : { ...m.types }, amountIs: m.amountIs, account: m.account === '+' ? '' : m.account, accounts: Object.fromEntries(Object.entries(m.accounts || {}).filter(([, v]) => v !== '+').map(([k, v]) => [k[0] === '#' ? k : HASH(k), v])) });
-  const API = { FIELDS, MANY, NUM, add, list: () => ADDED.slice(), detect, guess, look, linesOf, at, cellsOf, day, typeOf, baseOf, wordOf, remember, code: HASH };
+  const API = { FIELDS, MANY, NUM, add, list: () => ADDED.slice(), detect, statement, guess, look, linesOf, at, cellsOf, day, typeOf, baseOf, wordOf, remember, code: HASH };
   if (node) module.exports = API; else root.ArnakImportFormats = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1015,13 +1021,16 @@ dash.loader('upcoming', {
 
   /* ---------- the file ---------- */
   async function open(got, name) {
-    Object.assign(S, { error: null, moved: false, decide: {}, plan: null, file: null, map: null, name: name || '', id: 'imp-' + window.$today().replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 7) });
+    Object.assign(S, { error: null, held: null, moved: false, decide: {}, plan: null, file: null, map: null, name: name || '', id: 'imp-' + window.$today().replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 7) });
     if (got.error) { S.error = { id: got.error }; S.step = 'home'; tell(); return; } S.step = 'reading'; tell();
     S.file = F.parse(got.text); if (S.file.width < 2) { S.error = { id: 'table' }; S.step = 'home'; S.file = null; tell(); return; } S.map = orders(D.detect(S.file, { saved: formats(), prefer: S.prefer, want: { bank: 'cash', investments: 'activity', retirement: 'activity' }[S.purpose] }));
+    /* a file that is something else stops here, before the Sheet is even read. Only one that could be a statement offers to name its columns */
+    if (S.purpose !== 'custom') { const is = D.statement(S.file, S.map); if (is !== 'yes') { Object.assign(S, { error: { id: 'unknown' }, step: 'home', file: null, map: null, held: is ? [got, name] : null }); tell(); return; } }
     try { S.tabs = await tabs(); } catch (e) { S.error = { id: 'read' }; S.step = 'home'; S.file = S.map = null; tell(); return; }
     const cash = S.map.kind === 'cash'; const own = B.accounts(S.tabs.Accounts || [], read()).rows.filter((a) => a.open && a.detail === (S.map.kind === 'positions' ? 'positions' : 'movements') && (a.group === 'bank') === cash); if (!own.some((a) => a.id === S.map.account)) { const g = own.filter((a) => a.group === S.purpose), e = existing(S.tabs), wait = P.waiting(B.accounts(S.tabs.Accounts || [], read()).rows, e.existing), more = cash ? own.length || wait.some((x) => x.group === 'bank') : e.ledger || wait.length; S.map.account = more ? '' : own.length === 1 ? own[0].id : g.length === 1 ? g[0].id : own.length ? '' : '+'; S.fresh = !more && !own.length; } else S.fresh = false;
     S.map.fresh[''] = { name: '', currency: '', group: cash ? 'bank' : S.purpose === 'retirement' ? 'retirement' : 'investments', method: 'average' }; S.step = 'review'; again();
   }
+  const byHand = () => { if (S.held) { S.purpose = 'custom'; return open(...S.held); } };
   /* an Excel file with several tables: the owner says which one. S.sheets: [{ name, rows, text }] */
   const sheet = (i) => { const s = S.sheets[i]; if (S.step === 'sheets' && s) return open({ text: s.text }, S.name + ' · ' + s.name); };
   const bytes = async (file) => { let b; try { b = new Uint8Array(await file.arrayBuffer()); } catch (e) { S.error = { id: 'open' }; tell(); return; } const X = window.ArnakImportExcel;
@@ -1109,7 +1118,7 @@ dash.loader('upcoming', {
   }
   const reset = () => { if (S.step === 'writing') return; Object.assign(S, { step: 'home', file: null, sheets: [], map: null, plan: null, error: null, saved: null, moved: false, prefer: null, detail: false }); tell(); };
   addEventListener('beforeunload', (e) => { if (S.step === 'writing') e.preventDefault(); });
-  window.ArnakImport = { S, impact, existing: () => existing(S.tabs || {}), pause: 1500, add: D.add, open: bytes, sheet, paste, again, remap, commit, resume, undo, reset, forget, formats, history, onChange: (f) => subs.push(f), can: () => !!window.ARNAK_ME.book && A.can('append') };
+  window.ArnakImport = { S, impact, existing: () => existing(S.tabs || {}), pause: 1500, add: D.add, open: bytes, sheet, byHand, paste, again, remap, commit, resume, undo, reset, forget, formats, history, onChange: (f) => subs.push(f), can: () => !!window.ARNAK_ME.book && A.can('append') };
 })();
 
 ;
@@ -1943,7 +1952,7 @@ window.MN = (function () {
       window.dash.onData(() => { if (box.offsetWidth) paint(c, box); }); document.addEventListener('mn:go', () => paint(c, box));
     },
     /* what fills a page listed in settings.js (pages: [{ id: 'my-…', name, icon }]): draw(box, M, data) */
-    page(id, draw) { const p = document.getElementById(id); if (!p || !/^my-/.test(id)) return; const box = p.querySelector('.my-page'); PAGES[id] = draw; const go = () => { if (!p.hidden) safe(id, () => { box.replaceChildren(); draw(box, window.MN, (x) => window.dash.data(x)); }); }; window.dash.onData(go); document.addEventListener('mn:go', go); },
+    page(id, draw) { const p = document.getElementById(id); if (!p || !/^(my-|x-|explore$)/.test(id)) return; const box = p.querySelector('.my-page'); PAGES[id] = draw; const go = () => { if (!p.hidden) safe(id, () => { box.replaceChildren(); draw(box, window.MN, (x) => window.dash.data(x)); }); }; window.dash.onData(go); document.addEventListener('mn:go', go); },
     items: (page) => (CARDS[page] || []).map((c) => ({ ...c.item })),
     /* the phone: a page of the owner's own, or own cards under a stock page */
     phone(id) {
@@ -2019,12 +2028,12 @@ window.MN = (function () {
     const x = d3.scaleLinear([1, 31], [0, w]), y = d3.scaleLinear([0, max * 1.12], [h, 4]);
     const svg = d3.select(box).append('svg').attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`).attr('role', 'img').attr('aria-label', $t('summary.incomeBuildingUpThroughThe'));
     const g = svg.append('defs').append('linearGradient').attr('id', 'mnEarnFill').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-    g.append('stop').attr('offset', 0).attr('stop-color', '#c77dff').attr('stop-opacity', 0.22);
-    g.append('stop').attr('offset', 1).attr('stop-color', '#c77dff').attr('stop-opacity', 0);
+    g.append('stop').attr('offset', 0).attr('stop-color', '#EE5F1E').attr('stop-opacity', 0.22);
+    g.append('stop').attr('offset', 1).attr('stop-color', '#EE5F1E').attr('stop-opacity', 0);
     const area = d3.area().x((p) => x(p.day)).y0(h).y1((p) => y(p.cum)).curve(d3.curveStepAfter);
     const line = d3.line().x((p) => x(p.day)).y((p) => y(p.cum)).curve(d3.curveStepAfter);
     svg.append('path').attr('d', area(series)).attr('fill', 'url(#mnEarnFill)');
-    svg.append('path').attr('d', line(series)).attr('fill', 'none').attr('stroke', '#c77dff').attr('stroke-width', 2.5);
+    svg.append('path').attr('d', line(series)).attr('fill', 'none').attr('stroke', '#EE5F1E').attr('stroke-width', 2.5);
     const pays = pts.filter((p) => p.amount > 0);
     const tip = M.el('div', 'mn-tip'); tip.hidden = true; box.append(tip);
     const show = (p) => {
@@ -2033,7 +2042,7 @@ window.MN = (function () {
       const left = Math.min(Math.max(x(p.day), 70), w - 70);
       tip.style.left = left + 'px'; tip.style.top = Math.max(y(p.cum) - 52, -6) + 'px'; tip.style.transform = 'translateX(-50%)';
     };
-    svg.selectAll('circle.p').data(pays).join('circle').attr('class', 'p').attr('cx', (p) => x(p.day)).attr('cy', (p) => y(p.cum)).attr('r', 5).attr('fill', '#c77dff').attr('stroke', '#1A1B1E').attr('stroke-width', 3);
+    svg.selectAll('circle.p').data(pays).join('circle').attr('class', 'p').attr('cx', (p) => x(p.day)).attr('cy', (p) => y(p.cum)).attr('r', 5).attr('fill', '#EE5F1E').attr('stroke', '#1A1B1E').attr('stroke-width', 3);
     svg.append('rect').attr('width', w).attr('height', h).attr('fill', 'transparent').on('pointermove', (ev) => {
       const [mx] = d3.pointer(ev); if (!pays.length) return;
       show(pays.reduce((a, b) => (Math.abs(x(b.day) - mx) < Math.abs(x(a.day) - mx) ? b : a)));
@@ -2051,7 +2060,7 @@ window.MN = (function () {
     if (d.status === 'ok' && d.data[0]) { const c = M.chip(d.data[0].change, true); if (c) { c.title = $t('summary.vsLastMonth'); e.append(c); } }
   });
   // same colors as the categories on the year page's pie
-  const N0 = window.ArnakText.cats, HE_COL = { [N0['Food & Drinks']]: '#EE5F1E', [N0.Hobbies]: '#F6A04D', [N0.Travel]: '#4FA3FF', [N0.Shopping]: '#B983FF', [N0.Subscriptions]: '#c77dff', [N0.Health]: '#FF6B9A', [N0.Transport]: '#FFD166', [N0.Bills]: '#8BD3DD', [N0['Going out']]: '#F28482', [N0.Studies]: '#9AD1A8', [N0.Other]: '#7A7C82', [$t('common.everythingElse')]: '#3A3B40' };
+  const N0 = window.ArnakText.cats, HE_COL = { [N0['Food & Drinks']]: '#EE5F1E', [N0.Hobbies]: '#F6A04D', [N0.Travel]: '#4FA3FF', [N0.Shopping]: '#B983FF', [N0.Subscriptions]: '#3DD68C', [N0.Health]: '#FF6B9A', [N0.Transport]: '#FFD166', [N0.Bills]: '#8BD3DD', [N0['Going out']]: '#F28482', [N0.Studies]: '#9AD1A8', [N0.Other]: '#7A7C82', [$t('common.everythingElse')]: '#3A3B40' };
   const catCol = (c) => HE_COL[c] || '#7A7C82';
   dash.draw('spend_legend', (box) => {
     const d = dash.data('spend_cats'); if (d.status === 'loading') return;
@@ -2113,7 +2122,7 @@ window.MN = (function () {
       const g = svg.append('g').style('cursor', 'default');
       g.append('rect').attr('x', x(r.month) - 4).attr('width', x.bandwidth() + 8).attr('y', 0).attr('height', H).attr('fill', 'transparent');
       if (v != null) g.append('rect').attr('x', x(r.month)).attr('width', x.bandwidth()).attr('y', Math.min(y0, y1)).attr('height', Math.max(1.5, Math.abs(y1 - y0))).attr('rx', 4)
-        .attr('fill', v >= 0 ? (on ? '#c77dff' : '#6d35a3') : (on ? '#FF6B6B' : '#7A2E2E'));
+        .attr('fill', v >= 0 ? (on ? '#3DD68C' : '#1F6B48') : (on ? '#FF6B6B' : '#7A2E2E'));
       if (none(r)) g.append('circle').attr('class', 'no-inc').attr('cx', x(r.month) + x.bandwidth() / 2).attr('cy', y0 - 8).attr('r', 3).attr('fill', '#F5B83D');
       if (on || x.bandwidth() >= 22 || (rows.length - 1 - i) % 2 === 0) g.append('text')  // narrow screen: every other month
         .attr('x', x(r.month) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', on ? '#F2F2F3' : '#8C8F94').attr('font-weight', on ? 600 : 400).text(M.monShort(r.month));
@@ -2422,7 +2431,7 @@ window.MN = (function () {
     const xt = yearly ? x.ticks(d3.utcYear.every(1)).filter((t) => x(t) > padL + 1) : x.ticks(Math.max(2, Math.min(Math.floor(w / 110), pts.length < 5 ? pts.length : 99)));
     svg.append('g').selectAll('line').data(xt).join('line').attr('x1', x).attr('x2', x).attr('y1', 8).attr('y2', h - padB).attr('stroke', '#2E3036').attr('stroke-width', 1);
     svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', h - 4).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#8C8F94').text((t) => (yearly ? String(t.getUTCFullYear()) : (short ? $d({ day: 'numeric', month: 'short', timeZone: 'UTC' }) : $d({ month: 'short', year: '2-digit', timeZone: 'UTC' })).format(t)));
-    svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))(pts)).attr('fill', 'none').attr('stroke', '#c77dff').attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+    svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))(pts)).attr('fill', 'none').attr('stroke', '#EE5F1E').attr('stroke-width', 2).attr('stroke-linejoin', 'round');
     if (o.put) svg.append('path').attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v)).curve(d3.curveStepAfter)(o.put)).attr('fill', 'none').attr('stroke', '#8F929A').attr('stroke-width', 1.5).attr('stroke-dasharray', '5 4');
     const peak = pts.reduce((a, b) => (b.v > a.v ? b : a));
     /* deposit points: on the line at the deposit date */
@@ -2927,12 +2936,12 @@ window.MN = (function () {
       { id: 's-exp', x: 0, y: 0, w: 6, h: 9, minW: 4, minH: 7 },
       { id: 's-flow', x: 0, y: 9, w: 12, h: 25, minW: 7, minH: 16 },
       { id: 's-rec', x: 12, y: 9, w: 12, h: 35, minW: 6, minH: 12 },
-      { id: 's-bills', x: 0, y: 34, w: 12, h: 10, minW: 6, minH: 6 },
-      { id: 'cards', x: 0, y: 44, w: 11, h: 17, minW: 8, minH: 10 } ] },
+      { id: 's-bills', x: 0, y: 34, w: 12, h: 10, minW: 6, minH: 6 } ] },
     bank: { box: '.mn-g', items: [
       { id: 'balance', x: 16, y: 0, w: 8, h: 14, minW: 5, minH: 8 },
       { id: 'bank-cats', x: 16, y: 14, w: 8, h: 30, minW: 5, minH: 12 },
-      { id: 'purchases', x: 0, y: 0, w: 16, h: 44, minW: 8, minH: 12 } ] },
+      { id: 'cards', x: 0, y: 0, w: 16, h: 16, minW: 8, minH: 10 },
+      { id: 'purchases', x: 0, y: 16, w: 16, h: 28, minW: 8, minH: 12 } ] },
     year: { box: '.mn-g', items: [
       { id: 'ycats', x: 12, y: 0, w: 12, h: 27, minW: 7, minH: 14 },
       { id: 'ytop', x: 0, y: 0, w: 12, h: 27, minW: 6, minH: 12 },

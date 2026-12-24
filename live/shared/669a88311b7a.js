@@ -147,7 +147,8 @@
   const LS = 'arnak.state', LS2 = 'arnak.state.unsaved', DAY = 864e5, plain = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   const read = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return plain(v) ? v : {}; } catch (e) { return {}; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const lost = (a, b) => plain(a) && plain(b) && Object.keys(a).some((k) => !(k in b) || lost(a[k], b[k]));      // does b miss a name that a has, at any depth?
-  let cache = read(LS), known = {}, ref = null, busy = false, again = false, first = true, settled = false, names = null;                         // names: does the database keep a key with dots ('layout.bank.v1') as one name? Checked at the first save
+  const own = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('x.')));          // what the owner typed on an added screen (a loan, a goal) is money: only the account keeps it, never the device
+  let cache = own(read(LS)), known = {}, ref = null, busy = false, again = false, first = true, settled = false, names = null;                         // names: does the database keep a key with dots ('layout.bank.v1') as one name? Checked at the first save
   const unsaved = read(LS2), subs = [];                                   // key → when it was changed here. Older than a day: another device may have moved on, so it no longer wins
   for (const k in unsaved) if (!(Date.now() - unsaved[k] < DAY) || !(k in cache)) delete unsaved[k];
   const tell = () => subs.forEach((f) => { try { f(); } catch (e) {} });
@@ -183,7 +184,7 @@
     busy = false; report();
   }
   let stamp = 0;
-  const set = (k, v) => { cache = { ...cache, [k]: v }; unsaved[k] = stamp = Math.max(Date.now(), stamp + 1); keep(LS, cache); keep(LS2, unsaved); flush(); };
+  const set = (k, v) => { cache = { ...cache, [k]: v }; unsaved[k] = stamp = Math.max(Date.now(), stamp + 1); keep(LS, own(cache)); keep(LS2, unsaved); flush(); };
 
   /* what the database holds → the page. The first time, what was dismissed or greeted on either side adds up, so an X never comes back */
   function arrive(snap) {
@@ -196,7 +197,7 @@
       if ((cache.greetLast || '') > (remote.greetLast || '')) add('greetLast', cache.greetLast, remote.greetLast);
       for (const k in cache) if (!(k in remote) && cache[k] != null) add(k, cache[k]);
     }
-    first = false; cache = next; keep(LS, cache); keep(LS2, unsaved); if (JSON.stringify(cache) !== was) tell(); flush(); return true;
+    first = false; cache = next; keep(LS, own(cache)); keep(LS2, unsaved); if (JSON.stringify(cache) !== was) tell(); flush(); return true;
   }
 
   /* asked by the owner after a failed save */
@@ -219,20 +220,20 @@ window.ARNAK_SETUP_TEXT = {
     start: 'Set up Arnak', tour: 'Look around with sample data', back: 'Back', next: 'Continue', skip: 'Skip setup', save: 'Save', close: 'Close', cancel: 'Cancel',
     resumeH: 'Welcome back', resume: 'Continue where you left off', over: 'Start over', kept: 'Your answers so far were saved.', stepOf: 'Step {a} of {b}',
     youH: 'Who does this wallet belong to?', name: 'What should Arnak call you?', nameP: 'Your name', country: 'Country', cur: 'Main currency', lang: 'Language', s1: 'Call me', s2: 'I live in', s3: 'and count my money in', s4: '.',
-    lockCur: 'Your Sheet already holds amounts, so the currency stays {c}.',
+    lockCur: 'Can’t be changed: your Sheet already holds amounts.', reopen: 'After a new country or currency, Arnak opens again.', reopenLand: 'After a new country, Arnak opens again.',
     trackH: 'What goes in your wallet?', trackS: 'Your menu and dashboard follow what you pick.', later: 'You can change this at any time in Settings.', tracked: 'What you track',
     bank: 'Bank accounts', cards: 'Credit cards', invest: 'Investments', savings: 'Savings', pension: 'Pension', loans: 'Loans', subs: 'Subscriptions', ins: 'Insurance',
-    miyH: 'What could you add later?', today: 'In Arnak today', todayS: 'Reorder the menu, move cards, hide amounts', hide: 'Hide amounts until I tap the eye', ai: 'Your own AI can add', aiS: 'These are not in Arnak yet. Save one, and its ready-made prompt waits on your dashboard.', noai: 'Arnak works fully without AI.', saved: 'Saved', saveIdea: 'Save idea', notYet: 'Not in Arnak yet',
-    dataH: 'How would you like to start?', imp: 'Import a statement', impS: 'A CSV or Excel file from your bank, card or broker', man: 'Type in a balance', manS: 'One account is enough to begin', demo: 'Explore with sample data', demoS: 'An invented household. Nothing is written to your Sheet.', empty: 'Start with an empty dashboard', emptyS: 'Add your data whenever you like',
+    miyH: 'What could you add later?', today: 'In Arnak today', todayS: 'Reorder the menu, move cards, hide amounts', hide: 'Hide amounts until I tap the eye', ai: 'More screens', aiS: 'Save one, and it waits for you on your dashboard. Some you add with one button, others your own AI builds.', noai: 'Without an AI, Arnak works with balances you type in.', saved: 'Saved', saveIdea: 'Save idea', notYet: 'Not in Arnak yet',
+    dataH: 'How would you like to start?', imp: 'Let your AI add your data', impS: 'It reads your bank, card or broker documents', man: 'Type in a balance', manS: 'One account is enough to begin', demo: 'Explore with sample data', demoS: 'An invented household. Nothing is written to your Sheet.', empty: 'Start with an empty dashboard', emptyS: 'Add your data whenever you like',
     ownH: 'Your Arnak is ready', ownS: 'This Sheet already holds your data. Only a few basics are missing.', o1: 'Every tab and row stays as it is', o2: 'All your pages are shown', o3: 'Your automations keep working', openA: 'Open Arnak',
     opening: 'Opening your Arnak', failed: 'That wasn\'t saved. Check the connection and try again.',
     nwSo: 'Net worth so far', of: '{a} of {b} added', add: 'Add', worth0: 'Starts with your first balance', noBuy: 'Purchases show up here after your first card statement.', noInc: 'After your first bank statement', noExp: 'After your first card statement', noFlow: 'Money in and out, month by month, after your first statements.',
-    steps: 'Next steps', hideSteps: 'Hide', nTrack: 'Choose what to track', nBank: 'Import a bank statement', nCards: 'Import a card statement', nInvest: 'Import a broker file', nSavings: 'Add your savings balance', nPension: 'Add your pension balance', nLoans: 'Add a loan balance', nPhone: 'Open Arnak on your phone', nIdea: '{x}: get the prompt', done: 'Done',
+    steps: 'Next steps', hideSteps: 'Hide', nTrack: 'Choose what to track', nBank: 'Add a bank statement', nCards: 'Add a card statement', nInvest: 'Add a broker statement', nSavings: 'Add your savings balance', nPension: 'Add your pension balance', nLoans: 'Add a loan balance', nPhone: 'Open Arnak on your phone', nIdea: 'Screen: {x}', done: 'Done',
     demoBar: 'You are looking at sample data', own: 'Start with my own', demoStop: 'This is sample data. Nothing is written to your Sheet.',
     manH: 'Add a balance', kind: 'Kind', accName: 'Name', bal: 'Balance today', owed: 'Still owed today', bad: 'Enter an amount, such as 1,250', badName: 'Give it a name', wait: 'Saving…', update: 'Same name: the balance is updated.', readBad: 'The Sheet couldn\'t be read. Try again in a moment.', dName: { bank: 'Checking account', savings: 'Savings', invest: 'Brokerage', pension: 'Pension', loans: 'Loan' },
     sameH: 'Is it the same account?', sameS: 'You typed a balance for this earlier. The same money must not count twice.', same: '{x}: it is the same', other: 'No, it is another account',
     promptH: 'Give this to your AI', promptS: 'For an AI that can work with your Arnak files. It asks you before it builds.', copy: 'Copy the prompt', copied: 'Copied', selected: 'Selected: copy it now', phoneH: 'Arnak on your phone', phoneS: 'Scan the code, sign in to Google, then add the page to your Home Screen.', copyLink: 'Copy the link',
-    setH: 'Your setup', ideas: 'Saved ideas', none: 'None', basics: 'Country and currency', 
+    setH: 'Profile', editMe: 'Edit profile', 
     sample: ['Greenleaf Market', 'Juniper Coffee', 'Redwood Fuel', 'Lantern Books', 'Maple Street Kitchen', 'Clover Pharmacy', 'Cedar Outfitters', 'Riverside Power', 'The Daily Ledger', 'Tideline Music', 'Cloudberry Storage', 'Harbor Design Studio', 'Workshop fees', 'Rent', 'Balance check', 'Northway World Index', 'Greenleaf Foods', 'Harbor Rail', 'Checking account', 'Pinecrest home insurance', 'Pinecrest car insurance', 'Rainy day savings', 'Northway brokerage', 'Lakeside pension', 'Car loan'],
   },
   he: { self: 'עברית',
@@ -240,20 +241,20 @@ window.ARNAK_SETUP_TEXT = {
     start: 'מתחילים', tour: 'סיור עם נתוני הדגמה', back: 'חזרה', next: 'המשך', skip: 'דילוג', save: 'שמירה', close: 'סגירה', cancel: 'ביטול',
     resumeH: 'טוב לראות אותך שוב', resume: 'המשך מהמקום שבו עצרת', over: 'התחלה מחדש', kept: 'התשובות שלך נשמרו.', stepOf: 'שלב {a} מתוך {b}',
     youH: 'של מי הארנק הזה?', name: 'איך לקרוא לך?', nameP: 'השם שלך', country: 'מדינה', cur: 'מטבע ראשי', lang: 'שפה', s1: 'קוראים לי', s2: 'המדינה שלי היא', s3: 'והמטבע הראשי שלי הוא', s4: '.',
-    lockCur: 'בגיליון כבר רשומים סכומים, ולכן המטבע נשאר {c}.',
+    lockCur: 'אי אפשר לשנות, כי בגיליון כבר רשומים סכומים.', reopen: 'אחרי שינוי מדינה או מטבע, Arnak נפתח מחדש.', reopenLand: 'אחרי שינוי מדינה, Arnak נפתח מחדש.',
     trackH: 'מה נכנס לארנק?', trackS: 'התפריט והמסך הראשי יותאמו לבחירה שלך.', later: 'אפשר לשנות בכל רגע בהגדרות.', tracked: 'מה נכנס לארנק',
     bank: 'חשבונות בנק', cards: 'כרטיסי אשראי', invest: 'השקעות', savings: 'חסכונות', pension: 'פנסיה', loans: 'הלוואות', subs: 'מנויים', ins: 'ביטוחים',
-    miyH: 'מה אפשר יהיה להוסיף?', today: 'כבר קיים בארנק', todayS: 'סידור התפריט, הזזת כרטיסים והסתרת סכומים', hide: 'הסתרת סכומים עד ללחיצה על העין', ai: 'אפשר להוסיף בעזרת AI', aiS: 'אלה עדיין לא חלק מארנק. אפשר לשמור רעיון, וההנחיה המוכנה תחכה במסך הראשי.', noai: 'ארנק עובד במלואו גם בלי AI.', saved: 'נשמר', saveIdea: 'שמירת הרעיון', notYet: 'עדיין לא בארנק',
-    dataH: 'איך מתחילים?', imp: 'ייבוא קובץ', impS: 'קובץ CSV או Excel מהבנק, מחברת האשראי או מהברוקר', man: 'הזנת יתרה', manS: 'מספיק חשבון אחד כדי להתחיל', demo: 'סיור עם נתוני הדגמה', demoS: 'משק בית בדיוני. שום דבר לא נכתב לגיליון שלך.', empty: 'התחלה ממסך ריק', emptyS: 'אפשר להוסיף נתונים מתי שנוח',
+    miyH: 'מה אפשר יהיה להוסיף?', today: 'כבר קיים בארנק', todayS: 'סידור התפריט, הזזת כרטיסים והסתרת סכומים', hide: 'הסתרת סכומים עד ללחיצה על העין', ai: 'מסכים נוספים', aiS: 'אפשר לשמור מסך, והוא יחכה לך במסך הראשי. חלק מהמסכים מוסיפים בלחיצה, ואחרים נבנים בעזרת ה-AI שלך.', noai: 'גם בלי AI אפשר להשתמש בארנק, עם יתרות שמקלידים.', saved: 'נשמר', saveIdea: 'שמירת הרעיון', notYet: 'עדיין לא בארנק',
+    dataH: 'איך מתחילים?', imp: 'לתת ל-AI להוסיף נתונים', impS: 'הוא קורא מסמכים מהבנק, מחברת האשראי או מהברוקר', man: 'הזנת יתרה', manS: 'מספיק חשבון אחד כדי להתחיל', demo: 'סיור עם נתוני הדגמה', demoS: 'משק בית בדיוני. שום דבר לא נכתב לגיליון שלך.', empty: 'התחלה ממסך ריק', emptyS: 'אפשר להוסיף נתונים מתי שנוח',
     ownH: 'הארנק שלך מוכן', ownS: 'הנתונים שלך כבר בגיליון. חסרים רק כמה פרטים בסיסיים.', o1: 'כל הלשוניות והשורות נשארות כמו שהן', o2: 'כל העמודים מוצגים', o3: 'האוטומציות ממשיכות לעבוד', openA: 'פתיחת הארנק',
     opening: 'הארנק שלך נפתח', failed: 'התשובות לא נשמרו. כדאי לבדוק את החיבור ולנסות שוב.',
-    nwSo: 'שווי כולל עד כה', of: 'נוספו {a} מתוך {b}', add: 'הוספה', worth0: 'מתחיל מהיתרה הראשונה', noBuy: 'הקניות יופיעו כאן אחרי ייבוא פירוט האשראי הראשון.', noInc: 'אחרי ייבוא תנועות מהבנק', noExp: 'אחרי ייבוא פירוט אשראי', noFlow: 'כמה נכנס וכמה יצא בכל חודש, אחרי הייבוא הראשון.',
-    steps: 'הצעדים הבאים', hideSteps: 'הסתרה', nTrack: 'בחירה מה לראות בארנק', nBank: 'ייבוא תנועות מהבנק', nCards: 'ייבוא פירוט אשראי', nInvest: 'ייבוא קובץ מהברוקר', nSavings: 'הוספת יתרת החיסכון', nPension: 'הוספת יתרת הפנסיה', nLoans: 'הוספת יתרת הלוואה', nPhone: 'פתיחת ארנק בטלפון', nIdea: '{x}: ההנחיה ל-AI', done: 'בוצע',
+    nwSo: 'שווי כולל עד כה', of: 'נוספו {a} מתוך {b}', add: 'הוספה', worth0: 'מתחיל מהיתרה הראשונה', noBuy: 'הקניות יופיעו כאן אחרי פירוט האשראי הראשון.', noInc: 'אחרי הוספת תנועות מהבנק', noExp: 'אחרי הוספת פירוט אשראי', noFlow: 'כמה נכנס וכמה יצא בכל חודש, אחרי הנתונים הראשונים.',
+    steps: 'הצעדים הבאים', hideSteps: 'הסתרה', nTrack: 'בחירה מה לראות בארנק', nBank: 'הוספת תנועות מהבנק', nCards: 'הוספת פירוט אשראי', nInvest: 'הוספת דוח מהברוקר', nSavings: 'הוספת יתרת החיסכון', nPension: 'הוספת יתרת הפנסיה', nLoans: 'הוספת יתרת הלוואה', nPhone: 'פתיחת ארנק בטלפון', nIdea: 'מסך: {x}', done: 'בוצע',
     demoBar: 'אלה נתוני הדגמה', own: 'מעבר לנתונים שלי', demoStop: 'אלה נתוני הדגמה. שום דבר לא נכתב לגיליון שלך.',
     manH: 'הוספת יתרה', kind: 'סוג', accName: 'שם', bal: 'יתרה נכון להיום', owed: 'יתרת החוב נכון להיום', bad: 'יש להזין סכום, למשל 1,250', badName: 'יש להזין שם', wait: 'שומר…', update: 'השם כבר קיים, ולכן היתרה תתעדכן.', readBad: 'לא הצלחנו לקרוא את הגיליון. אפשר לנסות שוב עוד רגע.', dName: { bank: 'חשבון עובר ושב', savings: 'חיסכון', invest: 'תיק השקעות', pension: 'פנסיה', loans: 'הלוואה' },
     sameH: 'זה אותו חשבון?', sameS: 'כבר הוזנה כאן יתרה באופן ידני. חשוב שאותו כסף לא ייספר פעמיים.', same: '{x}: אותו חשבון', other: 'לא, זה חשבון אחר',
     promptH: 'הנחיה מוכנה ל-AI שלך', promptS: 'מתאים ל-AI שיכול לעבוד עם קובצי הארנק שלך. לפני הבנייה הוא ישאל אותך מה חשוב לך.', copy: 'העתקת ההנחיה', copied: 'הועתק', selected: 'הטקסט מסומן, אפשר להעתיק', phoneH: 'ארנק בטלפון', phoneS: 'סורקים את הקוד, נכנסים לחשבון Google ומוסיפים את העמוד למסך הבית.', copyLink: 'העתקת הקישור',
-    setH: 'ההגדרה הראשונית', ideas: 'רעיונות שמורים', none: 'אין', basics: 'מדינה ומטבע', 
+    setH: 'פרופיל', editMe: 'עריכת הפרופיל', 
     sample: ['מרכול העלה', 'קפה ערער', 'תחנת דלק השדרה', 'ספרי הפנס', 'מטבח רחוב האלון', 'בית מרקחת תלתן', 'ציוד הארז', 'חשמל הנהר', 'עיתון הבוקר', 'מוזיקה בגאות', 'אחסון ענן פטל', 'סטודיו נמל', 'הרצאות וסדנאות', 'שכר דירה', 'בדיקת יתרה', 'נורת׳וויי מדד עולמי', 'מזון העלה', 'רכבות הנמל', 'חשבון עובר ושב', 'ביטוח אורן, דירה', 'ביטוח אורן, רכב', 'חיסכון ליום סגריר', 'חשבון מסחר נורת׳וויי', 'פנסיה שפת האגם', 'הלוואת רכב'],
   },
 };
@@ -334,7 +335,7 @@ window.ARNAK_IDEAS = {
   }
  }
 };
-window.ARNAK_IDEAS_AI = "Read first: docs/agent/personalize.md";
+window.ARNAK_IDEAS_AI = "Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md";
 
 ;
 /* How the first setup looks: the purple wallet. Kept in a text because the setup lives in a corner of its own (a shadow root), where the app's styles don't reach and which survives the app arriving underneath */
@@ -391,8 +392,7 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
 @media(min-width:641px) and (max-height:700px){.s0 #flow{--pv:20vh;--pk:70px}.s2 #flow{--pv:9vh;--pk:80px}#flow{--pv:14vh}}
 
 .mn-seg{display:flex;gap:2px}.mn-seg button{border:0;background:none;padding:0 14px;cursor:pointer}
-.err{min-height:0;margin:14px 0 0;font-size:15px;color:#ffb4b4}.err:empty{display:none}.fixed{color:#fff;font-weight:650}.busy .acts,.busy .ways{opacity:.5;pointer-events:none}a.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.ed #flow{--pv:14vh}.ed .thr{visibility:hidden}
+.err{min-height:0;margin:14px 0 0;font-size:15px;color:#ffb4b4}.err:empty{display:none}.busy .acts,.busy .ways{opacity:.5;pointer-events:none}a.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .opening .body>*{animation:none}.opening .lead{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.55}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 `;
@@ -400,8 +400,8 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
 ;
 /* ---------- the first setup: "the wallet" ----------
    One question at a time; what the owner tracks slides into a wallet, which opens into the app.
-   Used by apps-script/app/loader.js before the app is there (a new Sheet), and by Settings → Your setup for later changes. It saves nothing itself: the caller gives save() and finish().
-   ArnakSetup.open({ mode: 'new' | 'owner' | 'edit', step, was, lock, save(progress), finish(answers, start), tour(answers), shut() }) → { leave(), again(url), close() } */
+   Used by apps-script/app/loader.js before the app is there (a new Sheet), and by the tour. Later changes are made in Settings → Profile (ui/settings/profile.js). It saves nothing itself: the caller gives save() and finish().
+   ArnakSetup.open({ mode: 'new' | 'owner', step, was, save(progress), finish(answers, start), tour(answers) }) → { leave(), again(url), close() } */
 (function () {
   'use strict';
   const TEXT = window.ARNAK_SETUP_TEXT, MONEY = window.ARNAK_COUNTRIES, IDEAS = window.ARNAK_IDEAS, LAST = 4;
@@ -437,10 +437,10 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
     let S = fresh(lang0), resume = 0, dir = 1, shown = '', deck = null, busy = false, error = '', end = '', url = '', picked = false;
     if (was.country && /^[A-Z]{2}$/.test(was.country)) { S.country = was.country; S.currency = MONEY[was.country] || S.currency; picked = true; } if (/^[A-Z]{3}$/.test(was.currency)) S.currency = was.currency; if (typeof was.name === 'string') S.name = was.name; if (was.track) S.track = only(was.track, ORDER); if (was.ideas) S.ideas = only(was.ideas, Object.keys(IDEAS)); S.hide = !!was.hide;
     if (o.step) S.step = o.step; else if (o.mode === 'new' && was.step > 0) resume = Math.min(was.step, LAST);
-    const owner = o.mode === 'owner', edit = o.mode === 'edit', t = (k, v = {}) => Object.keys(v).reduce((s, x) => s.replace('{' + x + '}', v[x]), TEXT[S.language][k]);
+    const owner = o.mode === 'owner', t = (k, v = {}) => Object.keys(v).reduce((s, x) => s.replace('{' + x + '}', v[x]), TEXT[S.language][k]);
 
     const host = document.createElement('div'); host.id = 'arnak-setup'; host.style.cssText = 'position:fixed;inset:0;z-index:2147483000'; const root = host.attachShadow({ mode: 'open' }), one = (s, r = root) => r.querySelector(s), before = document.activeElement;
-    root.innerHTML = `<style>${window.ARNAK_SETUP_LOOK}</style><div id="b"${edit ? ' role="dialog" aria-modal="true"' : ''}><div id="flow"><div id="ask"></div><div id="wal" aria-hidden="true"><div class="lin"></div><div id="deck"></div><div class="poc"><div class="emb"><svg viewBox="-720 -640 1240 1040" width="100"><path transform="rotate(-15)" d="${MARK}" fill="currentColor"/></svg></div><div id="who"></div></div></div></div></div>`;
+    root.innerHTML = `<style>${window.ARNAK_SETUP_LOOK}</style><div id="b"><div id="flow"><div id="ask"></div><div id="wal" aria-hidden="true"><div class="lin"></div><div id="deck"></div><div class="poc"><div class="emb"><svg viewBox="-720 -640 1240 1040" width="100"><path transform="rotate(-15)" d="${MARK}" fill="currentColor"/></svg></div><div id="who"></div></div></div></div></div>`;
     document.documentElement.append(host); const hold = (on) => { if (document.body) document.body.inert = on; }; hold(true);
 
     /* ---------- the questions ---------- */
@@ -452,13 +452,13 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
       0: () => owner ? `<h1>${t('ownH')}</h1><p class="lead">${t('ownS')}</p>${facts([['check', 'o1'], ['check', 'o2'], ['check', 'o3']])}<div class="acts">${go('next', 'next')}</div>`
         : resume ? `<h1>${t('resumeH')}${S.name.trim() ? ', ' + esc(S.name.trim()) : ''}</h1><p class="lead">${t('kept')}</p><div class="acts">${go('next', 'resume')}${alt('over', 'over')}</div>`
         : `<h1>${t('welcome')}</h1><p class="lead">${t('welcomeS')}</p>${facts([['sheet', 'f1'], ['cloud', 'f2'], ['key', 'f3']])}<div class="acts">${go('next', 'start')}${o.tour ? alt('tour', 'tour') : ''}</div>`,
-      1: () => { const N = names(), cur = (N.cur.find((x) => x[0] === S.currency) || [0, S.currency])[1]; return `<h1>${t('youH')}</h1><p class="say">${t('s1')} <span class="fill nm"><span aria-hidden="true" id="q-size">${esc(S.name) || t('nameP')}</span><input id="q-name" autocomplete="given-name" enterkeyhint="next" maxlength="40" aria-label="${t('name')}" placeholder="${t('nameP')}" value="${esc(S.name)}"></span>, <span class="ln">${t('s2')} ${fill('q-land', t('country'), N.land, S.country)}</span> <span class="ln">${t('s3')} ${o.lock ? `<span class="fixed">${esc(cur)}</span>` : fill('q-cur', t('cur'), N.cur, S.currency)}${t('s4')}</span></p>${o.lock ? `<p class="note">${esc(t('lockCur', { c: cur }))}</p>` : ''}${edit ? '' : langs()}`; },
+      1: () => { const N = names(); return `<h1>${t('youH')}</h1><p class="say">${t('s1')} <span class="fill nm"><span aria-hidden="true" id="q-size">${esc(S.name) || t('nameP')}</span><input id="q-name" autocomplete="given-name" enterkeyhint="next" maxlength="40" aria-label="${t('name')}" placeholder="${t('nameP')}" value="${esc(S.name)}"></span>, <span class="ln">${t('s2')} ${fill('q-land', t('country'), N.land, S.country)}</span> <span class="ln">${t('s3')} ${fill('q-cur', t('cur'), N.cur, S.currency)}${t('s4')}</span></p>${langs()}`; },
       2: () => `<h1>${t('trackH')}</h1><p class="lead">${t('trackS')}</p><div class="cardz">${ORDER.map((k) => { const on = S.track.includes(k); return `<button type="button" class="cd" data-do="track:${k}" aria-pressed="${on}" style="--c:${KIND[k]}">${ico(k, 22)}<span>${t(k)}</span><em>${ico(on ? 'check' : 'plus', 16)}</em></button>`; }).join('')}</div>`,
-      3: () => `<h1>${t('miyH')}</h1>${edit ? '' : `<div class="ready"><div><h2>${t('today')}</h2><p>${t('todayS')}</p></div><button type="button" class="sw" role="switch" data-do="hide" aria-checked="${S.hide}"><span>${t('hide')}</span><i></i></button></div>`}<div class="soon"><h2>${t('ai')}</h2><p>${t('aiS')}</p></div><div class="blank">${Object.keys(IDEAS).map((k) => { const on = S.ideas.includes(k); return `<button type="button" class="bl" data-do="idea:${k}" aria-pressed="${on}">${ico(k, 22)}<b>${esc(IDEAS[k].name[S.language])}</b><small>${esc(IDEAS[k].shows[S.language])}</small><em>${ico(on ? 'check' : 'plus', 15)}<span>${t(on ? 'saved' : 'saveIdea')}</span></em></button>`; }).join('')}</div>`,
+      3: () => `<h1>${t('miyH')}</h1><div class="ready"><div><h2>${t('today')}</h2><p>${t('todayS')}</p></div><button type="button" class="sw" role="switch" data-do="hide" aria-checked="${S.hide}"><span>${t('hide')}</span><i></i></button></div><div class="soon"><h2>${t('ai')}</h2><p>${t('aiS')}</p></div><div class="blank">${Object.keys(IDEAS).map((k) => { const on = S.ideas.includes(k); return `<button type="button" class="bl" data-do="idea:${k}" aria-pressed="${on}">${ico(k, 22)}<b>${esc(IDEAS[k].name[S.language])}</b><small>${esc(IDEAS[k].shows[S.language])}</small><em>${ico(on ? 'check' : 'plus', 15)}<span>${t(on ? 'saved' : 'saveIdea')}</span></em></button>`; }).join('')}</div>`,
       4: () => `<h1>${t('dataH')}</h1><div class="ways">${[['import', 'imp'], ['manual', 'man'], ['demo', 'demo'], ['empty', 'empty']].map(([d, k]) => `<button type="button" class="way" data-do="data:${d}"><i>${ico(k, 24)}</i><span><b>${t(k)}</b><small>${t(k + 'S')}</small></span></button>`).join('')}</div>`,
     };
-    const head = () => S.step === 0 ? `<header>${mark(40)}${owner ? '' : langs()}</header>` : `<header><button type="button" class="bk" data-do="back" aria-label="${t(edit ? 'close' : 'back')}">${ico('back')}</button><div class="thr"${edit || owner ? '' : ` role="progressbar" aria-valuemin="1" aria-valuemax="${LAST}" aria-valuenow="${S.step}" aria-label="${t('stepOf', { a: S.step, b: LAST })}"`}>${edit || owner ? '' : [1, 2, 3, 4].map((n) => `<i class="${n <= S.step ? 'on' : ''}"></i>`).join('')}</div>${edit || owner ? '<span class="bk"></span>' : `<button type="button" class="skip" data-do="skip">${t('skip')}</button>`}</header>`;
-    const foot = () => (edit ? go('save', 'save') : owner && S.step ? go('save', 'openA') : S.step > 0 && S.step < LAST ? go('next', 'next') : ''), note = () => (edit || owner ? '' : S.step === 2 ? 'later' : S.step === 3 ? 'noai' : '');
+    const head = () => S.step === 0 ? `<header>${mark(40)}${owner ? '' : langs()}</header>` : `<header><button type="button" class="bk" data-do="back" aria-label="${t('back')}">${ico('back')}</button><div class="thr"${owner ? '' : ` role="progressbar" aria-valuemin="1" aria-valuemax="${LAST}" aria-valuenow="${S.step}" aria-label="${t('stepOf', { a: S.step, b: LAST })}"`}>${owner ? '' : [1, 2, 3, 4].map((n) => `<i class="${n <= S.step ? 'on' : ''}"></i>`).join('')}</div>${owner ? '<span class="bk"></span>' : `<button type="button" class="skip" data-do="skip">${t('skip')}</button>`}</header>`;
+    const foot = () => (owner && S.step ? go('save', 'openA') : S.step > 0 && S.step < LAST ? go('next', 'next') : ''), note = () => (owner ? '' : S.step === 2 ? 'later' : S.step === 3 ? 'noai' : '');
 
     /* the cards in the wallet stay the same elements, so they can slide */
     function wallet() {
@@ -474,37 +474,37 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
     const who = () => { one('#who').textContent = S.step === 0 && !resume && !end ? '' : S.name.trim(); };
     function draw() {
       const b = one('#b'), ask = one('#ask'), key = [S.step, S.language, resume, end].join(), active = root.activeElement, keep = active && active.dataset.do, same = key === shown;
-      b.lang = S.language; b.dir = S.language === 'he' ? 'rtl' : 'ltr'; b.className = 's' + (end ? 0 : S.step) + (edit ? ' ed' : '') + (busy ? ' busy' : '') + (end === 'opening' ? ' opening' : '');
+      b.lang = S.language; b.dir = S.language === 'he' ? 'rtl' : 'ltr'; b.className = 's' + (end ? 0 : S.step) + (busy ? ' busy' : '') + (end === 'opening' ? ' opening' : '');
       const y = one('.body') ? one('.body').scrollTop : 0, x = one('.blank') ? one('.blank').scrollLeft : 0;
       if (end) ask.innerHTML = `<header>${mark(40)}</header><div class="body in" role="status"><div class="mid0"><h1 tabindex="-1">${t(end === 'opening' ? 'opening' : 'ownH')}</h1>${end === 'opening' ? '' : `<div class="acts"><a class="go" target="_top" href="${esc(url)}">${t('openA')}</a></div>`}</div></div>`;
       else ask.innerHTML = head() + `<div class="body${same ? '' : ' in'}"><div class="mid0">${Q[S.step]()}${foot() ? `<div class="acts">${foot()}</div>` : ''}<p class="err" role="alert">${error}</p>${note() ? `<p class="note">${t(note())}</p>` : ''}</div></div>`;
       ask.style.setProperty('--d', dir * (S.language === 'he' ? -1 : 1)); const first = !shown; shown = key;
       if (same) { one('.body').scrollTop = y; if (one('.blank')) one('.blank').scrollLeft = x; if (keep) { const f = one(`[data-do="${keep}"]`); if (f) f.focus({ preventScroll: true }); } }
-      else if (!first || edit) { const h = one('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      else if (!first) { const h = one('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
       wallet(); who();
     }
     const answers = () => ({ name: S.name.trim(), country: S.country, currency: S.currency, language: S.language, timeZone: S.timeZone, track: [...S.track], ideas: [...S.ideas], hide: S.hide }), progress = () => { if (o.mode === 'new' && o.save) { const { timeZone, ...a } = answers(); o.save({ v: 1, step: S.step, ...a }); } };
     /* the last button: the answers are saved first, and only then the wallet closes. Not saved: it says so and stays */
-    async function finish(start) { if (busy) return; busy = true; error = ''; draw(); try { await o.finish(answers(), start); busy = false; if (!edit && !url) { end = 'opening'; draw(); } } catch (e) { console.warn('[arnak] setup', e); busy = false; error = t('failed'); draw(); } }
+    async function finish(start) { if (busy) return; busy = true; error = ''; draw(); try { await o.finish(answers(), start); busy = false; if (!url) { end = 'opening'; draw(); } } catch (e) { console.warn('[arnak] setup', e); busy = false; error = t('failed'); draw(); } }
     const flip = (a, k) => { const i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); };
     const move = (n) => { dir = n; error = ''; if (n > 0 && S.step === 0 && resume) { S.step = resume; resume = 0; } else S.step = Math.max(0, S.step + n); draw(); progress(); };
     const ACT = {
-      next: () => move(1), back: () => (edit ? shut() : move(-1)), save: () => finish(''), skip: () => finish('empty'), data: (k) => finish(k), over() { S = fresh(S.language); resume = 0; picked = false; draw(); progress(); }, async tour() { if (busy) return; busy = true; draw(); await o.tour(answers()); busy = false; if (!host.isConnected) return; end = 'opening'; draw(); },
+      next: () => move(1), back: () => move(-1), save: () => finish(''), skip: () => finish('empty'), data: (k) => finish(k), over() { S = fresh(S.language); resume = 0; picked = false; draw(); progress(); }, async tour() { if (busy) return; busy = true; draw(); await o.tour(answers()); busy = false; if (!host.isConnected) return; end = 'opening'; draw(); },
       track(k) { flip(S.track, k); S.track = ORDER.filter((x) => S.track.includes(x)); draw(); }, idea(k) { flip(S.ideas, k); draw(); }, hide() { S.hide = !S.hide; draw(); },
       lang(l) { S.language = l; if (!picked && o.mode === 'new') { S.country = l === 'he' ? 'IL' : G.country; S.currency = MONEY[S.country]; } draw(); },
     };
     root.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || busy) return; const [a, x] = b.dataset.do.split(/:(.*)/); ACT[a](x); });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && edit) shut(); if (e.key === 'Enter' && e.target.id === 'q-name') { e.preventDefault(); if (edit || owner) finish(''); else move(1); } if (edit) e.stopPropagation(); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'q-name') { e.preventDefault(); if (owner) finish(''); else move(1); } });
     root.addEventListener('input', (e) => { if (e.target.id !== 'q-name') return; S.name = e.target.value.slice(0, 40); one('#q-size').textContent = S.name || t('nameP'); who(); });
-    root.addEventListener('change', (e) => { const i = e.target.id; if (i === 'q-land') { S.country = e.target.value; picked = true; if (!o.lock) S.currency = MONEY[S.country] || S.currency; } else if (i === 'q-cur') { S.currency = e.target.value; picked = true; } else return; draw(); const f = one('#' + i); if (f) f.focus({ preventScroll: true }); });
+    root.addEventListener('change', (e) => { const i = e.target.id; if (i === 'q-land') { S.country = e.target.value; picked = true; S.currency = MONEY[S.country] || S.currency; } else if (i === 'q-cur') { S.currency = e.target.value; picked = true; } else return; draw(); const f = one('#' + i); if (f) f.focus({ preventScroll: true }); });
     const gone = () => { hold(false); host.remove(); window.dispatchEvent(new Event('resize')); };
-    function shut() { gone(); if (before && before.isConnected) before.focus({ preventScroll: true }); if (o.shut) o.shut(); }
+    function shut() { gone(); if (before && before.isConnected) before.focus({ preventScroll: true }); }
     draw();
     return { host, root, close: shut, hold: () => hold(true),
       /* the app is ready underneath: the cards rise out of the wallet and it opens */
       leave: () => new Promise((ok) => { if (calm()) { gone(); ok(); return; } one('#b').classList.add('leaving'); setTimeout(() => { gone(); ok(); }, 920); }),
-      /* a page that can't open itself again: one button does it */
-      again(u) { url = u; end = 'again'; draw(); } };
+      /* a page that can't open itself again: one button does it. The saving is over here, so the button must be free to tap */
+      again(u) { url = u; end = 'again'; busy = false; draw(); } };
   }
   window.ArnakSetup = { open, guess, menus, pages, KIND, ORDER, ico, mark, glyph };
 })();
@@ -519,8 +519,10 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
   /* what is only true of the sample stays out of the saved choices */
   const HOLD = ['dismissed', 'greetSeen', 'greetLast'], mine = {}, get = ST.get, set = ST.set; ST.get = (k, d) => (on && HOLD.includes(k) ? mine[k] ?? d : get(k, d)); ST.set = (k, v) => { if (on && HOLD.includes(k)) mine[k] = v; else set(k, v); };
 
+  /* invented amounts are written in dollars; about how much more of the owner's currency makes them look natural */
+  const rate = (cur) => ({ USD: 1, ILS: 3.6, GBP: 0.8, EUR: 0.9, JPY: 150, INR: 85, SEK: 10, NOK: 10, DKK: 7, PLN: 4, CZK: 23, HUF: 360, KRW: 1350, TWD: 32, THB: 34, TRY: 35, UAH: 41, RUB: 90, PHP: 57, VND: 25000, IDR: 16000, MXN: 18, ZAR: 18, BRL: 5, ARS: 1000, CLP: 950, COP: 4200, EGP: 49, KES: 129, NGN: 1550 }[cur] || 1);
   function make() {
-    const T = window.ArnakText, S = window.ARNAK_SETUP_TEXT[T.lang].sample, cur = T.currency, FX = { USD: 1, ILS: 3.6, GBP: 0.8, EUR: 0.9, JPY: 150, INR: 85, SEK: 10, NOK: 10, DKK: 7, PLN: 4, CZK: 23, HUF: 360, KRW: 1350, TWD: 32, THB: 34, TRY: 35, UAH: 41, RUB: 90, PHP: 57, VND: 25000, IDR: 16000, MXN: 18, ZAR: 18, BRL: 5, ARS: 1000, CLP: 950, COP: 4200, EGP: 49, KES: 129, NGN: 1550 }[cur] || 1;
+    const T = window.ArnakText, S = window.ARNAK_SETUP_TEXT[T.lang].sample, cur = T.currency, FX = rate(cur);
     const a = (v) => (v * FX).toFixed(2).replace('.', T.read.decimal === ',' ? ',' : '.'), today = window.$today(), base = Date.parse(today + 'T00:00:00Z'), day = (back) => new Date(base - back * 864e5).toISOString().slice(0, 10), Y = +today.slice(0, 4), M = +today.slice(5, 7), D = +today.slice(8);
     const at = (ago, d) => { const x = new Date(Date.UTC(Y, M - 1 - ago, d)).toISOString().slice(0, 10); return x <= today ? x : ''; }, w = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };          // w: always the same "chance"
     const SHOPS = [[S[0], 'Food & Drinks', 62, 4], [S[1], 'Food & Drinks', 6, 5], [S[2], 'Transport', 41, 2], [S[3], 'Shopping', 24, 1], [S[4], 'Going out', 48, 2], [S[5], 'Health', 19, 1], [S[6], 'Hobbies', 57, 1], [S[7], 'Bills', 94, 1]], SUBS = [[S[8], 8, 6], [S[9], 11, 12], [S[10], 3, 18]];
@@ -542,7 +544,7 @@ h1{font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.03em;font-we
   let tabs = null; const rows = (range) => { tabs = tabs || make(); const m = /^'?([^'!]+)'?!([A-Z]+)/.exec(range); return JSON.parse(JSON.stringify((m && m[2] === 'A' && tabs[m[1]]) || [])); }, no = async () => { throw Object.assign(new Error('sample'), { code: 'sample' }); };
   const sample = { watch(range, w) { let go = true; Promise.resolve().then(() => { if (go && on) w.data(rows(range), Date.now()); }); return () => { go = false; }; }, read: async (range) => ({ rows: rows(range), at: Date.now() }), refresh() {}, write: no, append: no };
   if (on) { P.sheets = async (...x) => (on ? sample : real.apply(P, x)); if (from) P.from = () => (on ? 0 : from()); }
-  window.ArnakSample = { on: () => on, rows, onStop: (f) => heard.push(f),
+  window.ArnakSample = { on: () => on, rate, rows, onStop: (f) => heard.push(f),
     /* back to the owner's own Sheet, in place: every tab is read again */
     stop() { if (!on) return; on = false; const A = window.ArnakData; for (const id in A.answers) delete A.answers[id]; try { localStorage.removeItem('arnak.tabs'); } catch (e) { /* nothing kept */ } if (!window.__TOUR) window.ArnakFirst.set({ start: null }); window.dash.setParams({}); A.start(); heard.forEach((f) => f()); } };
 })();

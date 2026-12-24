@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הוספת נתונים · ארנק</title>
-<meta name="description" content="ארנק מתחיל ריק. הוא לא מתחבר לבנק לבד: אתם בוחרים מה נכנס.">
+<meta name="description" content="ארנק מתחיל ריק. אתם נותנים את דפי החשבון ל־AI שלכם, והוא מוסיף אותם לגיליון שלכם ב־Google Sheets.">
 <meta name="theme-color" content="#17101d">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <link rel="canonical" href="https://arnak-app.github.io/he/guides/data/">
@@ -21,26 +21,28 @@
   <a class="b g sm" href="https://github.com/arnak-app/arnak" target="_blank" rel="noopener" aria-label="Star on GitHub"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg><span>Star on GitHub</span></a>
 </header>
 <main class="r"><div class="gd"><nav aria-label="מדריכים"><a href="../../guides/">מדריכים</a><a href="../../guides/setup/">הקמה של ארנק</a><a href="../../guides/data/" aria-current="page">הוספת נתונים</a><a href="../../guides/apple-pay/">קניות ב־Apple Pay</a><a href="../../guides/telegram/">התראות על מניות בטלגרם</a><a href="../../guides/make-it-yours/">התאמה אישית</a></nav><article><h1>הוספת נתונים</h1>
-<p>ארנק מתחיל ריק. הוא לא מתחבר לבנק לבד: אתם בוחרים מה נכנס.</p>
-<h2>קובץ CSV או Excel</h2>
-<ol>
-<li>מורידים את הקובץ מהבנק, מחברת האשראי או מהברוקר.</li>
-<li>בארנק לוחצים על <b dir="auto">ייבוא</b> ובוחרים את הקובץ.</li>
-<li>בודקים את השורות שארנק מציג, ועונים אם הוא לא בטוח במשהו.</li>
-<li>מאשרים את ההוספה. שום דבר לא נשמר לפני כן, ואפשר לבטל ייבוא.</li>
-</ol>
-<p>הקובץ לא עובר דרך AI.</p>
-<h2>PDF, סריקה או צילום של דף חשבון</h2>
-<p>נותנים אותו ל־AI שלכם עם הבקשה הזאת:</p>
-<div class="cbox"><p>תוסיף את הנתונים האלה לדשבורד של ארנק ב־Google Sheets, לפי המדריך הזה: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md</bdi></p><button type="button" data-copy="תוסיף את הנתונים האלה לדשבורד של ארנק ב־Google Sheets, לפי המדריך הזה: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md" aria-label="העתקה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
-<p>אם ה־AI שלכם יכול לערוך ב־Google Sheets, הוא מוסיף את השורות ישר לגיליון שלכם: מהבנק, מהאשראי ומדוחות השקעות. אם המספרים לא תואמים למסמך, הוא שואל אתכם קודם. אם הוא לא יכול לערוך שם, או בחלק מהמקרים בהשקעות, הוא מכין קובץ שמייבאים כמו למעלה.</p>
-<p>זה חדש, ונוסה רק עם Claude ועם דפי חשבון מומצאים. ה־AI, והחברה שמפעילה אותו, רואים את המסמך.</p>
+<p>ארנק מתחיל ריק. אתם נותנים את דפי החשבון ל־AI שלכם, והוא מוסיף אותם לגיליון שלכם ב־Google Sheets.</p>
+<h2>1. מחברים את ה־AI ל־Google Sheets</h2>
+<p>הוא צריך גישת עריכה לגיליון. ב־Claude: לוחצים על סימן הפלוס בצ׳אט, אחר כך על <b dir="auto">Connectors</b>, ומפעילים את <b dir="auto">Google Sheets</b>. כדי שהמסמכים יסודרו ב־Drive, מפעילים גם את <b dir="auto">Google Drive</b>. מתחברים עם חשבון Google של הארנק.</p>
+<p>החיבור נותן ל־AI גישה גם לקבצים האחרים שלכם שם, לא רק לארנק. אפשר לכבות אותו אחר כך.</p>
+<p><a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/connect-sheet.md" target="_blank" rel="noopener">כלי AI אחרים ועוד עזרה, ב־GitHub, באנגלית</a></p>
+<h2>2. שולחים לו את המסמכים</h2>
+<p>דפי חשבון מהבנק, מחברת האשראי או מהברוקר: PDF, צילום או אקסל, עד 10 בכל פעם. לא צריך לסדר. מצרפים אותם לצ׳אט עם ההודעה הזאת:</p>
+<div class="cbox"><p>תוסיף את המסמכים שצירפתי לדשבורד של ארנק ב־Google Sheets, ואז תסדר אותם ב־Google Drive בתיקיות המסמכים של ארנק, לפי המדריך הזה: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/add-and-sort.md</bdi></p><button type="button" data-copy="תוסיף את המסמכים שצירפתי לדשבורד של ארנק ב־Google Sheets, ואז תסדר אותם ב־Google Drive בתיקיות המסמכים של ארנק, לפי המדריך הזה: https://github.com/arnak-app/arnak/blob/main/docs/agent/add-and-sort.md" aria-label="העתקה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
+<p>אם המספרים לא תואמים למסמך, הוא שואל אתכם קודם. אחר כך מרעננים את ארנק ורואים את השורות החדשות.</p>
+<p>ההודעה נמצאת גם בארנק, תחת <b dir="auto">הוספת נתונים</b>. שם אפשר גם לבטל מה שנוסף.</p>
+<h2>יש יותר מ־10 מסמכים?</h2>
+<p>שמים את כולם בתיקייה אחת ב־Google Drive. בפעם הבאה ה־AI מוסיף רק את מה שחדש.</p>
+<div class="cbox"><p>תוסיף לדשבורד של ארנק את כל מה שחדש בתיקיית המסמכים של ארנק ב־Google Drive, לפי המדריך הזה: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/add-folder.md</bdi></p><button type="button" data-copy="תוסיף לדשבורד של ארנק את כל מה שחדש בתיקיית המסמכים של ארנק ב־Google Drive, לפי המדריך הזה: https://github.com/arnak-app/arnak/blob/main/docs/agent/add-folder.md" aria-label="העתקה"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
 <h2>רק יתרה</h2>
-<p>לחיסכון, לפנסיה או להלוואה פשוט מקלידים את היתרה. לא צריך קובץ.</p>
-<h2>מנויים, ביטוחים ותשלומים קרובים</h2>
-<p>עוד אין להם טופס בארנק. מקלידים אותם בלשונית המתאימה בגיליון, שורה לכל אחד. <a href="https://github.com/arnak-app/arnak/blob/main/docs/extras.md" target="_blank" rel="noopener">איך זה עובד, ב־GitHub, באנגלית</a></p>
-<p class="note">כדאי להשוות את הסכומים למקור. לא כל בנק או מסמך יעבוד, ואי אפשר לייבא חוזה או תלוש שכר.</p>
-<p><a href="https://github.com/arnak-app/arnak/blob/main/docs/book.md#importing-files" target="_blank" rel="noopener">עוד על ייבוא ב־GitHub, באנגלית</a></p><a class="next" href="../../guides/apple-pay/"><small>הבא</small>קניות ב־Apple Pay</a></article></div></main>
+<p>לחיסכון, לפנסיה או להלוואה פשוט מקלידים את היתרה בארנק. לזה לא צריך AI.</p>
+<h2>כדאי לדעת</h2>
+<ul>
+<li>ה־AI, והחברה שמפעילה אותו, רואים את המסמכים שאתם נותנים לו.</li>
+<li>זה נוסה רק עם Claude, ועם דפי חשבון מומצאים. שמירת המסמכים ב־Drive מתוך צ׳אט רגיל עוד לא נוסתה. כדאי להשוות את הסכומים למקור.</li>
+<li>לא כל מסמך יעבוד. לחוזה או לתלוש שכר אין מקום בארנק.</li>
+<li>מנויים, ביטוחים ותשלומים קרובים מקלידים בלשונית המתאימה בגיליון, שורה לכל אחד. <a href="https://github.com/arnak-app/arnak/blob/main/docs/extras.md" target="_blank" rel="noopener">איך זה עובד, באנגלית</a></li>
+</ul><a class="next" href="../../guides/apple-pay/"><small>הבא</small>קניות ב־Apple Pay</a></article></div></main>
 <footer class="r"><span></span><a href="../../privacy/">פרטיות</a><a href="../../terms/">תנאי שימוש</a><a href="../../accessibility/">נגישות</a></footer>
 <div id="toast" role="status" data-copied="הועתק. עכשיו מדביקים ב־AI שלכם." data-failed="ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית."></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol></svg>

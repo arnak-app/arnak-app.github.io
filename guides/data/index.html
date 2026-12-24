@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add your data · Arnak</title>
-<meta name="description" content="Arnak starts empty. It doesn't connect to your bank by itself: you choose what goes in.">
+<meta name="description" content="Arnak starts empty. You give your statements to your own AI, and it adds them to your Google Sheet.">
 <meta name="theme-color" content="#17101d">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <link rel="canonical" href="https://arnak-app.github.io/guides/data/">
@@ -21,26 +21,28 @@
   <a class="b g sm" href="https://github.com/arnak-app/arnak" target="_blank" rel="noopener" aria-label="Star on GitHub"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg><span>Star on GitHub</span></a>
 </header>
 <main class="r"><div class="gd"><nav aria-label="Guides"><a href="../../guides/">Guides</a><a href="../../guides/setup/">Set up Arnak</a><a href="../../guides/data/" aria-current="page">Add your data</a><a href="../../guides/apple-pay/">Apple Pay purchases</a><a href="../../guides/telegram/">Stock alerts in Telegram</a><a href="../../guides/make-it-yours/">Make it yours</a></nav><article><h1>Add your data</h1>
-<p>Arnak starts empty. It doesn't connect to your bank by itself: you choose what goes in.</p>
-<h2>A CSV or Excel file</h2>
-<ol>
-<li>Download the file from your bank, card or broker.</li>
-<li>In Arnak, press <b dir="auto">Import</b> and choose it.</li>
-<li>Check the lines Arnak shows, and answer if it isn't sure about something.</li>
-<li>Press <b dir="auto">Add</b>. Nothing is saved before that, and an import can be undone.</li>
-</ol>
-<p>The file doesn't pass through an AI.</p>
-<h2>A PDF, a scan or a photo of a statement</h2>
-<p>Give it to your AI with this request:</p>
-<div class="cbox"><p>Add this data to my Arnak dashboard in Google Sheets. Follow this guide: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md</bdi></p><button type="button" data-copy="Add this data to my Arnak dashboard in Google Sheets. Follow this guide: https://github.com/arnak-app/arnak/blob/main/docs/agent/import-pdf.md" aria-label="Copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
-<p>If your AI can edit Google Sheets, it adds the lines straight to yours: bank, card and investment statements. If the numbers don't match the statement, it asks you first. If it can't edit Google Sheets, or in some investment cases, it makes a file that you import as above.</p>
-<p>This is new, and was tried only with Claude and invented statements. Your AI, and the company behind it, see the document.</p>
+<p>Arnak starts empty. You give your statements to your own AI, and it adds them to your Google Sheet.</p>
+<h2>1. Connect your AI to Google Sheets</h2>
+<p>It must be able to edit your Sheet. In Claude: press the plus sign in the chat, then <b dir="auto">Connectors</b>, and switch on <b dir="auto">Google Sheets</b>. To keep your documents sorted in Drive, switch on <b dir="auto">Google Drive</b> too. Sign in with the Google account of your Arnak.</p>
+<p>This gives your AI access to your other files there too, not only Arnak. You can switch it off afterwards.</p>
+<p><a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/connect-sheet.md" target="_blank" rel="noopener">Other AIs, and more help, on GitHub</a></p>
+<h2>2. Send it your documents</h2>
+<p>Bank, card or broker statements: PDF, photo or Excel, up to 10 at a time. No need to sort them. Attach them to a chat with this message:</p>
+<div class="cbox"><p>Add the documents I attached to my Arnak dashboard in Google Sheets, then sort them into my Arnak documents folders in Google Drive. Follow this guide: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/add-and-sort.md</bdi></p><button type="button" data-copy="Add the documents I attached to my Arnak dashboard in Google Sheets, then sort them into my Arnak documents folders in Google Drive. Follow this guide: https://github.com/arnak-app/arnak/blob/main/docs/agent/add-and-sort.md" aria-label="Copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
+<p>If the numbers don't match a statement, it asks you first. Then refresh Arnak to see the new lines.</p>
+<p>Arnak has this message too, under <b dir="auto">Add your data</b>. There you can also undo what was added.</p>
+<h2>More than 10 documents</h2>
+<p>Put them all in one folder in Google Drive. Next time, your AI adds only what is new.</p>
+<div class="cbox"><p>Add everything new in my Arnak documents folder in Google Drive to my Arnak dashboard. Follow this guide: <bdi dir="ltr">https://github.com/arnak-app/arnak/blob/main/docs/agent/add-folder.md</bdi></p><button type="button" data-copy="Add everything new in my Arnak documents folder in Google Drive to my Arnak dashboard. Follow this guide: https://github.com/arnak-app/arnak/blob/main/docs/agent/add-folder.md" aria-label="Copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button></div>
 <h2>Only a balance</h2>
-<p>For savings, a pension or a loan, type in the balance. No file needed.</p>
-<h2>Subscriptions, insurance and upcoming payments</h2>
-<p>These have no form in Arnak yet. Type them in the matching tab of your Sheet, one row each. <a href="https://github.com/arnak-app/arnak/blob/main/docs/extras.md" target="_blank" rel="noopener">How it works, on GitHub</a></p>
-<p class="note">Compare the totals with the original. Not every bank or document will work, and a contract or a payslip can't be imported.</p>
-<p><a href="https://github.com/arnak-app/arnak/blob/main/docs/book.md#importing-files" target="_blank" rel="noopener">More about importing on GitHub</a></p><a class="next" href="../../guides/apple-pay/"><small>Next</small>Apple Pay purchases</a></article></div></main>
+<p>For savings, a pension or a loan, type the balance into Arnak yourself. This needs no AI.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Your AI, and the company behind it, see the documents you give it.</li>
+<li>This was tried only with Claude, and with invented statements. Saving the documents in Drive from an ordinary chat wasn't tried yet. Compare the totals with the original.</li>
+<li>Not every document will work. Arnak has no place for a contract or a payslip.</li>
+<li>Subscriptions, insurance and upcoming payments go in the matching tab of your Sheet, one row each. <a href="https://github.com/arnak-app/arnak/blob/main/docs/extras.md" target="_blank" rel="noopener">How it works</a></li>
+</ul><a class="next" href="../../guides/apple-pay/"><small>Next</small>Apple Pay purchases</a></article></div></main>
 <footer class="r"><span></span><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="../../accessibility/">Accessibility</a></footer>
 <div id="toast" role="status" data-copied="Copied. Now paste it into your AI." data-failed="Could not copy. Select the text and copy it yourself."></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol></svg>

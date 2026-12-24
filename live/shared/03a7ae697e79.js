@@ -1,4 +1,4 @@
-/* Name, country and currency as the owner changed them later (Settings → Your setup), over what the installation saved. Kept with the choices; read once, before anything is drawn.
+/* Name, country and currency as the owner changed them later (Settings → Profile), over what the installation saved. Kept with the choices; read once, before anything is drawn.
    order: how dates in the Sheet are read. It stays as it was once the Sheet holds amounts, whatever country is chosen */
 (function () {
   let s = null; try { s = (JSON.parse(localStorage.getItem('arnak.state') || '{}') || {}).me; } catch (e) { /* private window */ } const M = window.ARNAK_ME; if (!s || !M) return;

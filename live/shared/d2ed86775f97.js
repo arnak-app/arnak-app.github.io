@@ -3,7 +3,7 @@
    No figure is worked out here: book, returns and funds come from mnBookView (core/book-data.js). A period without a return says so and names what is missing; it is never filled with a shorter one. */
 (function () {
   'use strict';
-  const M = window.MN, el = M.el, T = window.ArnakText, C = window.ArnakSettings, MQ = matchMedia('(max-width:640px)'), OWN = '#c77dff', COL = ['#EE5F1E', '#5B8DEF', '#B8892B', '#9B72E6', '#2A9FB8'], GREY = '#5A5C63';
+  const M = window.MN, el = M.el, T = window.ArnakText, C = window.ArnakSettings, MQ = matchMedia('(max-width:640px)'), OWN = '#EE5F1E', COL = ['#EE5F1E', '#5B8DEF', '#B8892B', '#9B72E6', '#2A9FB8'], GREY = '#5A5C63';
   const add = (p, ...k) => { p.append(...k.filter((x) => x != null && x !== false)); return p; }, iso = (s) => '\u2066' + s + '\u2069', fsi = (s) => '\u2068' + s + '\u2069', num = (v, d) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), zero = (v, d) => !/[1-9]/.test(num(v, d));
   const btn = (c, x, f) => { const b = el('button', c, x); b.type = 'button'; if (f) b.onclick = f; return b; }, warn = (x) => add(el('span', 'pb-warn'), Object.assign(el('i', '', '!'), { ariaHidden: 'true' }), x), cl = (v) => (v == null || Math.abs(v) < 5e-5 ? '' : v > 0 ? 'up' : 'dn');
   const both = (a, b) => (a == null || b == null ? null : a + b);
@@ -214,8 +214,8 @@
     for (const [v, g] of P) { const c = el('span', 'n ' + cl(g), g != null && v / A.sum > 0.06 ? arrow(g) : ''); c.style.cssText = `flex:${v} 1 0;min-width:0`; over.append(c); }
     return add(card, add(el('div', 'pb-ahd'), el('div', 'mn-ct pb-fg', $t('common.myPortfolio')), add(el('div', 'pb-tot'), add(el('span'), $t('investments.portfolioTotal') + ' ', el('b', 'n', m(total()))), good.length ? add(el('span'), $t('investments.totalProfit') + (most ? ' (' + $t('common.partial') + ')' : '') + ' ', el('b', 'n ' + cl(gain), sm(gain) + (cost ? ' · ' + pc(gain / cost) : ''))) : null)), over, bar, add(el('div', 'mn-tbox'), table(A)));
   }
-  function computer(host, alone) {
-    const wl = alone ? null : document.getElementById('watchlist'), r = result(), good = ok(r), l = list(), miss = shown().flatMap((a) => (a.value == null ? [a.name] : a.miss)), own_ = alone ? [] : [...document.querySelectorAll('#stocks .my-card')], can = has(r), T_ = tiles(assets(true)), grid = host.classList.contains('inv-gs-wrap'), main = el('div', 'pb-main'); if (!grid) { host.replaceChildren(); if (wl) host.append(wl); host.append(main); if (T_.length) main.append(add(el('div', 'mn-tick'), ...T_.map((t) => t[1]))); }
+  function computer(host) {
+    const wl = document.getElementById('watchlist'), r = result(), good = ok(r), l = list(), miss = shown().flatMap((a) => (a.value == null ? [a.name] : a.miss)), own_ = [...document.querySelectorAll('#stocks .my-card')], can = has(r), T_ = tiles(assets(true)), grid = host.classList.contains('inv-gs-wrap'), main = el('div', 'pb-main'); if (!grid) { host.replaceChildren(); if (wl) host.append(wl); host.append(main); if (T_.length) main.append(add(el('div', 'mn-tick'), ...T_.map((t) => t[1]))); }
     const P = el('section', 'mn-card pb-pf'), t = el('div', 'pb-ttl'), box = el('div', 'mn-pl pb-ch'), name = title() + (base !== T.currency ? ' · ' + base : ''); P.id = 'pb-chart'; t.append(btn('pb-name', name, () => menu(t, [...(l.length > 1 ? [[accItems(), S.acc, setAcc]] : []), [curItems(), base, setBase, $t('returns.showIn')]])));
     const chip = good ? el('span', 'mn-chip n ' + (zero(pct(r) * 100, 1) ? 'flat' : pct(r) > 0 ? 'good' : 'bad'), (r.gain == null ? '' : sm(r.gain) + ' ') + iso('(' + pc(pct(r)) + ')') + ' · ' + ago(r)) : null, notes = add(el('div', 'pb-notes'), miss.length ? warn($t('returns.without', { x: iso([...new Set(miss)].slice(0, 2).join(', ')) + (new Set(miss).size > 2 ? ' +' + (new Set(miss).size - 2) : '') })) : null, part() ? cover() : null, good && r.exact === false ? warn($t('returns.estimated')) : null);
     P.append(add(el('div', 'pb-hd'), add(el('div', 'mn-hd pf-hd'), add(el('div', 'mn-v'), el('span', 'n', m(total(), '', 2)), chip), t), notes.children.length ? notes : null));
@@ -250,16 +250,14 @@
   /* the chart follows its card: the window, or the owner's hand on the corner */
   const sizes = new ResizeObserver((l) => { const b = l[l.length - 1].target, now = b.clientWidth + 'x' + b.clientHeight; if (!b.isConnected || !b.clientWidth || now === size) return; const first = !size; size = now; if (!first || !b.querySelector('svg')) { if (has(result())) draw(b); } });
   const home = () => { const wl = document.getElementById('watchlist'); if (host && !host.classList.contains('inv-gs-wrap') && host.contains(wl)) { const w = document.querySelector('.inv-gs [gs-id="watchlist"] .grid-stack-item-content') || document.querySelector('#stocks .mn-g.inv2'); if (w) w.prepend(wl); } if (host && !host.classList.contains('inv-gs-wrap')) { document.querySelector('#stocks .inv-main').append(...host.querySelectorAll('.my-card')); host.remove(); } const was = host; host = null; document.getElementById('stocks').classList.remove('pb-on'); if (was && was.classList.contains('inv-gs-wrap')) { was.classList.remove('pb'); if (window.mnInvGrid) window.mnInvGrid.clear(); } };
-  let slot = null; const mini = (b) => { slot = b; if (!refresh()) return; const t = el('div'); computer(t, true); const c = t.querySelector('.pb-pf'); c.id = 'my-chart'; b.replaceChildren(c); draw(c.querySelector('.pb-ch')); };
   function paint() {
-    if (slot && slot.offsetWidth) mini(slot);
     const page = document.getElementById('stocks'); if (!page) return; if (MQ.matches) { if (host) home(); page.classList.toggle('pb-on', !!refresh()); if (window.M3KIT) window.M3KIT.render(); return; } if (!refresh()) { if (host || page.classList.contains('pb-on')) home(); return; } page.classList.add('pb-on'); if (page.hidden) return;
     const G = window.mnInvGrid && window.mnInvGrid.wrap(); if (host && G && host !== G) { home(); page.classList.add('pb-on'); } if (!host) { if (G) { host = G; G.classList.add('pb'); } else { host = el('div', 'pb'); page.prepend(host); } } const box = host.querySelector('.pb-as .mn-tbox'), down = box ? box.scrollTop : 0, a = document.activeElement, k = host.contains(a) && a.dataset.k, y = page.scrollTop; computer(host); page.scrollTop = y; if (down) { const t = host.querySelector('.pb-as .mn-tbox'); if (t) t.scrollTop = down; } if (k) { const b = host.querySelector('[data-k="' + CSS.escape(k) + '"]'); if (b) b.focus({ preventScroll: true }); } sig = V; held = get('holdings');
   }
   /* only when the figures changed: a redraw under the owner's hand would close an open list */
   const maybe = () => { const v = view(); if (MQ.matches) return; if (v !== sig || get('holdings') !== held || !v || !host || !host.isConnected || !host.contains(document.getElementById('watchlist'))) paint(); };
   window.dash.onData(maybe); document.addEventListener('mn:go', () => { sig = null; requestAnimationFrame(maybe); }); MQ.addEventListener('change', () => { sig = null; paint(); }); document.addEventListener('mn:settings', (e) => { if (/^inv\./.test(e.detail) && host && !document.getElementById('stocks').hidden) { if (e.detail === 'inv.range') S.range = null; sig = null; requestAnimationFrame(maybe); } });
-  window.ArnakPortfolio = { chart: mini, on: () => !!refresh(), phone, paint, fundList, state: S, leave: () => { if (host) home(); }, keys: () => (refresh() ? tileList().map((t) => t.key) : []), rows: () => { if (!refresh()) return null; const A = assets(true); return { open: [...A.l, ...A.only, ...(zero(A.cash, 2) ? [] : [1])], closed: sold(true) }; } };
+  window.ArnakPortfolio = { on: () => !!refresh(), phone, paint, fundList, state: S, leave: () => { if (host) home(); }, keys: () => (refresh() ? tileList().map((t) => t.key) : []), rows: () => { if (!refresh()) return null; const A = assets(true); return { open: [...A.l, ...A.only, ...(zero(A.cash, 2) ? [] : [1])], closed: sold(true) }; } };
 })();
 
 ;
@@ -771,7 +769,7 @@
   function moreSheet() {
     openSheet('', (b) => {
       const me = el('div', 'm3-me'); const av = document.querySelector('.mn-who .mn-av'); if (av) me.append(av.cloneNode(true));
-      const t = el('div', 'tx'); t.append(el('div', 'nm', window.ARNAK_ME.name), el('div', 'sb', window.ARNAK_ME.email)); me.append(t); b.append(me);
+      const t = el('div', 'tx'); t.append(el('div', 'nm', window.ARNAK_ME.name), el('div', 'sb', window.ARNAK_ME.email)); me.append(t); if (window.ArnakSettingsUI.kit.pages.setup) { t.append(el('div', 'ed', window.ARNAK_SETUP_TEXT[window.ArnakText.lang].editMe)); me.append(el('i', 'st-go')); me.setAttribute('role', 'button'); me.tabIndex = 0; me.onclick = () => { hap(); window.ArnakSettingsUI.phone('setup', true); }; me.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); me.click(); } }; } b.append(me);
       const n = alertCount(); const bellIc = el('span', 'ic'); const bs = document.querySelector('#bell svg'); if (bs) bellIc.append(bs.cloneNode(true));
       const ar = row({ logo: bellIc, name: $t('common.alerts'), value: n ? String(n) : '', vcls: n ? 'm3-cnt' : '', tap: () => alertsSheet() });
       const rows = extra().map((id) => {
@@ -782,7 +780,7 @@
       const hn = window.mnHealth ? window.mnHealth.count() : 0, hl = window.mnHealth ? window.mnHealth.level() : 0;
       const hic = el('span', 'ic'); const gs = document.querySelector('#gear svg'); if (gs) hic.append(gs.cloneNode(true));
       const hr = row({ logo: hic, name: $t('common.settings'), value: hn ? $t('phone.toReview', { x: hn }) : '', vcls: hn ? 'm3-hst l' + hl : 'mut', tap: () => window.ArnakSettingsUI.phone() });
-      const ed = el('button', 'm3-edit', $t('phone.editTabBar')); ed.type = 'button'; ed.onclick = () => { hap(); window.ArnakSettingsUI.phone('nav', true); }; const im = window.ArnakImportUI.can() ? row({ logo: Object.assign(el('span', 'ic'), { innerHTML: window.ArnakImportUI.icon }), name: $t('import.title'), value: '', tap: () => window.ArnakImportUI.enter() }) : null; b.append(grp(...[ar, im, hr].filter(Boolean)), ...(rows.length ? [grp(...rows)] : []), ed);
+      const ed = el('button', 'm3-edit', $t('phone.editTabBar')); ed.type = 'button'; ed.onclick = () => { hap(); window.ArnakSettingsUI.phone('nav', true); }; const im = window.ArnakImportUI.can() ? row({ logo: Object.assign(el('span', 'ic'), { innerHTML: window.ArnakImportUI.icon }), name: window.ArnakImportUI.title(), value: '', tap: () => window.ArnakImportUI.enter() }) : null, xi = el('span', 'ic'), xs = document.querySelector('#nav-explore svg'); if (xs) xi.append(xs.cloneNode(true)); const xr = row({ logo: xi, name: $t('explore.menu'), value: '', tap: () => { closeSheet(); go('explore'); } }); b.append(grp(...[ar, im, xr, hr].filter(Boolean)), ...(rows.length ? [grp(...rows)] : []), ed);
     }, settle);
   }
   more.addEventListener('click', moreSheet);
@@ -790,7 +788,7 @@
 
   window.addEventListener('mn:go', (e) => {
     const id = e.detail;
-    more.classList.toggle('on', extra().includes(id)); more.setAttribute('aria-current', extra().includes(id) ? 'page' : 'false');
+    const inMore = id === 'explore' || extra().includes(id); more.classList.toggle('on', inMore); more.setAttribute('aria-current', inMore ? 'page' : 'false');
     if (!NAV.onPhone(id) && phone.matches) { setTimeout(() => go('summary'), 0); return; }
     closeSheet();
     setTimeout(() => render(id), 0);
@@ -1163,7 +1161,8 @@
 
 ;
 /* the app's version and what changed, newest first. One entry per release */
-window.ARNAK_VERSION = { v: '2026.12.7', log: [
+window.ARNAK_VERSION = { v: '2026.12.8', log: [
+  { d: '2026-12-24', v: '2026.12.8', t: [$t('news.aiAddsYourData'), $t('news.exploreScreens'), $t('news.moneyAssistant')] },
   { d: '2026-12-24', v: '2026.12.7', t: [$t('news.alertsSayNotConnected'), $t('news.onlyWhatYouHave'), $t('news.watchlistWithoutAGap')] },
   { d: '2026-12-24', v: '2026.12.6', t: [$t('news.importBankCardBroker'), $t('news.investmentsAllAccounts'), $t('news.monthWithoutIncome'), $t('news.runsInYourSheet'), $t('news.makeItYours')] },
   { d: '2026-12-22', v: '2026.12.5', t: [$t('news.everyCardBankFundAnd'), $t('news.swipeBetweenCardsOnThe'), $t('news.fastLoadingEvenWithA'), $t('news.moreAccurateDetectionOfCard')] },
@@ -1275,7 +1274,7 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
       /* a new owner sees only what reports in their Sheet; a line that was never set up isn't a missing report */
       const has = (k) => !window.ArnakFirst.on() || of(k), upd = [has('quick_log') && fact($t('settings.purchases'), last('quick_log'), null, lv('quick_log')), has('bank_check') && fact($t('settings.bankAndCards'), last('bank_check'), null, lv('bank_check')), (wait || has('statements')) && fact($t('settings.investmentStatements'), wait === 1 ? $t('settings.1WaitingForApproval') : wait ? $t('settings.waitingForApproval', { x: wait }) : last('statements'), wait ? $t('settings.approveThemInTheSheets') : null, wait ? 1 : lv('statements')), has('backup') && fact($t('settings.backup'), last('backup'), null, lv('backup'))].filter(Boolean);
       b.append(group(null, [link('health', c ? $t('settings.toReview', { x: c }) : $t('settings.allGood'), c ? window.mnHealth.level() : 0)]), ...(upd.length ? [group($t('common.lastUpdated'), upd)] : []),
-        group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null, window.ArnakSettingsUI.kit.answers ? window.ArnakSettingsUI.kit.answers() : null])); } },
+        group($t('settings.aboutArnak'), [link('news', $t('settings.version', { x: ltr(window.ARNAK_VERSION.v) })), window.ArnakSettingsUI.kit.update ? window.ArnakSettingsUI.kit.update() : null])); } },
     health: { up: 'data', read: true, name: () => $t('settings.dataStatus'), live: () => J(health()) + dash.data('health_status').status + sick(), fill(b) {
       const list = health(), iss = window.mnHealth.issues(); const none = list && !list.length && dash.data('health_status').status === 'ok'; if (!list || (!list.length && !none)) { b.append(empty(list ? $t('common.loading') : $t('settings.couldntReadTheDataStatus'), !list)); return; }
       if (iss.length) b.append(group($t('settings.needsAttention'), [link('issues', String(iss.length), 1)]));
@@ -1365,7 +1364,8 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
   const V = ['inv.range', 'inv.fund', 'inv.unit'], seen = V.map((k) => C.get(k)); ST.ready.then(() => { mark(); if (used) return; first(); V.forEach((k, i) => { if (C.get(k) !== seen[i]) document.dispatchEvent(new CustomEvent('mn:settings', { detail: k })); }); });
   window.ArnakSettingsUI = { open, phone, eye,
     /* for pages kept in a file of their own (import.js) */
-    kit: { el, line, group, link, fact, seg, flip, empty, icon: IC, svg, pages: PAGES, go, back: goBack, at: () => (where ? at : ''), stay: () => { if (where) show('stay'); } } };
+    kit: { /* another section of the settings, with its own place in the side list and on the phone: first, or before Data */
+      section(id, icon, first) { if (TOP.includes(id)) return; IC[id] = svg(icon); if (first) { TOP.unshift(id); if (!where && at === 'general') at = id; } else TOP.splice(TOP.indexOf('data'), 0, id); }, el, line, group, link, fact, seg, flip, empty, icon: IC, svg, pages: PAGES, go, back: goBack, at: () => (where ? at : ''), stay: () => { if (where) show('stay'); } } };
 })();
 
 ;
@@ -1374,6 +1374,8 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
    What the file holds and what is written is decided in app/import/. Here it is shown and asked. Every line of the file is in one of the lists, and nothing is added while a question is open. */
 (function () {
   'use strict';
+  /* The owner's AI adds the documents: the page says how, and keeps what was added with its undo. Reading a file in the app itself is switched off; fileImport: true in the personal settings brings its screens back */
+  const FILES = !!window.ARNAK_ME.fileImport, TITLE = () => $t(FILES ? 'import.title' : 'add.title');
   const I = window.ArnakImport, D = window.ArnakImportFormats, B = window.ArnakRecords, K = window.ArnakSettingsUI.kit, S = I.S, { el, line, group, link, fact, seg, flip, pages, go } = K, T = window.ArnakText, ltr = (t) => '\u2066' + t + '\u2069', own = (t) => '\u2068' + t + '\u2069';          // own: a name in any language keeps its own direction
   const N = new Intl.NumberFormat(T.lang === 'he' ? 'he' : 'en-US', { maximumFractionDigits: 8 }), money = (v, c) => { if (v == null) return '—'; let f; try { f = new Intl.NumberFormat('en-US', { style: 'currency', currency: c, currencyDisplay: 'narrowSymbol' }).format(Math.abs(v)); } catch (e) { f = c + ' ' + N.format(Math.abs(v)); } return ltr((v < 0 ? '−' : '') + f); };
   const day = (d) => (d ? T.short(d, true) : '—'), kinds = () => (S.map && S.map.kind === 'positions' ? 'holdings' : 'moves'), type = (t) => $t('import.type.' + t), many = (n) => $t('import.' + kinds(), { n }), P = () => S.plan;
@@ -1385,10 +1387,51 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
   /* a row that opens a list: one page serves all of them */
   const listed = (view, label, n, lv) => { const b = el('button', 'st-row st-link'); b.type = 'button'; b.dataset.k = 'go-imp_list' + view; b.append(el('span', 'st-t', label), el('span', 'st-v' + (lv ? ' l' + lv : ''), N.format(n)), el('i', 'st-go')); b.onclick = () => { S.view = view; S.more = 100; go('imp_list', 'go-imp_list' + view); }; return b; };
   const why = (r) => $t('import.why.' + ({ quote: 'columns', repeated: 'repeated', unknown: 'unreadable' }[r.why] || r.why)) + (r.what && !['columns', 'quote', 'direction'].includes(r.why) && !(r.why === 'missing') ? ' · ' + ltr(r.what) : '');
-  const ERR = ['excel', 'pdf', 'page', 'binary', 'empty', 'table', 'open', 'read', 'tab', 'heading', 'gap', 'lost', 'changed', 'dates', 'permission', 'write', 'undo', 'gone', 'many'], error = (e) => $t('import.err.' + (ERR.includes(e.id) ? e.id : 'write'), { tab: e.tab || '', row: e.row || '', n: e.n || '', rows: (e.rows || []).slice(0, 8).join(', ') });
+  const ERR = ['excel', 'pdf', 'page', 'binary', 'empty', 'table', 'open', 'read', 'tab', 'heading', 'gap', 'lost', 'changed', 'dates', 'permission', 'write', 'undo', 'gone', 'many', 'unknown'], error = (e) => $t('import.err.' + (ERR.includes(e.id) ? e.id : 'write'), { tab: e.tab || '', row: e.row || '', n: e.n || '', rows: (e.rows || []).slice(0, 8).join(', ') });
 
   /* ---------- the first page: three tabs ---------- */
   const IC = { file: K.svg('<path d="M12 15.500V5M7.500 9.500L12 5l4.500 4.500M5 15v3.500h14V15"/>'), bank: K.svg('<rect x="3.500" y="6" width="17" height="12.500" rx="2.500"/><path d="M3.500 10.500h17M7 15h4"/>'), investments: K.icon.inv, retirement: K.svg('<path d="M4 11l8-6 8 6M6 10v9h12v-9"/><path d="M12 12v4"/>'), custom: K.svg('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>') }, icon = (n) => { const i = el('span', 'imp-ic'); i.innerHTML = IC[n]; return i; };
+  /* ---------- the page without files: three steps for the owner's own AI ---------- */
+  const GUIDE = 'https://github.com/arnak-app/arnak/blob/main/docs/agent/', ASK = { sort: 'add-and-sort', folder: 'add-folder' };
+  /* to the clipboard. Some browsers refuse inside Google's frame: then the older way, and at last the text itself, selected */
+  async function copy(text, after, done) {
+    try { await navigator.clipboard.writeText(text); done(true); return; } catch (e) { /* below */ } const t = el('textarea', 'imp-ta'); t.readOnly = true; t.dir = 'auto'; t.setAttribute('aria-label', $t('add.copyThis')); t.value = text; const old = after.parentNode.querySelector('textarea'); if (old) old.remove(); after.after(t); t.focus(); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (x) { /* it stays selected */ } if (ok) t.remove(); done(ok);
+  }
+  const guided = (text, k) => text + ' ' + $t('add.guide') + ' ' + GUIDE + ASK[k] + '.md';
+  function message(k) {
+    const q = el('div', 'imp-say'), said = el('span', '', $t('add.say.' + k)), b = button($t('add.copy'), () => copy(guided($t('add.say.' + k), k), q, (ok) => { if (ok) { b.textContent = $t('add.copied'); b.focus(); } else { const n = el('small', '', $t('add.selected')); n.setAttribute('role', 'status'); q.replaceWith(n); } }), 'pri', 'add-copy'); b.setAttribute('aria-live', 'polite'); said.dir = 'auto'; q.append(said, b); return q;
+  }
+  /* empty folders in Google Drive, one for each kind the owner chose in the first setup and an AI can add. The owner's AI makes them: the app has no access to Drive, and says so. The names stay the same in every message: the AI compares them to see what is missing */
+  const FOLDERS = [['bank', 'bank'], ['cards', 'cards'], ['invest', 'invest'], ['pension', 'pension', 'savings']];
+  const folders = () => { const F = window.ArnakFirst, mine = F && F.on() ? F.track() : [], l = FOLDERS.filter(([, ...k]) => k.some((x) => mine.includes(x))); return (l.length ? l : FOLDERS).map(([n]) => $t('add.folder.' + n)); };
+  function maker() {
+    const box = el('div', 'imp-make'), tree = el('div', 'imp-tree'), list = el('ul'), names = folders(), said = el('p', 'imp-told'), b = button($t('add.make'), () => copy(guided($t('add.say.make', { list: names.join(', ') }), 'folder'), said, (ok) => { said.textContent = $t(ok ? 'add.madeCopied' : 'add.madeSelected'); said.classList.add('on'); if (ok) b.focus(); }), 'pri', 'add-make'), icon1 = () => { const i = el('i'); i.innerHTML = K.svg('<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'); return i; };
+    said.setAttribute('role', 'status'); const root = el('b'); root.append(icon1(), $t('add.folder.root')); list.append(...names.map((n) => { const i = el('li'); i.append(icon1(), n); return i; })); tree.append(root, list); box.append(tree, b, said); return box;
+  }
+  const connect = () => { const a = el('a', '', $t('add.connect')); a.href = GUIDE + 'connect-sheet.md'; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  function steps(b, l) {
+    const o = el('ol', 'imp-steps');
+    o.append(...l.map(([t, ...more]) => { const i = el('li'); i.append(el('b', '', $t(t))); i.append(...more.map((m) => (typeof m === 'string' ? el('small', '', $t(m)) : m))); return i; })); b.append(o);
+  }
+  const seen = () => el('p', 'imp-note', $t('add.sees'));
+  /* a small drawn chat: what the owner sends, and what comes back. Drawn, so that it fits every AI and both languages */
+  const DRAW = { copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="2.500"/><path d="M15.500 8.500v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>', clip: '<path d="M19 11.500l-7.200 7.200a4.200 4.200 0 0 1-6-6l7.700-7.700a2.800 2.800 0 0 1 4 4l-7.600 7.600a1.400 1.400 0 0 1-2-2l6.700-6.700"/>', send: '<path d="M12 19V5.500M6 11.500l6-6 6 6"/>', check: '<path d="M5.500 12.500l4.200 4.200 8.800-9.200"/>', doc: '<path d="M7 3.500h6.500L18 8v12.500H7z"/><path d="M13.500 3.500V8H18M9.800 12.500h5.400M9.800 16h5.400"/>', photo: '<rect x="4" y="5" width="16" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.500"/><path d="M4.500 17l5-4 3.500 2.500 3-2.500 3.500 3"/>', table: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.500h16M10 5v14"/>' };
+  const drawn = (k) => { const i = el('i'); i.innerHTML = K.svg(DRAW[k]); return i; };
+  function chat() {
+    const c = el('div', 'imp-chat'), me = el('div', 'me'), files = el('div', 'f'), ai = el('div', 'ai'), tick = el('span', 'ok'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', $t('add.chat.label'));
+    files.append(...[['doc', 'PDF'], ['photo', $t('add.chat.photo')], ['table', 'Excel']].map(([k, t]) => { const f = el('span', k); f.append(drawn(k), t); return f; })); me.append(files, el('p', '', $t('add.chat.me'))); tick.append(drawn('check')); ai.append(tick, el('p', '', $t('add.chat.ai'))); c.append(me, ai); return c;
+  }
+  function mine(b) {
+    const text = $t('add.say.sort', { list: folders().join(', ') }), box = el('div', 'imp-make'), told = el('p', 'imp-told'), what = el('details', 'imp-what'), go1 = button($t('add.copyIt'), () => copy(guided(text, 'sort'), told, (ok) => { told.textContent = $t(ok ? 'add.sortCopied' : 'add.selected'); told.classList.add('on'); if (ok) go1.focus(); }), 'pri', 'add-copy'); told.setAttribute('role', 'status'); what.append(el('summary', '', $t('add.what')), el('p', '', text)); box.append(go1, told, what);
+    const o = el('ol', 'imp-steps ic'), step = (k, t, ...more) => { const i = el('li'), x = drawn(k); x.setAttribute('aria-hidden', 'true'); i.append(x, el('b', '', $t(t)), ...more.map((m) => (typeof m === 'string' ? el('small', '', $t(m)) : m))); return i; }; o.append(step('copy', 'add.s1', box), step('clip', 'add.s2', 'add.s2s', 'add.history'), step('send', 'add.s3', 'add.s3s'));
+    const n = el('p', 'imp-note', $t('add.can') + ' '); n.append(connect());
+    b.append(chat(), o, group(null, [opens('go-imp_folder', $t('add.many'), $t('add.manySub'), '', 0, () => go('imp_folder', 'go-imp_folder')), past().length ? opens('go-imp_past', $t('add.past'), $t('add.pastSub'), '', 0, () => { S.more = 0; go('imp_past', 'go-imp_past'); }) : null]), n, seen());
+  }
+  if (!FILES) {
+    pages.imp_folder = { up: 'imp', read: true, name: () => $t('add.folder'), fill(b) { const p = el('div', 'imp-panel'); steps(p, [['add.makeH', maker()], ['add.put', 'add.putS'], ['add.sendH', message('folder')]]); const n = el('p', 'imp-note', $t('add.drive') + ' '); n.append(connect()); p.append(n, seen()); b.append(p); } };
+    pages.imp_past = { up: 'imp', read: true, name: () => $t('add.past'), live: () => LIVE(), fill: (b) => earlier(b) };
+  }
   /* what a file can be for. A kind of file belongs here only when it can really be imported */
   const PURPOSES = ['bank', 'investments', 'retirement', 'custom'], TABS = ['import', 'history', 'formats'];
   const tabRows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : []; }, past = () => (tabRows('b_imports').length ? I.history({ Imports: tabRows('b_imports'), Activity: tabRows('b_activity'), Positions: tabRows('b_positions') }) : []);
@@ -1413,7 +1456,7 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
   const opens = (k, title, sub, value, lv, f) => { const r = el('button', 'st-row st-link'), t = el('div', 'st-t'); r.type = 'button'; r.dataset.k = k; t.append(el('span', '', title), el('small', '', sub)); r.append(t); if (value) r.append(el('span', 'st-v' + (lv ? ' l' + lv : ''), value)); r.append(el('i', 'st-go')); r.onclick = f; return r; };
   const used = (x) => [x.account ? named(x.account) : '', x.used ? ltr(day(x.used)) : ''].filter(Boolean).join(' · ') || ltr(x.header.slice(0, 4).join(' · '));
   function first(b) {
-    if (S.error) b.append(info(error(S.error), true)); b.append(zone(), bar(button($t('import.paste'), to('imp_paste'), 'imp-quiet', 'go-imp_paste')));
+    if (S.error) { b.append(info(error(S.error), true)); if (S.error.id === 'unknown' && S.held) b.append(bar(button($t('import.byHand'), () => I.byHand(), '', 'by-hand'))); } b.append(zone(), bar(button($t('import.paste'), to('imp_paste'), 'imp-quiet', 'go-imp_paste')));
     const f = I.formats().slice(0, 3); if (f.length) b.append(group($t('import.recent'), f.map((x, i) => opens('recent' + i, ltr(x.name), used(x), '', 0, () => start('', x))))); b.append(cards()); const q = K.prices('imp'); if (q) b.append(group(null, [q]));
   }
   const state = (h) => (h.state === 'undone' ? $t('import.undone') : h.state === 'part' ? $t('import.partOf', { a: N.format(h.live + h.cancelled), b: N.format(h.rows) }) : $t('import.countRows', { n: h.live }));
@@ -1513,7 +1556,7 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
   function stopped(b) { b.append(info(error(S.error), true), group(null, [fact($t('import.written'), S.done == null ? '—' : N.format(S.done) + ' / ' + N.format(S.total))]), bar(button($t('import.goOn'), () => I.resume(), 'pri', 'goon'), button($t('import.otherFile'), I.reset, '', 'other'))); }
   const LIVE = () => [S.step, S.done, past().map((h) => h.live + '/' + h.cancelled), tabRows('b_activity').length, window.ArnakPrices.missing().length].join();
   /* a file that is open stays where it was when another tab, or another section of the settings, is looked at */
-  pages.imp = { read: true, name: () => $t('import.title'), live: LIVE, fill(b) { const p = el('div', 'imp-panel'), t = S.tab || 'import'; p.id = 'imp-panel'; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'imp-tab-' + t); b.append(tabs(), p); (t === 'history' ? earlier : t === 'formats' ? formats : { review, sheets, stopped, done: finished, reading: progress, writing: progress }[S.step] || first)(p); } };
+  pages.imp = { read: true, name: TITLE, live: LIVE, fill(b) { if (!FILES) { const p = el('div', 'imp-panel'); p.id = 'imp-panel'; mine(p); b.append(p); return; } const p = el('div', 'imp-panel'), t = S.tab || 'import'; p.id = 'imp-panel'; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'imp-tab-' + t); b.append(tabs(), p); (t === 'history' ? earlier : t === 'formats' ? formats : { review, sheets, stopped, done: finished, reading: progress, writing: progress }[S.step] || first)(p); } };
 
   /* ---------- pasted text ---------- */
   pages.imp_paste = { up: 'imp', read: true, name: () => $t('import.paste'), fill(b) { const t = el('textarea', 'imp-ta'), ok = button($t('import.continue'), async () => { const v = S.text; S.text = ''; I.paste(v); S.tab = 'import'; K.back(); }, 'pri', 'paste-ok'); t.dir = 'auto'; t.dataset.k = 'imp-text'; t.value = S.text || ''; t.spellcheck = false; t.setAttribute('aria-label', $t('import.csvText')); t.placeholder = 'Date,Type,Symbol,Quantity,Price,Amount'; ok.disabled = !t.value.trim(); t.oninput = () => { S.text = t.value; ok.disabled = !t.value.trim(); }; b.append(t, bar(ok)); } };
@@ -1553,7 +1596,7 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
     if (cash() && open.length > 1) b.append(bar(button($t('import.allCount'), () => { for (const k of open) S.map.types[k] = k[0] === '+' ? 'income' : 'spending'; I.again(); K.stay(); }, '', 'all-count'))); b.append(group(null, Object.keys(w).sort((a, z) => !!w[a].type - !!w[z].type || w[z].n - w[a].n).map((k, i) => select('t' + i, w[k].label ? $t(k[0] === '+' ? 'import.cameIn' : 'import.wentOut') + ' · ' + own(w[k].label) : ltr(k), [...(w[k].type ? [] : [['', $t('import.pick')]]), ...opts], w[k].type, (v) => { S.map.types[k] = v; I.again(); }, $t('import.times', { n: N.format(w[k].n) }))))); } };
 
   /* ---------- one earlier import, and undo ---------- */
-  pages.imp_old = { up: 'imp', read: true, name: () => $t('import.anImport'), live: LIVE, fill(b) {
+  pages.imp_old = { up: FILES ? 'imp' : 'imp_past', read: true, name: () => $t(FILES ? 'import.anImport' : 'add.past'), live: LIVE, fill(b) {
     const h = past().find((x) => x.id === S.old); if (!h) return; if (S.oldError) b.append(info(error(S.oldError), true)); b.append(group(null, [fact($t('import.file'), h.file === '—' ? $t('import.pasted') : ltr(h.file)), fact($t('import.account'), named(h.account)), fact($t('import.addedOn'), day(h.date)), h.from ? fact($t('import.period'), day(h.from) + ' – ' + day(h.to)) : null, fact($t('import.written'), state(h), null, h.state === 'part' ? 1 : 0), h.left ? fact($t('import.notAdded'), N.format(h.left), ltr(h.lines), 1) : null]));
     if (h.live) { const u = button(S.undoing ? $t('import.undoing') : S.sure ? $t('import.undoSure', { n: N.format(h.live) }) : $t('import.undo'), async () => { if (!S.sure) { S.sure = true; K.stay(); return; } S.undoing = true; S.oldError = null; K.stay(); try { await I.undo(h.id); } catch (e) { S.oldError = e.problem || { id: 'write' }; } S.undoing = S.sure = false; if (S.step === 'done') I.reset(); K.stay(); }, S.sure ? 'imp-danger' : '', 'do-undo'); u.disabled = !!S.undoing; b.append(bar(u)); }
   } };
@@ -1561,10 +1604,10 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
   let asked = null; I.onChange(() => { if (!/^imp/.test(K.at())) return; if (S.step === 'review' && S.purpose === 'custom' && S.map !== asked) { asked = S.map; S.tab = 'import'; if (K.at() === 'imp') { go('imp_cols', 'go-imp_cols'); return; } } K.stay(); });
 
   /* ---------- the ways in: the toolbar, and the pages a file belongs to ---------- */
-  const way = (cls, purpose, label) => { const b = el('button', cls), t = $t('import.title'); b.type = 'button'; b.innerHTML = K.icon.imp; if (label) b.append(el('span', '', label)); else { b.setAttribute('aria-label', t); b.title = t; } b.onclick = () => enter(purpose); return b; };
+  const way = (cls, purpose, label) => { const b = el('button', cls), t = TITLE(); b.type = 'button'; b.innerHTML = K.icon.imp; if (label) b.append(el('span', '', label)); else { b.setAttribute('aria-label', t); b.title = t; } b.onclick = () => enter(purpose); return b; };
   function enter(purpose) { if (S.step === 'home') { S.purpose = purpose || ''; S.prefer = null; S.error = null; } S.tab = 'import'; if (matchMedia('(max-width:640px)').matches) window.ArnakSettingsUI.phone('imp', true); else window.ArnakSettingsUI.open('imp'); }
-  if (I.can()) { const bell = document.getElementById('bell'); bell.before(way('mn-bell imp-way d-only', '')); for (const [q, p] of [['#portfolio .pf-hd', 'investments'], ['#pen-k1', 'retirement']]) { const h = document.querySelector(q); if (h) h.append(way('imp-here d-only', p, $t('import.short'))); } }
-  window.ArnakImportUI = { enter, can: I.can, phone: (page) => { const p = { stocks: 'investments', pension: 'retirement', bank: 'bank' }[page]; return p && I.can() ? way('imp-here', p, $t('import.title')) : ''; }, icon: K.icon.imp };
+  if (I.can()) { const bell = document.getElementById('bell'); bell.before(way('mn-bell imp-way d-only', '')); for (const [q, p] of [['#portfolio .pf-hd', 'investments'], ['#pen-k1', 'retirement']]) { const h = document.querySelector(q); if (h) h.append(way('imp-here d-only', p, $t(FILES ? 'import.short' : 'add.short'))); } }
+  window.ArnakImportUI = { enter, title: TITLE, can: I.can, phone: (page) => { const p = { stocks: 'investments', pension: 'retirement', bank: 'bank' }[page]; return p && I.can() ? way('imp-here', p, TITLE()) : ''; }, icon: K.icon.imp };
 })();
 
 ;
@@ -1647,14 +1690,20 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
     const text = document.getElementById('ask-skill').textContent.trim().replace('PASTE_THE_ADDRESS_OF_YOUR_SHEET', () => S.look.sheet);
     try { await navigator.clipboard.writeText(text); say('answersCopied'); } catch (x) { let t = b.parentNode.querySelector('textarea'); if (!t) { t = el('textarea', 'mn-inp'); t.readOnly = true; t.rows = 6; t.dir = 'ltr'; t.style.width = '100%'; t.setAttribute('aria-label', $t('settings.answersCopy')); b.after(t); } t.value = text; t.focus(); t.select(); say('answersSelected'); }
   };
-  pages.answers = { up: 'data', read: true, name: () => $t('settings.answers'), live: () => JSON.stringify(S), fill(b) {
-    if (S.error) b.append(info(S.error, true)); b.append(group(null, [flip($t('settings.answersPrepare'), null, S.on, turn, S.busy)], $t('settings.answersNote')));
-    if (S.on) { const l = S.look, ok = l && !S.error && /^CURRENT/.test(l.status), r = button($t('settings.answersRenew'), () => renew(true), '', 'ans-renew'); r.disabled = S.busy; b.append(group(null, [fact($t('settings.answersState'), S.busy ? $t('settings.answersBusy') : !l || !l.status ? $t('settings.answersNotYet') : ok ? $t('settings.answersCurrent') : $t('settings.answersOld'), null, S.busy || ok ? 0 : 1), l && l.prepared ? fact($t('settings.answersPrepared'), ltr(l.prepared)) : null]), bar(r)); }
-    const part = (title, keys, ...more) => { const g = el('section', 'st-g'); g.append(el('h4', '', $t('settings.' + title)), ...keys.map((k) => el('p', 'st-note', $t('settings.' + k))), ...more); b.append(g); };
-    if (S.on) { const c = bar(button($t('settings.answersCopy'), copy, 'pri', 'ans-copy')); c.style.marginTop = '12px'; part('answersAsk', ['answersSteps'], c); }
-    part('answersAccess', ['answersNoMore', 'answersReach', 'answersBlock', 'answersOne']); part('answersRemove', ['answersGone']);
+  const para = (k) => el('p', 'st-note', $t('settings.' + k)), part = (title, ...more) => { const g = el('section', 'st-g'); g.append(el('h4', '', $t('settings.' + title)), ...more); return g; };
+  pages.answers = { read: true, name: () => $t('settings.answers'), live: () => JSON.stringify(S), fill(b) {
+    if (S.error) b.append(info(S.error, true)); const asks = el('ul', 'st-asks'); asks.append(...[$t('settings.answersAsk1'), $t('settings.answersAsk2'), $t('settings.answersAsk3'), $t('settings.answersAsk4')].map((x) => el('li', '', x)));
+    b.append(el('h4', 'st-title', $t('settings.answersTitle')), el('p', 'st-lead', $t('settings.answersIntro')), asks, group(null, [flip($t('settings.answersPrepare'), null, S.on, turn, S.busy)], $t('settings.answersNote')));
+    const steps = el('ol', 'st-steps'), how = part('answersAsk', steps); steps.append(...[$t('settings.answersStep1'), $t('settings.answersStep2'), $t('settings.answersStep3')].map((x) => el('li', '', x))); b.append(how);
+    if (S.on) {
+      const l = S.look, ok = l && !S.error && /^CURRENT/.test(l.status), r = button($t('settings.answersRenew'), () => renew(true), '', 'ans-renew'), c = bar(button($t('settings.answersCopy'), copy, 'pri', 'ans-copy')); r.disabled = S.busy; c.style.marginTop = '12px';
+      how.append(c);
+      b.append(group(null, [fact($t('settings.answersState'), S.busy ? $t('settings.answersBusy') : !l || !l.status ? $t('settings.answersNotYet') : ok ? $t('settings.answersCurrent') : $t('settings.answersOld'), null, S.busy || ok ? 0 : 1), l && l.prepared ? fact($t('settings.answersPrepared'), ltr(l.prepared)) : null]), bar(r));
+    }
+    b.append(group(null, [K.link('answersmore')], $t('settings.answersReach')), para('answersAdvice'));
   } };
-  K.answers = () => K.link('answers', S.on ? $t('settings.answersOn') : $t('settings.answersOff'));
+  pages.answersmore = { up: 'answers', read: true, name: () => $t('settings.answersMore'), fill(b) { b.append(part('answersAccess', ...['answersNoMore', 'answersReach', 'answersBlock', 'answersOne'].map(para)), part('answersRemove', para('answersGone'))); } };
+  K.section('answers', '<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4 19.500l1.400-4.600A7.500 7.500 0 1 1 20 11.500z"/><path d="M9 11.500h6"/>');
 })();
 
 ;
@@ -1723,6 +1772,706 @@ window.ARNAK_VERSION = { v: '2026.12.7', log: [
 })();
 
 ;
+/* ---------- Settings → Profile, and the ways there ----------
+   For every owner: the name, the country and the currency. Whoever went through the first setup (ArnakFirst.on()) has one more page, in Menu and layout: what they track, and the next steps.
+   Everything is changed right on the page. The setup's own screens never open from here.
+   An installation without a region (ARNAK_ME.region) only shows the name: its country and currency are not chosen in the app.
+   Not in the tour before the setup. */
+(function () {
+  'use strict';
+  const F = window.ArnakFirst, W = window.ArnakSetup, D = window.ArnakSample, MONEY = window.ARNAK_COUNTRIES, el = window.MN.el, T = window.ArnakText, X = window.ARNAK_SETUP_TEXT[T.lang], t = (k) => X[k], ST = window.ArnakState, R = window.ArnakRecords, UI = window.ArnakSettingsUI, K = UI.kit, ME = window.ARNAK_ME, REGION = !!ME.region;
+  const called = () => { const me = window.ARNAK_ME; document.querySelectorAll('[data-me]').forEach((e) => { e.textContent = me[e.dataset.me] || ''; }); const h = document.querySelector('.mn-hd h1'); if (h && h.firstChild) h.firstChild.data = $t('menu.welcomeBack2').replace(me.firstName ? /$^/ : /[,\s]+$/, '') + ' '; document.documentElement.classList.toggle('fs-noname', !me.name); document.querySelectorAll('.mn-av.no-ph').forEach((e) => { e.dataset.l = (me.firstName || '').slice(0, 1); }); };
+  window.ArnakProfile = { called }; if (window.__TOUR) return;
+
+  /* once the Sheet holds amounts, the currency stays: they would mean something else in another one */
+  const book = (id, f) => { const d = window.dash.data(id); return d.status === 'ok' && d.data.length > 0 && f(d.data, { decimal: T.read.decimal, order: T.read.order }).rows.length > 0; };
+  const amounts = () => D.on() || F.waiting('transactions', 'income', 'bank', 'investments') || ['transactions', 'income', 'bank', 'investments', 'subscriptions', 'insurance'].some((id) => F.rows(id).length) || book('b_accounts', R.accounts) || book('b_debts', R.debts);
+  const kept = async () => { for (let i = 0; i < 60 && !ST.saved(); i++) { await new Promise((r) => setTimeout(r, 150)); if (ST.status() === 'failed') throw new Error('not saved'); } if (!ST.saved()) throw new Error('not saved'); };
+  const redraw = () => window.dash.setParams({}), stay = () => { if (K.at() === 'setup' || K.at() === 'track') K.stay(); };
+  /* a field that saves when it is left, inside a settings page (.st-num: nothing is drawn again while someone types) */
+  function nameRow() {
+    const f = el('label', 'st-num st-name'), i = el('input'); i.type = 'text'; i.dir = 'auto'; i.maxLength = 40; i.autocomplete = 'given-name'; i.enterKeyHint = 'done'; i.dataset.k = 'setup-name'; i.setAttribute('aria-label', t('nameP')); i.value = ME.name || ''; i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
+    i.onchange = () => { const v = i.value.trim(); i.value = v; if (v === (ME.name || '')) return; ST.set('me', { ...(ST.get('me') || {}), name: v }); ME.name = v; ME.firstName = ME.nameEn = v.split(/\s+/)[0]; called(); redraw(); };
+    f.append(i); return K.line(t('nameP'), null, f);
+  }
+  /* the country and the currency are read once, when Arnak opens. So the choice is saved first, and then it opens again */
+  let busy = false, failed = '';
+  async function move(k, v) {
+    if (busy || v === T[k]) return; busy = true; failed = ''; const was = ST.get('me') || null, order = T.read.order; stay();
+    try { ST.set('me', { ...(was || {}), country: T.country, currency: T.currency, [k]: v, order: amounts() ? (order === 'MDY' ? 'MDY' : 'DMY') : null }); await kept(); window.ArnakPlatform.restart(); }
+    catch (e) { console.warn('[arnak] profile', e); ST.set('me', was); failed = t('failed'); busy = false; stay(); }
+  }
+  const pick = (k, label, type, codes) => { const N = new Intl.DisplayNames([T.lang], { type }), s = el('select', 'st-sel'); s.dataset.k = 'setup-' + k; s.disabled = busy; s.setAttribute('aria-label', label); s.append(...[...new Set([...codes, T[k]])].map((c) => [c, N.of(c)]).sort((x, y) => x[1].localeCompare(y[1], T.lang)).map(([c, n]) => { const o = el('option', '', n); o.value = c; return o; })); s.value = T[k]; s.onchange = () => move(k, s.value); return K.line(label, null, s); };
+  /* what the owner tracks. Nothing chosen means everything, so the last one can't be turned off */
+  const tracks = () => {
+    const now = F.track().length ? F.track() : W.ORDER; return K.group(null, W.ORDER.map((k) => K.flip(t(k), null, now.includes(k), (v) => { F.retrack(W.ORDER.filter((x) => (x === k ? v : now.includes(x)))); redraw(); stay(); }, now.length === 1 && now[0] === k)), t('trackS'));
+  };
+  /* one row in Menu and layout, not a second list: its own list only shows and hides pages on this device */
+  if (F.on()) {
+    K.pages.track = { up: 'nav', name: () => t('tracked'), live: () => JSON.stringify(F.get()), fill(b) { b.append(tracks(), K.group(null, [K.flip(t('steps'), null, !F.get().stepsOff, (v) => { F.set({ stepsOff: !v }); redraw(); })])); } };
+    const nav = K.pages.nav, fill = nav.fill; nav.fill = (b, again) => { b.append(K.group(null, [K.link('track')])); fill(b, again); };
+  }
+  K.pages.setup = { name: () => t('setH'), live: () => JSON.stringify([ME.name, amounts()]), fill(b) {
+    const locked = REGION && amounts(), currency = () => { if (!locked) return pick('currency', t('cur'), 'currency', Object.values(MONEY)); const r = K.fact(t('cur'), new Intl.DisplayNames([T.lang], { type: 'currency' }).of(T.currency), t('lockCur')); r.dataset.k = 'setup-currency'; return r; };
+    if (failed) { const e = el('p', 'st-info', failed); e.setAttribute('role', 'alert'); b.append(e); }
+    b.append(K.group(null, [nameRow(), REGION && pick('country', t('country'), 'region', Object.keys(MONEY)), REGION && currency()], REGION ? t(locked ? 'reopenLand' : 'reopen') : null)); } };
+  K.section('setup', '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4 3.400-6.500 7.500-6.500s7.500 2.500 7.500 6.500"/>', true);
+
+  /* the way there: the name at the top (on the phone: the name in More, phone.js) */
+  const who = document.querySelector('.mn-hd .mn-who');
+  if (who) { who.classList.add('fs-who'); who.tabIndex = 0; who.setAttribute('role', 'button'); who.setAttribute('aria-haspopup', 'dialog'); who.setAttribute('aria-label', t('setH')); who.onclick = () => UI.open('setup'); who.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); UI.open('setup'); } }; }
+})();
+
+;
+/* The parts of docs/ideas (shared.js and look.js) for the screens of Arnak itself. Made by tools/ideas.mjs --write: change them there. */
+/* Data for ideas: an own tab of the Sheet, sums. `node tools/ideas.mjs add ID` puts it in app/personal/extra.js once, above the ideas that use it. It never writes to the Sheet. */
+window.ArnakKit = (function () {
+  const M = window.MN, el = M.el, dash = window.dash, FRESH = 10 * 60e3;
+  /* An own tab of the Sheet. My.tab('My invoices', { Client: 'text', Amount: 'amount', Due: 'date' }) → a function that gives
+     { status: 'loading' | 'ok' | 'none' | 'error', rows, missing }.  none = there is no such tab, or it is empty. missing = columns the tab doesn't have.
+     Columns are found by their heading. Kinds: text, date, amount (in the currency of the Sheet), number (anything else, or money with a currency column).
+     A row: { row, Client, Amount, Due, text: { as written }, bad: [headings of cells with something written that can't be read] }. An empty or unreadable cell is null, never 0. */
+  function tab(name, cols) {
+    const s = { status: 'loading', rows: [], missing: [] }; let at = 0, busy = false;
+    const read = { text: (v) => v, date: (v) => window.mnDay(v).slice(0, 10) || null, amount: (v) => window.mnMoney(v), number: (v) => window.mnNum(v) };
+    function take(values) {
+      const head = (values[0] || []).map((h) => String(h).trim().toLowerCase()), at = Object.fromEntries(Object.keys(cols).map((c) => [c, head.indexOf(c.toLowerCase())]));
+      s.missing = values.length ? Object.keys(cols).filter((c) => at[c] < 0) : []; s.status = !values.length ? 'none' : s.missing.length ? 'error' : 'ok';
+      s.rows = s.status !== 'ok' ? [] : values.slice(1).map((r, i) => {
+        const o = { row: i + 2, text: {}, bad: [] }; let any = false;
+        for (const c in cols) { const v = String(r[at[c]] ?? '').trim(), empty = !v || /^[-\u2212\u2013\u2014]+$/.test(v), x = empty ? null : read[cols[c]](v); o[c] = x ?? null; o.text[c] = v; if (!empty) { any = true; if (x == null) o.bad.push(c); } }
+        return any ? o : null;
+      }).filter(Boolean);
+    }
+    async function load() {
+      busy = true;
+      try { take(await window.ArnakData.read("'" + name.replace(/'/g, "''") + "'!A:Z")); at = Date.now(); }
+      catch (e) {
+        if (e.message === 'no_platform' && window.ArnakData.errors.transactions !== 'no_platform') return;          // the Sheet isn't connected yet: tried again when the first tab arrives
+        at = Date.now(); if (e.code === 'no_tab') { s.status = 'none'; s.rows = []; } else if (e.lost || s.status !== 'ok') { s.status = 'error'; s.rows = []; }
+      } finally { busy = false; }
+      dash.setParams({});          // draw again
+    }
+    dash.onData(() => { if (!busy && Date.now() - at > FRESH) load(); });
+    return () => s;
+  }
+  const cents = (v) => Math.round(v * 100) / 100, sum = (rows) => cents(rows.reduce((s, r) => s + r.amount, 0)), same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  /* payments of imported accounts that no total holds, because their day has no exchange rate: { date, what, category, card }. A total without them is partial, see My.partial */
+  const lost = (test) => (window.mnLost ? window.mnLost('spending', test) : []);
+  const ready = (...d) => d.every((x) => x.status === 'ok');
+  /* words of a page: My.words({ en: {…}, he: {…} }) gives those of the app's language, else English */
+  const words = (w) => w[(document.documentElement.lang || 'en').slice(0, 2)] || w.en;
+  const say = (x) => (x && typeof x === 'object' ? words(x) : x);
+  return { tab, cents, sum, same, lost, ready, words, say };
+})();
+
+/* The look of ideas: Arnak's own parts, ready to use. `node tools/ideas.mjs add ID` puts it in app/personal/extra.js once, under shared.js. How to use it, with pictures: docs/agent/ideas-design.md
+   Everything is drawn with the classes of the stock screens, so an own page follows Arnak's look, its themes and its upgrades. Computer and phone are two layouts of the same content. */
+Object.assign(window.ArnakKit, (function () {
+  const M = window.MN, el = M.el, phone = () => matchMedia('(max-width:640px)').matches, SVG = 'http://www.w3.org/2000/svg', digit = /\p{Nd}/u, letter = /\p{L}/u;
+  const COLORS = ['#EE5F1E', '#4FA3FF', '#3DD68C', '#AE3EF6', '#E0A92E', '#4FA9B5'], TONE = { good: 'up', bad: 'dn', warn: 'my-warn', soft: 'my-soft' };
+  /* pictures for what has no category of its own. Names of categories work too: 'Bills', 'Food & Drinks', 'Transport'… */
+  const ICONS = {
+    home: [['M4 11l8-7 8 7v9H4z', 'M10 20v-6h4v6'], '#7C6CF0'], energy: [['M13 3L5.5 13.5H12L11 21l7.5-10.5H12z'], '#E0A92E'], water: [['M12 3.5c3.5 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 2.5-6.5 6-10.5z'], '#3E8FE6'], net: [['M4 9.5a12 12 0 0 1 16 0', 'M7 13a7.5 7.5 0 0 1 10 0', 'M12 17.5h.01'], '#4FA9B5'],
+    work: [['M4 8h16v11.5H4z', 'M9 8V5h6v3', 'M4 13h16'], '#3E8FE6'], loan: [['M4 10l8-5 8 5', 'M6 10v7M10 10v7M14 10v7M18 10v7', 'M4 20h16'], '#6B7280'], up: [['M4 17l6-6 4 4 6.5-7.5', 'M15 7h5.5v5.5'], '#2FB877'], gift: [['M4 10h16v10H4z', 'M12 10v10', 'M12 10C8 10 7 4.5 10 4.5c2 0 2 5.5 2 5.5s0-5.5 2-5.5c3 0 2 5.5-2 5.5'], '#E5577F'],
+    calendar: [['M4 6h16v14H4z', 'M4 10.5h16M8.5 3.5V7M15.5 3.5V7'], '#4FA9B5'], coin: [['M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z', 'M12 8v8'], '#2FB877'], check: [['M5 12.5l4.5 4.5L19 7.5'], '#2FB877'], warn: [['M12 4L2.5 20h19z', 'M12 10v4.5M12 17.2h.01'], '#D98324'], person: [['M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z', 'M4.5 20.5c1-4.5 14-4.5 15 0'], '#9B5DE5'], pet: [['M12 12c-3 0-5 3-5 5.5s2.5 2.5 5 2.5 5 0 5-2.5S15 12 12 12z', 'M6 9.5h.01M10 6h.01M14 6h.01M18 9.5h.01'], '#E8892F'], doc: [['M6 3h8l4 4v14H6z', 'M9.5 12h5M9.5 16h5'], '#6B7280'],
+  };
+  const style = document.createElement('style'); document.head.append(style);
+  style.textContent = `.my-open{direction:inherit}.my-soft{color:var(--mut)}.my-warn{color:#F6A04D!important}.mn-chip.my-warn{background:#3A2712}.my-ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-tiles{display:grid;gap:16px;grid-column:span 6}.my-tiles .h{min-height:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.my-fig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 6px}.my-fig b{font-size:24px;font-weight:500}.my-fig span{font-size:12.5px;color:var(--mut)}
+.my-trk{height:4px;border-radius:2px;background:#26272C;overflow:hidden;margin-top:9px}.my-trk i{display:block;height:100%;border-radius:2px}.my-trk{position:relative}.my-big{height:8px;border-radius:4px;margin:10px 0 12px}.my-trk s{position:absolute;top:0;bottom:0;width:3px;margin-inline-start:-1px;background:var(--fg);box-shadow:0 0 0 2px var(--card)}.my-tiles .my-trk{margin-top:12px}
+.my-row b{font-weight:600}.my-row .up,.my-row b.up{color:var(--ok)!important}.my-row .dn{color:var(--bad)!important}.my-row :is(.nm,.sb){unicode-bidi:normal}.my-row .sb{white-space:normal}.my-row.br :is(.vl,.mn-ba){min-width:66px}.my-col{display:flex;flex-direction:column;gap:16px;min-width:0}.my-col>.mn-card:last-child{flex:1}.my-mix{display:flex;gap:3px;height:10px;margin:14px 0 6px}.my-mix i{border-radius:4px;min-width:4px}
+.my-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mut);margin:4px 0}.my-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:7px}
+.my-plot{position:relative;height:210px;margin-top:14px;direction:ltr}.my-plot .mn-cols{gap:clamp(3px,1vw,10px)}.my-plot .mn-col{min-width:0}.my-plot .mn-ml{overflow:visible}.my-none{height:3px;border-radius:2px;background:#3A3B40}.my-usual{position:absolute;left:0;right:40px;border-top:1.5px dashed #8C8F94;pointer-events:none}
+.my-st{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%}.my-st i{display:block;border-radius:2px;min-height:1px;opacity:.86}.my-st i:first-child{border-radius:5px 5px 2px 2px}.my-dim .my-st i{opacity:.5}.mn-col.hov .my-st i,.mn-col.on .my-st i{opacity:1!important}.my-plot .mn-col.hov .mn-b{outline:0;opacity:.8!important}
+.my-area{position:relative;height:190px;margin:12px 0 26px;direction:ltr}.my-area svg{display:block;position:absolute;inset:0 44px 0 0;width:calc(100% - 44px);height:100%;overflow:visible}.my-area .x{position:absolute;bottom:-24px;font-size:11.5px;color:var(--mut2);white-space:nowrap}
+.my-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 6px}.my-form label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mut);min-width:0}.my-form :is(input,select){box-sizing:border-box;width:100%;height:42px;border:1px solid #33353B;border-radius:10px;background-color:#141518;color:var(--fg);font:inherit;font-size:15px;padding:0 12px;color-scheme:dark;max-width:none;text-align:var(--start)}.my-form+div>.my-fig{margin-top:14px}.my-form :focus-visible{outline:2px solid var(--acc);outline-offset:1px}.my-form .st-seg button{flex:1;min-height:34px;padding:0 8px}
+.my-act{min-height:44px;flex:none}.my-link{display:block;margin-inline-start:auto;min-height:44px;margin-bottom:-10px;padding:0;border:0;background:none;color:var(--acc2);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.my-more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--acc2);font:inherit;font-size:13.5px;font-weight:600;min-height:46px;cursor:pointer}.my-tb{min-width:0!important}.my-tb td{white-space:nowrap}.my-tb :is(th,td).num{text-align:end}.my-tb td small{display:block;color:var(--mut2);font-size:11.5px}.my-pad{padding:14px 0}
+.mn-privacy .my-amt{filter:blur(8px)}
+@media (max-width:860px){.my-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.my-tiles>:first-child:nth-last-child(odd){grid-column:span 2}}
+@media (min-width:641px) and (max-width:1180px){.my-page .mn-g>:is(.c2,.c4){grid-column:span 6}.my-col{flex-direction:row}.my-col>.mn-card{flex:1}}@media (min-width:861px) and (max-width:1180px){.my-plot:not(.st) .mn-col:nth-child(odd):nth-last-child(n+2) .mn-ml{visibility:hidden}}
+@media (max-width:640px){.my-fig b{font-size:26px;font-weight:700;letter-spacing:-.02em}.my-fig span,.my-leg{font-size:13px}.my-more{font-size:15px}.my-form :is(input,select){height:46px;font-size:16px;background-color:#26272C;border-color:transparent}.my-form .st-seg button{min-height:40px}.my-plot .m3-bars{height:120px;margin:0}.my-plot{height:auto;margin-top:12px}.my-plot .m3-bars .mn-col{height:100%}.my-plot.st{height:200px}}`;
+  /* text: a word, an amount, or a list of them (joined by ·). An amount stays left to right and is hidden by the eye */
+  function put(node, x) {
+    const list = (Array.isArray(x) ? x : [x]).filter((t) => t != null && t !== '' && t !== false);
+    list.forEach((t, i) => { if (i) node.append(' · '); if (t instanceof Node) { node.append(t); return; } const s = String(t), b = el('bdi', (letter.test(s) ? '' : 'n ') + (digit.test(s) ? 'my-amt' : ''), s); node.append(b); }); return node;
+  }
+  const open = (t) => el('span', 'my-open', t), tone = (n, t) => { if (TONE[t]) n.classList.add(TONE[t]); return n; }, color = (c, i = 0) => (c ? (c[0] === '#' || c.startsWith('var') ? c : M.catColor(c)) : COLORS[i % COLORS.length]);
+  const share = (v) => Math.max(0, Math.min(1, v || 0)) * 100 + '%', chip = (c) => put(el('span', 'mn-chip ' + ({ good: 'good', bad: 'bad', warn: 'my-warn' }[c.tone] || 'flat')), c.text);
+  function track(v, c) { const t = el('div', 'my-trk'), i = el('i'); i.style.width = share(v); i.style.background = color(c); t.append(i); if (v > 1) { const s = el('s'); s.style.insetInlineStart = share(1 / v); t.append(s); } return t; }          // over the limit: full, with a mark where the limit is
+  function icon(name, text) {
+    const own = ICONS[name]; if (!own) return M.brand(text || '', name); const b = el('span', 'mn-lg cat'), s = document.createElementNS(SVG, 'svg'); b.style.background = own[1]; s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'mn-cati'); s.setAttribute('aria-hidden', 'true');
+    for (const d of own[0]) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d); s.append(p); } b.append(s); return b;
+  }
+
+  /* ---------- the page ---------- */
+  function page(box) {
+    const ph = phone(), grid = ph ? box : box.appendChild(el('div', 'mn-g'));
+    /* the figures at the top: [{ label, value, note, chip: { text, tone }, tone, share, color, mix: [{ value, color }] }]. The first is the most important: on the phone it is the large number */
+    function figures(list) {
+      if (ph) {
+        const [a, ...rest] = list, h = el('div', 'm3-hero'), l = el('div', 'm3-lbl', a.label), d = el('div', 'm3-delta'), t = el('span', 't'); if (window.ArnakSettingsUI) l.append(window.ArnakSettingsUI.eye('m3-eye'));
+        h.append(l, tone(put(el('div', 'm3-big'), a.value), a.tone)); if (a.chip) d.append(chip(a.chip)); put(t, a.note); d.append(t); h.append(d); if (a.mix) h.append(mix(a.mix, 'm3-mix')); box.append(h);
+        if (rest.length) { const g = el('div', 'm3-grp'); g.style.marginTop = '18px'; rows(g, rest.map((f) => ({ name: f.label, value: f.value, note: f.note, chip: f.chip, bar: f.share, color: f.color, tone: f.tone, small: true }))); box.append(g); } return;
+      }
+      const g = el('div', 'my-tiles'); g.style.gridTemplateColumns = `repeat(${list.length},minmax(0,1fr))`; grid.append(g);
+      for (const f of list) { const c = el('section', 'mn-card mn-kpi'), h = el('div', 'h'); if (f.chip) h.append(chip(f.chip)); h.append(put(el('span'), f.note)); c.append(el('div', 'k', f.label), tone(put(el('div', 'v'), f.value), f.tone), h); if (f.share != null) c.append(track(f.share, f.color)); if (f.mix) c.append(mix(f.mix, 'my-mix')); g.append(c); }
+    }
+    /* a card to put parts in. span: 2, 3, 4 or 6 of the 6 columns of the computer. The phone puts cards one under the other */
+    function card(title, span = 3) {
+      if (ph) { const s = el('section', 'm3-sec'), h = el('div', 'm3-sh'), g = el('div', 'm3-grp'); h.append(el('h2', '', title)); s.append(h, g); box.append(s); return g; }
+      const c = el('section', 'mn-card c' + span), t = el('div', 'mn-ct', title); t.style.color = 'var(--fg)'; c.append(t); grid.append(c); return c;
+    }
+    /* cards one above the other in one place of the computer's grid: const c = P.column(2); c.card('…') */
+    function column(span = 2) { if (ph) return { card }; const w = el('div', 'my-col c' + span); grid.append(w); return { card(title) { const c = card(title); c.className = 'mn-card'; w.append(c); return c; } }; }
+    return { figures, card, column };
+  }
+  const mix = (list, cls) => { const b = el('div', cls); list.forEach((x, i) => { const s = el('i'); s.style.flex = Math.max(0, x.value || 0) + ' 1 0'; s.style.background = color(x.color, i); b.append(s); }); return b; };
+
+  /* ---------- parts of a card ---------- */
+  /* the figure at the top of a card, above its chart */
+  const figure = (box, f) => { const d = el('div', 'my-fig'); if (box.classList.contains('m3-grp')) d.style.paddingTop = '14px'; d.append(tone(put(el('b'), f.value), f.tone)); if (f.chip) d.append(chip(f.chip)); d.append(put(el('span'), f.note)); box.append(d); return d; };
+  /* a list: [{ name, sub, value, note, icon, color, bar, tone, noteTone, chip, off, tap, action: { text, run } }]. icon: a category, or a name of ICONS. bar: 0 to 1. show: how many before "See all" */
+  function rows(box, list, show = Infinity) {
+    const ph = phone(), one = (o) => {
+      const r = el('div', ph ? 'm3-row' + (o.small ? ' sm' : '') : 'mn-bill'), tx = el('div', ph ? 'tx' : 'mn-bt'), vl = el('div', ph ? 'vl' : 'mn-ba'), put2 = (cls, x) => put(el(ph ? 'div' : 'small', cls), x), nm = ph ? put2('nm', o.name) : put(el('div', 'my-name'), o.name);
+      if (o.icon) r.append(icon(o.icon, o.iconText)); else if (o.color && o.bar == null) { const d = el('i'); d.style.cssText = 'flex:none;width:9px;height:9px;border-radius:3px;background:' + color(o.color); r.append(d); }
+      tx.append(nm); if (o.sub) tx.append(put2('sb', o.sub)); if (o.bar != null) tx.append(track(o.bar, o.color || o.icon));
+      vl.append(tone(put(el('b'), o.value), o.tone)); if (o.chip) { const s = el('small'); s.append(chip(o.chip)); vl.append(s); } if (o.note) vl.append(tone(put(el('small'), o.note), o.noteTone)); r.append(tx, vl);
+      if (o.action) { const b = el('button', 'mn-btn my-act', o.action.text); b.type = 'button'; b.onclick = o.action.run; if (ph) { b.className = 'my-link'; vl.append(b); } else r.append(b); }
+      if (o.tap) { r.style.cursor = 'pointer'; r.tabIndex = 0; r.setAttribute('role', 'button'); r.onclick = o.tap; r.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); o.tap(); } }; if (ph) r.append(el('span', 'chev')); }
+      if (o.off) r.style.opacity = .5; r.classList.add('my-row'); if (o.bar != null) r.classList.add('br'); return r;
+    };
+    const more = list.length > show + 1; for (const o of more ? list.slice(0, show) : list) box.append(one(o));
+    if (more) seeAll(box, (b) => { for (const o of list.slice(show)) b.before(one(o)); });
+  }
+  const shown = new Set();          // a list that was opened stays open when the page is drawn again
+  function seeAll(box, fill) { const key = (box.closest('.my-page,.my-card') || {}).id + '|' + ((box.querySelector('.mn-ct') || (box.previousElementSibling || {})).textContent || ''), b = el('button', 'my-more', window.$t('phone.seeAll')); b.type = 'button'; box.append(b); b.onclick = () => { shown.add(key); fill(b); b.remove(); }; if (shown.has(key)) b.onclick(); }
+  /* a thick bar: how much of a goal or a budget */
+  const progress = (box, v, c) => { const t = track(v, c || '#EE5F1E'); t.classList.add('my-big'); box.append(t); };
+  const legend = (box, list) => { const l = el('div', 'my-leg'); list.forEach((x, i) => { const s = el('span'), d = el('i'); d.style.background = color(x.color, i); s.append(d, x.name); l.append(s); }); if (phone()) l.style.paddingTop = '12px'; box.append(l); };
+
+  /* ---------- charts ---------- */
+  const short = (v) => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + 'K' : String(v)), scale = (max, n = 3) => { const m = max > 0 ? max : 1, raw = m / n, p = 10 ** Math.floor(Math.log10(raw)), step = p * [1, 2, 2.5, 5, 10].find((k) => k * p >= raw * .999), count = Math.ceil(m / step - 1e-9); return { top: step * count, ticks: Array.from({ length: count + 1 }, (_, i) => +(i * step).toPrecision(12)) }; };
+  function lines(box, s, off, h) { for (const t of s.ticks) { const g = el('div', 'mn-gl'); g.style.bottom = off + (t / s.top) * h + 'px'; g.append(put(el('span', 'n'), short(t))); box.append(g); } }
+  /* the small box over a bar, by mouse or finger */
+  function tips(plot, cols, items, fill) {
+    const tip = el('div', 'mn-tip my-tip'); tip.hidden = true; plot.append(tip);
+    const show = (i) => { cols.forEach((c, n) => c.classList.toggle('hov', n === i)); tip.replaceChildren(open(items[i].title || items[i].label), ...fill(items[i])); tip.hidden = false; const w = plot.clientWidth, a = cols[i].getBoundingClientRect(), p = plot.getBoundingClientRect(), half = tip.offsetWidth / 2; tip.style.left = Math.max(half, Math.min(w - half, a.left - p.left + a.width / 2)) + 'px'; tip.style.transform = 'translateX(-50%)'; const first = cols[i].querySelector('.mn-b,.my-st i,.my-none') || cols[i]; tip.style.top = Math.max(-tip.offsetHeight + 8, first.getBoundingClientRect().top - p.top - tip.offsetHeight - 6) + 'px'; };
+    cols.forEach((c, i) => { c.addEventListener('pointerenter', () => show(i)); c.addEventListener('click', () => show(i)); }); plot.addEventListener('pointerleave', () => { tip.hidden = true; cols.forEach((c) => c.classList.remove('hov')); });
+  }
+  const bold = (v) => put(el('b'), v), H = 210 - 26;
+  /* one bar a month: items [{ label: 'Jan', title: 'January 2026', value }], value null = no records. o: { now: index of the bar that stands out (the last), usual: a dashed line, color, format, say: what the chart shows, for a screen reader } */
+  function bars(box, items, o = {}) {
+    const ph = phone(), plot = el('div', 'my-plot'), now = o.now ?? items.length - 1, s = scale(Math.max(o.usual || 0, ...items.map((i) => i.value || 0))), fmt = o.format || ((v) => M.ils(v)); plot.setAttribute('role', 'img'); plot.setAttribute('aria-label', o.say || ''); const cols = [];
+    const row = el('div', ph ? 'm3-bars' : 'mn-cols'), names = el('div', 'm3-barl'), tall = ph ? 120 : H; if (!ph) lines(plot, s, 26, H);
+    items.forEach((x, i) => { const c = el('div', 'mn-col' + (i === now ? ' on' : '')), b = el('div', x.value == null ? 'my-none' : 'mn-b'); if (x.value != null) b.style.cssText = `background:${color(o.color)};opacity:${i === now ? 1 : .42};height:` + (Math.max(0, x.value) / s.top) * 100 + '%'; c.append(b); if (ph) names.append(open(i % (o.every || 1) ? '' : /\p{L}/u.test(x.label) ? x.label.slice(0, 1) : x.label)); else if (i % (o.every || 1) === 0) c.append(el('span', 'mn-ml my-open', x.label)); row.append(c); cols.push(c); });
+    plot.append(row); if (ph) { const w = el('div'); w.append(plot, names); w.className = 'my-pad'; plot.style.marginTop = 0; box.append(w); } else box.append(plot);
+    if (o.usual != null) { const u = el('div', 'my-usual'); u.style.bottom = (ph ? 0 : 26) + (o.usual / s.top) * tall + 'px'; if (ph) u.style.right = 0; plot.append(u); } tips(plot, cols, items, (x) => [bold(x.value == null ? '—' : fmt(x.value))]);
+  }
+  /* parts of a whole, period by period: series [{ name, color }], items [{ label, title, values: [one of each series] }]. every: a label under every nth */
+  function stack(box, series, items, o = {}) {
+    const plot = el('div', 'my-plot st' + (o.now == null ? '' : ' my-dim')), sum = (x) => x.values.reduce((a, v) => a + (v || 0), 0), s = scale(Math.max(0, ...items.map(sum))), fmt = o.format || ((v) => M.ils(v)), h = phone() ? 200 - 26 : H, every = o.every || Math.ceil(items.length / (phone() ? 6 : 12)); legend(box, series); plot.setAttribute('role', 'img'); plot.setAttribute('aria-label', o.say || series.map((x) => x.name).join(', '));
+    lines(plot, s, 26, h); const row = el('div', 'mn-cols'), cols = items.map((x, i) => { const c = el('div', 'mn-col' + (i === o.now ? ' on' : '')), k = el('div', 'my-st'); x.values.map((v, n) => [v, n]).reverse().forEach(([v, n]) => { if (!(v > 0)) return; const p = el('i'); p.style.height = (v / s.top) * 100 + '%'; p.style.background = color(series[n].color, n); k.append(p); }); if (!k.firstChild) k.append(el('div', 'my-none')); c.append(k); if (i % every === 0) c.append(el('span', 'mn-ml my-open', phone() && every === 1 && items.length > 7 ? x.label.slice(0, 1) : x.label)); row.append(c); return c; });
+    plot.append(row); box.append(plot); tips(plot, cols, items, (x) => series.map((q, n) => { const d = el('div'), i = el('i'); i.style.cssText = 'display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px;background:' + color(q.color, n); d.append(i, q.name + ' ', put(el('bdi'), x.values[n] == null ? '—' : fmt(x.values[n]))); return d; }));
+    if (phone()) { const w = el('div', 'my-pad'); w.style.paddingTop = '4px'; plot.before(w); w.append(plot); }
+  }
+  /* a line through time, and a dashed one to compare with: { points: [{ label, value, other }], color }. A gap (null) ends the line there */
+  function area(box, points, o = {}) {
+    const w = el('div', 'my-area'), s = scale(Math.max(0, ...points.map((p) => Math.max(p.value || 0, p.other || 0))), 5), svg = document.createElementNS(SVG, 'svg'), c = color(o.color || '#3DD68C'), id = 'my-g' + Math.random().toString(36).slice(2, 8), n = points.length - 1 || 1, X = (i) => (i / n) * 100, Y = (v) => 100 - (v / s.top) * 100;
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', o.say || ''); const add = (tag, a, to = svg) => { const e = document.createElementNS(SVG, tag); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+    const runs = (k) => points.reduce((l, p, i) => { if (p[k] == null) l.push([]); else l[l.length - 1].push([X(i), Y(p[k])]); return l; }, [[]]).filter((r) => r.length > 1), path = (r) => 'M' + r.map((p) => p.map((v) => v.toFixed(2)).join(' ')).join('L');
+    const g = add('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, add('defs', {})); add('stop', { offset: 0, 'stop-color': c, 'stop-opacity': .34 }, g); add('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 }, g);
+    lines(w, s, 0, 190); for (const r of runs('value')) { add('path', { d: path(r) + `L${r[r.length - 1][0]} 100L${r[0][0]} 100Z`, fill: `url(#${id})` }); add('path', { d: path(r), fill: 'none', stroke: c, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }); } for (const r of runs('other')) add('path', { d: path(r), fill: 'none', stroke: '#C9CBCF', 'stroke-width': 1.5, 'stroke-dasharray': '4 4', 'vector-effect': 'non-scaling-stroke' });
+    w.append(svg); const every = o.every || Math.ceil(points.length / (phone() ? 4 : 6)); points.forEach((p, i) => { if (i % every || i > n * .94) return; const t = el('span', 'x my-open', p.label); t.style.left = `calc((100% - 44px) * ${i / n})`; w.append(t); }); box.append(w);
+  }
+
+  /* ---------- a table on the computer, a list on the phone ---------- */
+  /* cols: [{ name, num: true for figures }]. items: [{ cells: ['Jan 5', '$10', { text, sub, tone }], row: { name, sub, value… } }], row as in rows(). show: how many before "See all" */
+  function table(box, cols, items, show = 8) {
+    if (phone()) return rows(box, items.map((x) => x.row), show); const wrap = el('div', 'mn-tbox'), t = el('table', 'mn-t my-tb'), hr = el('tr'), body = el('tbody'), hd = el('thead');
+    for (const c of cols) hr.append(el('th', c.num ? 'num' : '', c.name)); hd.append(hr); t.append(hd, body); wrap.append(t); box.append(wrap);
+    const one = (x) => { const r = el('tr'); x.cells.forEach((v, i) => { const o = v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Node) ? v : { text: v }, d = tone(put(el('td', cols[i].num ? 'num' : ''), o.text), o.tone); if (o.sub) d.append(put(el('small'), o.sub)); r.append(d); }); return r; }, more = items.length > show + 1;
+    body.append(...(more ? items.slice(0, show) : items).map(one)); if (more) seeAll(box, () => body.append(...items.slice(show).map(one)));
+  }
+
+  /* ---------- a small form that never writes to the Sheet ---------- */
+  /* fields: [{ id, label, type: 'amount' | 'number' | 'month' | 'date' | 'choice', value, options: [{ value, name }] }]. result(values, box) is called at once and after each change.
+     What was typed, and the cursor, stay when the page draws itself again. amount and number arrive as a number or null */
+  const typed = {}; let at = null;
+  function form(box, key, fields, result) {
+    const f = el('div', 'my-form'), out = el('div'), v = (typed[key] = typed[key] || Object.fromEntries(fields.map((x) => [x.id, x.value]))), ctl = {}; out.setAttribute('aria-live', 'polite');
+    const go = () => { out.replaceChildren(); result(Object.fromEntries(fields.map((x) => [x.id, x.type === 'amount' ? window.mnMoney(String(v[x.id])) : x.type === 'number' ? window.mnNum(String(v[x.id])) : v[x.id]])), out); };
+    for (const x of fields) {
+      if (x.type === 'choice' && !x.options.some((q) => q.value === v[x.id])) v[x.id] = x.options[0] && x.options[0].value; let c; const seg = x.type === 'choice' && x.options.length < 4, l = el(seg ? 'div' : 'label', seg ? 'my-seg' : '');
+      if (seg) { l.style.cssText = 'display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mut)'; c = el('div', 'st-seg'); c.setAttribute('role', 'group'); c.setAttribute('aria-label', x.label); for (const q of x.options) { const b = el('button', q.value === v[x.id] ? 'on' : '', q.name); b.type = 'button'; b.setAttribute('aria-pressed', q.value === v[x.id]); b.onclick = () => { v[x.id] = q.value; [...c.children].forEach((e) => { e.classList.toggle('on', e === b); e.setAttribute('aria-pressed', e === b); }); go(); }; c.append(b); } }
+      else if (x.type === 'choice') { c = el('select', 'st-sel'); for (const q of x.options) { const p = el('option', '', q.name); p.value = q.value; c.append(p); } c.value = v[x.id]; c.onchange = () => { v[x.id] = c.value; go(); }; }
+      else { c = el('input', x.type === 'amount' ? 'n my-amt' : ''); c.type = x.type === 'month' || x.type === 'date' ? x.type : 'text'; if (x.type === 'amount' || x.type === 'number') c.inputMode = 'decimal'; c.value = v[x.id] ?? ''; c.oninput = () => { v[x.id] = c.value.trim(); go(); }; c.onfocus = () => { at = key + x.id; }; c.onblur = () => setTimeout(() => { if (c.isConnected && document.activeElement !== c) at = null; }); }
+      ctl[x.id] = c; l.append(el('span', '', x.label), c); f.append(l);
+    }
+    if (phone()) f.style.paddingTop = '6px'; box.append(f, out); go();
+    setTimeout(() => { for (const x of fields) if (at === key + x.id && ctl[x.id].offsetWidth && document.activeElement === document.body) { ctl[x.id].focus(); if (ctl[x.id].type === 'text') ctl[x.id].setSelectionRange(99, 99); } });
+  }
+  const empty = (box, text) => { box.append(el('div', phone() ? 'm3-empty' : 'mn-empty', text)); };
+  /* rows of a stock tab that Arnak could not read: the totals of the card are partial */
+  const unread = (box, ...tabs) => { const l = tabs.map((t) => [t, ((window.mnUnread || {})[t] || []).length]).filter((x) => x[1]); rows(box, l.map(([t, n]) => ({ name: window.ArnakKit.words({ en: {}, he: { Transactions: 'עסקאות', Income: 'הכנסות', Bank: 'תנועות בנק' } })[t] || t, icon: 'warn', value: window.$t('data.rowsNotRead', { n }), tone: 'warn' }))); return l.length; };
+  /* n payments left out for lack of an exchange rate (My.lost): the chip of each total they belong to, and with a card also a line that says so */
+  const partial = (n, box) => { if (!n) return null; if (box) rows(box, [{ name: window.$t('common.partialNoRate', { n }), icon: 'warn' }]); return { text: window.$t('common.partial'), tone: 'warn' }; };
+  return { page, open, figure, progress, rows, legend, bars, stack, area, table, form, empty, unread, partial, icon, chip, COLORS, ICONS };
+})());
+
+;
+/* Ideas for the owner's own AI. Made by tools/ideas.mjs --write from docs/ideas/library.json: change them there. */
+window.ARNAK_EXPLORE = {
+ "frame": {
+  "en": "Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.",
+  "he": "עבוד רק על העותק האישי שלי. אם חסר לך מידע, שאל אותי. לפני ביצוע השינויים, הצג לי תצוגה מקדימה. אל תשנה סכומים קיימים. אם נתון חסר, ציין שהוא חסר ואל תציג אפס."
+ },
+ "for_ai": "Read first: https://github.com/arnak-app/arnak/blob/main/docs/agent/ideas.md",
+ "ideas": {
+  "pets": {
+   "icon": "pet",
+   "name": {
+    "en": "Pets",
+    "he": "חיות מחמד"
+   },
+   "shows": {
+    "en": "Food, vet, insurance, cost of a year",
+    "he": "מזון, וטרינר, ביטוח והעלות השנתית"
+   },
+   "prompt": {
+    "en": "Add a page for my pet's costs, from my existing purchases. Ask me which shops and clinics belong to it. Show food, vet and insurance this month beside a usual month, and the last 12 months.",
+    "he": "הוסף עמוד להוצאות על חיית המחמד שלי על בסיס העסקאות הקיימות. שאל אותי אילו חנויות ומרפאות לכלול. הצג את ההוצאות החודש על מזון, וטרינר וביטוח בהשוואה לחודש טיפוסי, ואת 12 החודשים האחרונים."
+   }
+  },
+  "giving": {
+   "icon": "gift",
+   "name": {
+    "en": "Giving",
+    "he": "תרומות"
+   },
+   "shows": {
+    "en": "What you gave, by cause and by year",
+    "he": "סך התרומות לפי עמותה ולפי שנה"
+   },
+   "prompt": {
+    "en": "Add a page for my donations, from my existing purchases and bank lines. Ask me which names are causes I give to. Show the total for each year, each cause, and the last 12 months. Don't give tax advice.",
+    "he": "הוסף עמוד לתרומות שלי על בסיס העסקאות ותנועות הבנק הקיימות. שאל אותי אילו מהתשלומים הם תרומות. הצג את סך התרומות לכל שנה, לכל עמותה ול-12 החודשים האחרונים. אל תיתן ייעוץ מס."
+   }
+  },
+  "real-estate": {
+   "icon": "home",
+   "name": {
+    "en": "Real estate",
+    "he": "נדל\"ן"
+   },
+   "shows": {
+    "en": "Value with its date, rent, costs, what is yours after the mortgage",
+    "he": "שווי הנכס, הכנסות משכירות, הוצאות וההון העצמי שלך בנכס"
+   },
+   "prompt": {
+    "en": "Add a page for a property I own. Create a tab in my Sheet for its value with a date, rent and costs. Show what is mine after the mortgage, using the loan in my Debts tab. Don't count the property or the loan twice in my net worth.",
+    "he": "הוסף עמוד לנכס שבבעלותי. צור לשונית חדשה ב-Google Sheets שלי לשווי הנכס ותאריך ההערכה, לשכירות ולהוצאות. הצג את ההון העצמי שלי בנכס: השווי פחות יתרת המשכנתה שכבר רשומה בארנק. ודא שהנכס והמשכנתה לא נספרים פעמיים בשווי הנקי."
+   }
+  },
+  "work": {
+   "icon": "work",
+   "name": {
+    "en": "Job and salary",
+    "he": "עבודה ושכר"
+   },
+   "shows": {
+    "en": "Gross to net, raises, bonus, days off",
+    "he": "ברוטו מול נטו, העלאות שכר, בונוסים ויתרת ימי חופשה"
+   },
+   "prompt": {
+    "en": "Add a \"Work\" page. Create a tab where each payslip is one row: gross, tax, other deductions, net, employer contributions and days off left. Show the year so far and my last raise. Match the net amount with the salary that reached my bank, and don't count it as income twice.",
+    "he": "הוסף עמוד \"עבודה ושכר\". צור לשונית חדשה עם שורה לכל תלוש: ברוטו, מס הכנסה, ניכויים נוספים, נטו, הפרשות מעסיק ויתרת ימי חופשה. הצג את הנתונים המצטברים מתחילת השנה ואת העלאת השכר האחרונה. התאם את הנטו שבתלוש למשכורת שנכנסה לבנק, וודא שהיא לא נספרת פעמיים כהכנסה."
+   }
+  },
+  "benefits": {
+   "icon": "up",
+   "name": {
+    "en": "Employee benefits",
+    "he": "תגמול הוני והטבות עובדים"
+   },
+   "shows": {
+    "en": "Shares and vesting, employer match, health budget",
+    "he": "מניות ומועדי הבשלה, הפקדות מעסיק ותקציב בריאות"
+   },
+   "prompt": {
+    "en": "Add a page for my employee shares. Create a tab for each vesting: grant, date, number of shares, symbol and whether they are mine yet. Show what vests next and what has vested. Keep shares that haven't vested out of my net worth, and don't give tax advice.",
+    "he": "הוסף עמוד למניות שקיבלתי מהמעסיק. צור לשונית חדשה עם שורה לכל מועד הבשלה: הענקה, תאריך, מספר מניות, סימול והאם המניות כבר הבשילו. הצג מה כבר הבשיל ומה צפוי להבשיל בקרוב. אל תכלול בשווי הנקי מניות שטרם הבשילו, ואל תיתן ייעוץ מס."
+   }
+  },
+  "freelancing": {
+   "icon": "doc",
+   "name": {
+    "en": "Freelancing",
+    "he": "עצמאים ופרילנסרים"
+   },
+   "shows": {
+    "en": "Invoices sent, paid and late, clients, money put aside for tax",
+    "he": "חשבוניות פתוחות, חשבוניות ששולמו, תשלומים באיחור, לקוחות והפרשה למס"
+   },
+   "prompt": {
+    "en": "Add a page for my freelance work. Create a tab for invoices: client, amount, currency, sent, due and paid. Show what is late, what is still expected, and income by client. Ask me what share I put aside for tax and show that amount. Don't give tax advice.",
+    "he": "הוסף עמוד לעבודה שלי כפרילנס. צור לשונית חשבוניות: לקוח, סכום, מטבע, תאריך הפקה, מועד לתשלום ותאריך תשלום. הצג תשלומים באיחור, תשלומים צפויים והכנסות לפי לקוח. שאל אותי איזה אחוז להפריש למס והצג את הסכום. אל תיתן ייעוץ מס."
+   }
+  },
+  "family": {
+   "icon": "person",
+   "name": {
+    "en": "Family",
+    "he": "הוצאות משותפות"
+   },
+   "shows": {
+    "en": "Who paid, what is shared, who owes whom",
+    "he": "מי שילם, מה משותף ומי חייב למי"
+   },
+   "prompt": {
+    "en": "Add a \"Family\" page that splits shared costs between two people. Ask me for the split and which categories are shared. Create a tab for what the other person paid. Show what each paid and who owes whom this month. Keep my own totals as they are.",
+    "he": "הוסף עמוד \"הוצאות משותפות\" לחלוקת הוצאות בין שני אנשים. שאל אותי מה יחס החלוקה ואילו קטגוריות משותפות. צור לשונית חדשה לתשלומים של הצד השני. הצג כמה שילם כל צד ומי חייב למי החודש. אל תשנה את הסכומים הקיימים שלי."
+   }
+  },
+  "vehicle": {
+   "icon": "Transport",
+   "name": {
+    "en": "Vehicle",
+    "he": "רכב"
+   },
+   "shows": {
+    "en": "Cost per month and per distance, fuel, service",
+    "he": "עלות חודשית, עלות לקילומטר, דלק וטיפולים"
+   },
+   "prompt": {
+    "en": "Add a page for my car. Create a tab for the distance on the meter, fuel and services. Show the cost per month and per kilometer or mile, and the next service. Use payments that are already in my purchases instead of asking me to type them again.",
+    "he": "הוסף עמוד להוצאות הרכב שלי. צור לשונית חדשה לקריאות הקילומטראז׳, לתדלוקים ולטיפולים. הצג את העלות החודשית, את העלות לקילומטר ואת מועד הטיפול הבא. השתמש בתשלומים שכבר מופיעים בעסקאות כדי שלא אצטרך להזין אותם שוב."
+   }
+  },
+  "education": {
+   "icon": "Studies",
+   "name": {
+    "en": "Education",
+    "he": "לימודים"
+   },
+   "shows": {
+    "en": "Tuition by term, scholarships, what is left until you finish",
+    "he": "שכר לימוד לפי סמסטר, מלגות והיתרה לתשלום עד סוף התואר"
+   },
+   "prompt": {
+    "en": "Add an \"Education\" page. Ask me for my terms and tuition and keep them in a new tab. Show what is paid, what is left until I finish, scholarships, and my student loan from the Debts tab.",
+    "he": "הוסף עמוד \"לימודים\". שאל אותי על הסמסטרים ועל שכר הלימוד, ושמור את הנתונים בלשונית חדשה. הצג כמה כבר שולם, כמה נותר לשלם עד סוף התואר, אילו מלגות התקבלו ומה יתרת הלוואת הסטודנט שכבר רשומה בארנק."
+   }
+  },
+  "health-costs": {
+   "icon": "Health",
+   "name": {
+    "en": "Health costs",
+    "he": "הוצאות רפואיות והחזרים"
+   },
+   "shows": {
+    "en": "Paid, returned by insurance, still waiting",
+    "he": "תשלומים, החזרים שהתקבלו ותביעות שממתינות לתשלום"
+   },
+   "prompt": {
+    "en": "Add a page for money I am waiting to get back from my health insurance. Create a tab for claims: what for, amount, when I sent it and when it was paid back. Show what is still waiting and what came back this year. Keep names of illnesses out of it.",
+    "he": "הוסף עמוד למעקב אחרי החזרים מביטוח הבריאות. צור לשונית לתביעות: עבור מה, סכום, תאריך הגשה ותאריך ההחזר. הצג אילו תביעות עדיין ממתינות וכמה כסף הוחזר השנה. אל תציין אבחנות או פרטים רפואיים."
+   }
+  },
+  "big-purchases": {
+   "icon": "Shopping",
+   "name": {
+    "en": "Big purchases",
+    "he": "רכישות גדולות ואחריות"
+   },
+   "shows": {
+    "en": "Price, end of warranty, cost per month of use",
+    "he": "מחיר, תום תקופת האחריות ועלות ממוצעת לחודש שימוש"
+   },
+   "prompt": {
+    "en": "Add a page for my big purchases. Create a tab for items: what, date, price, end of warranty and where the receipt is. Suggest items from my larger purchases and let me choose. Show which warranties end soon and what each item has cost per month so far.",
+    "he": "הוסף עמוד לרכישות הגדולות שלי. צור לשונית למוצרים: שם המוצר, תאריך הרכישה, מחיר, תום האחריות והיכן שמורה הקבלה. הצע מוצרים מתוך העסקאות הגדולות שלי ותן לי לבחור. הצג לאילו מוצרים האחריות עומדת לפוג ומה העלות החודשית הממוצעת של כל מוצר עד היום."
+   }
+  },
+  "side-business": {
+   "icon": "coin",
+   "name": {
+    "en": "Side business",
+    "he": "עסק צדדי"
+   },
+   "shows": {
+    "en": "Income and costs kept apart from the household",
+    "he": "הכנסות, הוצאות ורווח בנפרד ממשק הבית"
+   },
+   "prompt": {
+    "en": "Add a page for my side business. Create a tab that lists which shops, clients and bank lines belong to it. Show its income, costs and what is left, by month and this year. Ask me about payments that could be either. Keep my household totals as they are, and don't give tax advice.",
+    "he": "הוסף עמוד לעסק הצדדי שלי. צור לשונית שמגדירה אילו ספקים, לקוחות ותנועות בנק שייכים לעסק. הצג הכנסות, הוצאות ורווח, לפי חודש ומתחילת השנה. כשלא ברור אם תשלום הוא עסקי או פרטי, שאל אותי. אל תשנה את הסכומים של משק הבית, ואל תיתן ייעוץ מס."
+   }
+  },
+  "caring-for-a-parent": {
+   "icon": "person",
+   "name": {
+    "en": "Caring for a parent",
+    "he": "מעקב אחר הוצאות להורים"
+   },
+   "shows": {
+    "en": "What you paid, what must be returned",
+    "he": "מה שילמת ואילו החזרים עדיין פתוחים"
+   },
+   "prompt": {
+    "en": "Add a page for costs I pay for a parent. Create a tab: what for, amount, who should return it and when it was returned. Show what is still open for each person and what came back this year. Use no names of illnesses.",
+    "he": "הוסף עמוד למעקב אחר הוצאות ששילמתי עבור ההורים. צור לשונית חדשה: עבור מה, סכום, ממי צפוי ההחזר ומתי התקבל. הצג את ההחזרים הפתוחים לפי אדם ואת סך ההחזרים שהתקבלו השנה. אל תציין אבחנות או פרטים רפואיים."
+   }
+  },
+  "retirement-date": {
+   "icon": "calendar",
+   "name": {
+    "en": "Retirement date",
+    "he": "תכנון פרישה"
+   },
+   "shows": {
+    "en": "Savings against yearly spending, with your own assumptions",
+    "he": "החיסכון מול ההוצאה השנתית בשלושה תרחישים ולפי ההנחות שלך"
+   },
+   "prompt": {
+    "en": "Add a page that compares my savings with my yearly spending. Ask me for every assumption: return, inflation, spending later, and what I add each month. Keep them in a new tab and show them on the page beside the result. Show a careful, a middle and a good case. Don't call it a forecast or give advice.",
+    "he": "הוסף עמוד שמשווה בין החיסכון שלי לבין ההוצאה השנתית שלי. שאל אותי על כל הנחה: תשואה, אינפלציה, הוצאות אחרי הפרישה והפקדה חודשית. שמור את ההנחות בלשונית חדשה והצג אותן לצד התוצאה. הצג תרחיש שמרני, בסיסי ואופטימי. הבהר שזו אינה תחזית, ואל תיתן ייעוץ."
+   }
+  }
+ }
+};
+
+;
+/* ---------- screens an owner adds with one button ----------
+   Off until someone turns them on in Explore (explore.js): then the page is in the menu like any other (core/modules.js, optional). Turned off again, what was typed stays.
+   They only show: no total of Arnak changes, nothing is written to a tab. What is typed is a choice of the owner (ArnakState, 'x.…'), which never stays on the device (core/state.js).
+   Each screen: model(…) works the figures out, view(P, M, model) draws them. The picture in Explore is the same view over sample(…), so a picture never shows what the screen can't. A screen never falls back on the sample.
+   The parts (kit.js) are those of docs/ideas: figures, cards, lists, charts. */
+(function () {
+  'use strict';
+  const Y = window.ArnakKit, M = window.MN, el = M.el, H = window.MNH, S = window.ArnakState, dash = window.dash, T = window.ArnakText, t = (k, v) => $t('explore.' + k, v), cents = Y.cents, sum = Y.sum, wide = () => innerWidth > 640;
+  const get = (id) => S.get('x.' + id, null), put = (id, v) => { S.set('x.' + id, v); again(); }, again = () => dash.setParams({}), cat = (c) => T.cats[c] || c;
+  const idx = (m) => +m.slice(0, 4) * 12 + +m.slice(5, 7) - 1, ym = (i) => Math.floor(i / 12) + '-' + String((i % 12) + 1).padStart(2, '0'), month = (m) => $d({ month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(m + '-01T00:00:00Z')), long = (m) => $d({ month: 'long', timeZone: 'UTC' }).format(new Date(m + '-01T00:00:00Z')), isMonth = (m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(m || ''), isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+  const button = (text, run, k, main) => { const b = el('button', 'mn-btn' + (main ? ' pri' : ''), text); b.type = 'button'; b.dataset.k = k; b.onclick = run; return b; }, bar = (box, ...b) => { const d = el('div', 'xp-btns'); d.append(...b.filter(Boolean)); box.append(d); return d; };
+
+  /* ---------- typing: a form that keeps what is typed while the page draws itself again. check(values) gives the words of what is wrong, or nothing ---------- */
+  const open = {}; let turn = 0;
+  const edit = (id, v = {}) => { open[id] = { v, key: 'x' + ++turn, bad: '' }; again(); requestAnimationFrame(() => { const b = [...document.querySelectorAll('[data-k=x-save],[data-k=x-done]')].find((x) => x.offsetWidth), c = b && b.closest('.mn-card,.m3-sec'); if (c) { c.style.scrollMarginTop = '100px'; c.scrollIntoView({ block: 'start' }); } }); }, close = (id) => { delete open[id]; again(); };
+  function typing(box, id, fields, { check, save, cancel }) {
+    const o = open[id]; let now = {}; Y.form(box, o.key, fields(o.v), (v) => { now = v; }); const no = el('p', 'xp-bad', o.bad); no.setAttribute('role', 'alert'); box.append(no);
+    bar(box, button(t('save'), () => { const w = check(now); if (w) { o.bad = no.textContent = w; return; } delete open[id]; save(now); }, 'x-save', true), cancel && button(t('cancel'), () => close(id), 'x-cancel'));
+  }
+
+  /* ================= the household: fixed and changing costs ================= */
+  const FIXED = ['Subscriptions', 'Bills'], WORDS = /\b(rent|mortgage|loan|insurance|electricity|council tax|internet|autopay)\b|שכר דירה|שכירות|משכנת|הלווא|ביטוח|חברת החשמל|ארנונה|ועד ה?בית/i, plain = (s) => String(s).replace(/\d+/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  /* which switch of the owner a payment belongs to: a line from the bank by its name, everything else by its category */
+  const slot = (x) => (x.bank && (x.category === 'Bank' || x.category === 'Other' || WORDS.test(x.name)) ? 'b:' + plain(x.name) : 'c:' + x.category), usually = (k, x) => (k[0] === 'c' ? FIXED.includes(k.slice(2)) : WORDS.test(x.name));
+  function house(transactions, income, bank, now, own) {
+    const F = window.mnFlows(transactions, income, bank), files = new Set(bank.filter((b) => b.book).map((b) => b.row)), yes = own.yes || [], no = own.no || [];          // what counts as spending is decided in mnFlows, once
+    const all = [...F.cards.map((x) => ({ card: true, bank: !!x.book && files.has(x.row), date: x.date, name: x.merchant, category: x.category || 'Other', amount: x.amount })), ...F.direct.map((b) => ({ card: false, bank: true, date: String(b.date), name: b.what, category: 'Bank', amount: b.amount }))], lost = Y.lost().map((x) => ({ bank: !x.card, date: x.date, name: x.what, category: x.category }));
+    for (const x of [...all, ...lost]) { x.month = x.date.slice(0, 7); x.slot = slot(x); x.fixed = yes.includes(x.slot) || (!no.includes(x.slot) && usually(x.slot, x)); }
+    /* a month counts when its records are complete: after the first month of cards and of bank lines, and with purchases and bank lines in it. Another month is unknown, not 0 */
+    const first = (rows) => rows.map((r) => String(r.date).slice(0, 7)).sort()[0] || '', start = [first(transactions), first(bank)].sort().pop(), moved = new Set(bank.map((r) => String(r.date).slice(0, 7))), known = (m) => m > start && all.some((x) => x.card && x.month === m) && (!bank.length || moved.has(m));
+    const back = (n) => Array.from({ length: n }, (_, i) => H.shift(now, i + 1 - n)), of = (fixed, m) => sum(all.filter((x) => x.month === m && x.fixed === fixed)), gone = (fixed, m) => lost.filter((x) => x.month === m && x.fixed === fixed).length;
+    const usual = (fixed) => { const v = back(7).slice(0, 6).filter((m) => known(m) && !gone(fixed, m)).map((m) => of(fixed, m)).sort((a, b) => a - b), k = v.length >> 1; return v.length < 3 ? null : v.length % 2 ? v[k] : cents((v[k - 1] + v[k]) / 2); };
+    const list = (fixed) => { const o = {}; for (const x of all) if (x.fixed === fixed && x.month === now) { const k = fixed || x.category === 'Bank' ? x.name : x.category, r = (o[k] = o[k] || { name: k, one: fixed || x.category === 'Bank', category: x.category, date: x.date, amount: 0 }); r.amount = cents(r.amount + x.amount); if (x.date > r.date) r.date = x.date; } return Object.values(o).sort((a, b) => b.amount - a.amount); };
+    const slots = new Map(); for (const x of all) if (x.month >= back(6)[0]) { const s = slots.get(x.slot) || { slot: x.slot, name: x.slot[0] === 'c' ? cat(x.category) : x.name, bank: x.slot[0] === 'b', category: x.category, fixed: x.fixed, amount: 0 }; s.amount += x.amount; slots.set(x.slot, s); }
+    return { now, groups: [true, false].map((f) => ({ fixed: f, now: of(f, now), usual: usual(f), lost: gone(f, now), rows: list(f) })), months: back(12).map((m) => { const k = (known(m) || m === now) && all.some((x) => x.month === m); return { month: m, values: k ? [of(true, m), of(false, m)] : [null, null], lost: gone(true, m) + gone(false, m) }; }), slots: [...slots.values()].sort((a, b) => b.fixed - a.fixed || b.amount - a.amount) };
+  }
+  const BLUE = '#4FA3FF', HOT = '#EE5F1E', NAMES = [/rent|mortgage|שכירות|שכר דירה|משכנת/i, 'home', /power|electric|חשמל/i, 'energy', /internet|mobile|phone|אינטרנט|סלולר/i, 'net', /loan|הלווא/i, 'loan'], pic = (x) => { for (let i = 0; i < NAMES.length; i += 2) if (NAMES[i].test(x.name)) return NAMES[i + 1]; return x.category === 'Bank' ? 'coin' : x.category; };
+  function houseView(P, M, m, o = {}) {
+    const [fix, rest] = m.groups, both = (k) => (fix[k] == null || rest[k] == null ? null : cents(fix[k] + rest[k])), beside = (v) => t('usual') + ' ' + M.ils(v), name = (g) => t(g.fixed ? 'fixed' : 'changing'), color = (g) => (g.fixed ? BLUE : HOT);
+    P.figures([{ label: t('spentIn', { month: long(m.now) }), value: M.ils(both('now')), chip: Y.partial(both('lost')), note: beside(both('usual')), mix: both('now') > 0 ? m.groups.map((g) => ({ value: g.now, color: color(g) })) : null }, ...m.groups.map((g) => ({ label: name(g), value: M.ils(g.now), chip: Y.partial(g.lost), note: beside(g.usual), share: g.usual ? g.now / g.usual : null, color: color(g) }))]);
+    if (o.top) o.top();
+    { const c = P.card(t('byMonth'), 6), seen = m.months.findIndex((x) => x.values[0] != null), l = m.months.slice(Math.max(0, Math.min(seen < 0 ? 0 : seen, 6))); Y.stack(c, m.groups.map((g) => ({ name: name(g), color: color(g) })), l.map((x) => ({ label: M.monShort(x.month), title: M.monShort(x.month) + ' ' + x.month.slice(0, 4) + (x.lost ? ' · ' + $t('common.partial') : ''), values: x.values })), { now: l.length - 1, every: 1, say: t('byMonth') }); }
+    for (const g of m.groups) {
+      const c = P.card(name(g)); if (g.fixed && !o.sample) { Y.unread(c, 'Transactions', 'Income', 'Bank'); Y.partial(both('lost'), c); } if (!g.rows.length) Y.empty(c, t('nothingYet')); const top = g.rows.length ? g.rows[0].amount : 0;
+      Y.rows(c, g.rows.map((x) => (x.one ? { name: x.name, sub: [x.category === 'Bank' ? '' : cat(x.category), M.dayShort(x.date)], icon: pic(x), iconText: x.name, value: M.ils(x.amount, true) } : { name: cat(x.name), icon: x.name, bar: top > 0 ? x.amount / top : 0, value: M.ils(x.amount), note: g.now > 0 ? Math.round((x.amount / g.now) * 100) + '%' : '' })), 5); if (g.fixed && o.foot) o.foot(c);
+    }
+  }
+  const household = {
+    draw(box, data) {
+      const d = ['transactions', 'income', 'bank'].map(data); if (!Y.ready(...d)) return; const own = get('household') || {}, m = house(...d.map((x) => x.data), H.thisMonth(), own), P = Y.page(box);
+      if (!d[0].data.length && !d[2].data.length) { Y.empty(P.card(t('household'), 6), t('needsSpending')); return; }
+      const swap = (s) => { const off = (l) => (l || []).filter((x) => x !== s.slot), on = !s.fixed, usual = s.slot[0] === 'c' ? FIXED.includes(s.slot.slice(2)) : WORDS.test(s.name); put('household', { yes: on && !usual ? [...off(own.yes), s.slot] : off(own.yes), no: !on && usual ? [...off(own.no), s.slot] : off(own.no) }); };
+      houseView(P, M, m, { top: open.household && (() => { const c = P.card(t('whatIsFixed'), 6); Y.rows(c, m.slots.map((s) => ({ name: s.name, sub: s.bank ? t('fromBank') : t('category'), icon: s.bank ? pic(s) : s.category, value: t(s.fixed ? 'isFixed' : 'isChanging'), tone: s.fixed ? '' : 'soft', action: { text: t(s.fixed ? 'toChanging' : 'toFixed'), run: () => swap(s) } })), 12); bar(c, button(t('done'), () => close('household'), 'x-done', true)); }), foot: open.household || !m.slots.length ? null : (c) => bar(c, button(t('changeFixed'), () => edit('household'), 'x-edit')) });
+    },
+    sample(a) {
+      const now = H.thisMonth(), L = t('sampleHouse').split('|'), v = [[2950, 1180], [2950, 1310], [2965, 1090], [2965, 1240], [2965, 1420], [2980, 1150], [2980, 1060], [2980, 1530], [2990, 1210], [3010, 1170], [3010, 1260], [3010, 980]].map((x) => x.map(a)), day = (n) => now + '-' + String(n).padStart(2, '0'), one = (name, category, n, amount) => ({ one: true, name, category, date: day(n), amount: a(amount) });
+      return { now, months: v.map((values, i) => ({ month: H.shift(now, i - 11), values, lost: 0 })), groups: [{ fixed: true, now: v[11][0], usual: a(2985), lost: 0, rows: [one(L[0], 'Bank', 1, 2160), one(L[1], 'Bank', 2, 412), one(L[2], 'Bills', 3, 236), one(L[3], 'Bills', 4, 118), one(L[4], 'Subscriptions', 5, 84)] }, { fixed: false, now: v[11][1], usual: a(1190), lost: 0, rows: [['Food & Drinks', 452], ['Shopping', 248], ['Transport', 156], ['Going out', 124]].map(([name, x]) => ({ name, category: name, amount: a(x) })) }] };
+    },
+    view: houseView,
+  };
+
+  /* ================= a goal ================= */
+  /* saved: what the chosen account holds. null when it isn't there, has no value, or two accounts share its name: then nothing is guessed */
+  function goal(g, holdings, today) {
+    const f = holdings.filter((h) => Y.same(h.name, g.account)), typed = !g.account, saved = typed ? g.saved : f.length === 1 && f[0].value != null ? f[0].value : null, left = saved == null ? null : cents(Math.max(0, g.target - saved)), months = idx(g.by) - idx(today);
+    return { ...g, saved, left, today, months, month: left == null ? null : !left ? 0 : months > 0 ? Math.ceil(left / months) : null, from: typed ? t('typedOn', { date: M.dayHe(g.at) }) : g.account };
+  }
+  function goalView(P, M, r, o = {}) {
+    const share = r.saved == null ? null : r.saved / r.target, by = $d({ month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(r.by + '-01T00:00:00Z'));
+    P.figures([{ label: r.name, value: M.ils(r.saved), note: [t('of', { x: M.ils(r.target) })], chip: share == null ? { text: t('noBalance'), tone: 'warn' } : { text: Math.floor(Math.max(0, Math.min(1, share)) * 100) + '%', tone: share >= 1 ? 'good' : '' }, share, color: '#3DD68C' }, { label: t('goalLeft'), value: M.ils(r.left), note: r.months > 0 ? t('months', { n: r.months }) : r.left ? t('datePassed') : '' }, { label: t('goalMonth'), value: M.ils(r.month), note: t('by', { date: by }) }]);
+    if (o.top) o.top();
+    if (r.month > 0) { const n = r.months, step = Math.max(1, Math.ceil(n / 24)), at = [...new Set([...Array.from({ length: Math.floor(n / step) + 1 }, (_, i) => i * step), n])]; const c = P.card(t('goalPath'), 4); Y.legend(c, [{ name: t('goalWith', { x: M.ils(r.month) }), color: '#3DD68C' }, { name: t('goalTarget'), color: '#C9CBCF' }]); Y.area(c, at.map((i) => ({ label: month(ym(idx(r.today) + i)), value: Math.min(r.target, r.saved + r.left * (i / n)), other: r.target })), { say: t('goalPath') }); }
+    const c = P.card(t('goalWhere'), r.month > 0 ? 2 : 6); Y.rows(c, [{ name: r.from, icon: 'coin', value: M.ils(r.saved) }, { name: t('goalTarget'), icon: 'calendar', sub: by, value: M.ils(r.target) }]); if (o.foot) o.foot(c);
+  }
+  const screenGoal = {
+    draw(box, data) {
+      const h = data('holdings'); if (!Y.ready(h)) return; const g = get('goal'), P = Y.page(box), today = $today(), names = h.data.filter((x) => x.value != null && h.data.filter((y) => Y.same(y.name, x.name)).length === 1).map((x) => x.name); if (!g && !open.goal) open.goal = { v: {}, key: 'x' + ++turn, bad: '' };
+      const form = () => typing(P.card(t('goalSet'), 6), 'goal', (v) => [{ id: 'name', label: t('goalName'), type: 'text', value: v.name || '' }, { id: 'target', label: t('goalTarget') + ' (' + T.sign.trim() + ')', type: 'amount', value: v.target ?? '' }, { id: 'by', label: t('goalBy'), type: 'month', value: v.by || '' }, { id: 'account', label: t('goalAccount'), type: 'choice', value: v.account ?? names[0] ?? '', options: [...names.map((x) => ({ value: x, name: x })), { value: '', name: t('goalType') }] }, { id: 'saved', label: t('goalSaved'), type: 'amount', value: v.account === '' ? v.saved ?? '' : '' }], {
+        check: (v) => (!String(v.name).trim() ? t('badName') : !(v.target > 0) ? t('badAmount') : !isMonth(v.by) || v.by <= today.slice(0, 7) ? t('badMonth') : !v.account && !(v.saved >= 0 && v.saved != null) ? t('badSaved') : ''), save: (v) => put('goal', { name: String(v.name).trim().slice(0, 60), target: v.target, by: v.by, account: v.account || '', saved: v.account ? null : v.saved, at: today }), cancel: !!g });
+      if (!g) { form(); return; } goalView(P, M, goal(g, h.data, today), { top: open.goal && form, foot: open.goal ? null : (c) => bar(c, button(t('change'), () => edit('goal', g), 'x-edit')) });
+    },
+    sample(a) { const today = $today(), m = 14; return goal({ name: t('sampleGoal'), target: a(24000), by: ym(idx(today) + m), account: t('sampleAccount') }, [{ name: t('sampleAccount'), value: a(15400) }], today); },
+    view: goalView,
+  };
+
+  /* ================= one trip ================= */
+  const HOME = ['Subscriptions', 'Bills', 'Investing'], day = (d) => d.slice(0, 10), before = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+  /* the payments of the days of the trip, and from the half year before it those for travel, which the owner adds one by one. A choice is kept by day, shop and amount, because row numbers move */
+  function trip(c, transactions) {
+    const seen = {}, mark = (x) => { const k = [x.date, x.merchant, x.amount].join('|'); seen[k] = (seen[k] || 0) + 1; return { ...x, key: k + '|' + seen[k] }; }, on = (d) => day(d) >= c.from && day(d) <= c.to, out = c.out || [], paid = c.paid || [], days = Math.round((Date.parse(c.to) - Date.parse(c.from)) / 864e5) + 1;
+    const all = transactions.map(mark), rows = all.filter((x) => on(x.date) && !HOME.includes(x.category)).map((x) => ({ ...x, on: !out.includes(x.key) })), early = all.filter((x) => day(x.date) < c.from && day(x.date) >= before(c.from, 183) && x.category === 'Travel').map((x) => ({ ...x, early: true, on: paid.includes(x.key) })), mine = [...rows, ...early].filter((x) => x.on);
+    const by = (l, f) => { const o = {}; for (const r of l) (o[f(r)] = o[f(r)] || []).push(r); return Object.entries(o).map(([name, r]) => ({ name, amount: sum(r) })); }, there = mine.filter((x) => !x.early), spent = sum(mine), each = Object.fromEntries(by(there, (r) => day(r.date)).map((x) => [x.name, x.amount])), today = $today(), gone = Math.max(0, Math.min(days, Math.round((Date.parse(today) - Date.parse(c.from)) / 864e5) + 1));
+    return { ...c, spent, left: cents(c.budget - spent), before: sum(mine.filter((x) => x.early)), kinds: by(mine, (r) => r.category || 'Other').sort((a, b) => b.amount - a.amount), length: days, gone, each: gone ? cents(sum(there) / gone) : null, days: Array.from({ length: days }, (_, i) => { const d = before(c.from, -i); return { day: d, amount: d > today ? null : each[d] || 0 }; }), rows, early, lost: Y.lost((x) => on(x.date) && !HOME.includes(x.category)).length };
+  }
+  function tripView(P, M, r, o = {}) {
+    const part = Y.partial(r.lost), over = r.left < 0, dates = M.dayShort(r.from) + ' – ' + M.dayShort(r.to);
+    P.figures([{ label: r.name, value: M.ils(r.spent), chip: part, note: t('of', { x: M.ils(r.budget) }), share: r.spent / r.budget, color: over ? '#FF6B6B' : '#3E8FE6' }, { label: t(over ? 'tripOver' : 'tripLeft'), value: M.ils(Math.abs(r.left)), chip: part, tone: over ? 'bad' : '', note: dates }, { label: t('tripDay'), value: M.ils(r.each), chip: part, note: r.before ? t('tripBefore', { x: M.ils(r.before) }) : '' }]);
+    if (o.top) o.top();
+    { const c = P.card(t('tripDays'), 4), n = r.days.length; Y.bars(c, r.days.map((x) => ({ label: String(+x.day.slice(8)), title: M.dayShort(x.day), value: x.amount })), { now: -1, color: '#3E8FE6', say: t('tripDays'), every: n > 12 ? Math.ceil(n / 8) : 1 }); }
+    { const c = P.card(t('tripKinds'), 2); if (!o.sample) Y.unread(c, 'Transactions'); Y.partial(r.lost, c); if (!r.kinds.length) Y.empty(c, t('nothingPaid')); Y.rows(c, r.kinds.map((x) => ({ name: cat(x.name), icon: x.name, bar: r.kinds[0].amount > 0 ? x.amount / r.kinds[0].amount : 0, value: M.ils(x.amount), note: r.spent > 0 ? Math.round((x.amount / r.spent) * 100) + '%' : '' })), 6); }
+    const list = (title, l, yes, no) => { if (!l.length) return; Y.rows(P.card(title, 6), l.map((x) => ({ name: x.merchant, sub: [cat(x.category), M.dayShort(x.date)], icon: x.category, iconText: x.merchant, value: M.ils(x.amount, true), off: !x.on, action: o.flip && { text: x.on ? no : yes, run: () => o.flip(x) } })), 10); };
+    list(t('tripPayments'), r.rows, t('bringBack'), t('leaveOut')); list(t('tripEarly'), r.early, t('addIt'), t('leaveOut')); if (o.foot) o.foot(P.card(t('tripSet'), 6));
+  }
+  const screenTrip = {
+    draw(box, data) {
+      const d = data('transactions'); if (!Y.ready(d)) return; const c = get('trip'), P = Y.page(box); if (!c && !open.trip) open.trip = { v: {}, key: 'x' + ++turn, bad: '' };
+      const form = () => typing(P.card(t('tripSet'), 6), 'trip', (v) => [{ id: 'name', label: t('tripName'), type: 'text', value: v.name || '' }, { id: 'from', label: t('tripFrom'), type: 'date', value: v.from || '' }, { id: 'to', label: t('tripTo'), type: 'date', value: v.to || '' }, { id: 'budget', label: t('tripBudget') + ' (' + T.sign.trim() + ')', type: 'amount', value: v.budget ?? '' }], {
+        check: (v) => (!String(v.name).trim() ? t('badName') : !isDay(v.from) || !isDay(v.to) || v.to < v.from || Date.parse(v.to) - Date.parse(v.from) > 183 * 864e5 ? t('badDates') : !(v.budget > 0) ? t('badAmount') : ''), save: (v) => put('trip', { out: [], paid: [], ...(c || {}), name: String(v.name).trim().slice(0, 60), from: v.from, to: v.to, budget: v.budget }), cancel: !!c });
+      if (!c) { form(); return; } const flip = (x) => { const k = x.early ? 'paid' : 'out', l = c[k] || []; put('trip', { ...c, [k]: l.includes(x.key) ? l.filter((y) => y !== x.key) : [...l, x.key] }); };
+      tripView(P, M, trip(c, d.data), { flip, top: open.trip && form, foot: open.trip ? null : (b) => bar(b, button(t('change'), () => edit('trip', c), 'x-edit')) });
+    },
+    sample(a) {
+      const L = t('sampleTrip').split('|'), to = before($today(), 6), from = before(to, 8), row = (n, merchant, category, x) => ({ date: before(from, -n), merchant, category, amount: a(x) }), rows = [row(-40, L[1], 'Travel', 612), row(-33, L[2], 'Travel', 540), row(0, L[3], 'Food & Drinks', 64), row(0, L[4], 'Transport', 18), row(1, L[5], 'Hobbies', 46), row(1, L[6], 'Food & Drinks', 38), row(2, L[3], 'Food & Drinks', 71), row(3, L[7], 'Shopping', 112), row(4, L[6], 'Food & Drinks', 42), row(5, L[5], 'Hobbies', 58), row(5, L[4], 'Transport', 24), row(6, L[3], 'Food & Drinks', 83), row(7, L[7], 'Shopping', 54), row(8, L[4], 'Transport', 31)];
+      const r = trip({ name: L[0], from, to, budget: a(2400), paid: rows.slice(0, 2).map((x) => [x.date, x.merchant, x.amount, 1].join('|')) }, rows); return { ...r, lost: 0 };
+    },
+    view: tripView,
+  };
+
+  /* ================= a mortgage ================= */
+  /* equal monthly payments, every month rounded to cents, the last one takes the rest. extra: { amount, at, monthly }: paid with that month's payment, the payment stays */
+  function schedule(p, extra) {
+    const start = idx(p.at) + 1, n = idx(p.ends) - start + 1, r = p.rate / 1200, pay = cents(r ? (p.balance * r) / (1 - Math.pow(1 + r, -n)) : p.balance / n), years = {}, left = {}; let b = p.balance, interest = 0, k = 0;
+    for (; k < n && b > 0; k++) {
+      const i = cents(b * r); let q = k === n - 1 ? b : Math.min(b, cents(pay - i)); if (extra && (extra.monthly ? start + k >= extra.at : start + k === extra.at)) q = Math.min(b, cents(q + extra.amount));
+      const y = Math.floor((start + k) / 12), a = (years[y] = years[y] || [0, 0]); a[0] = cents(a[0] + i); a[1] = cents(a[1] + q); interest = cents(interest + i); b = cents(b - q); left[y] = b;
+    }
+    return { pay, months: k, start, end: ym(start + k - 1), interest, years, left };
+  }
+  const TYPES = ['fixed', 'variable', 'linked'], total = (l, f) => cents(l.reduce((a, x) => a + f(x), 0));
+  function loan(list) { const parts = list.map((p, n) => ({ p, n, name: p.name || t('part') + ' ' + (n + 1), s: schedule(p) })); return { parts, years: [...new Set(parts.flatMap((x) => Object.keys(x.s.years)))].sort().map((year) => { const of = (k) => total(parts, (x) => (x.s.years[year] || [0, 0])[k]); return { year, i: of(0), p: of(1) }; }) }; }
+  const given = (parts) => (parts.some((x) => x.p.type === 'linked') ? t('noIndex') : parts.some((x) => x.p.type !== 'fixed') ? t('todayRates') : '');
+  function loanView(P, M, r, o = {}) {
+    const on = r.parts, dates = [...new Set(on.map((x) => x.p.at))], many = on.length > 1;
+    P.figures([{ label: t('loanBalance'), value: M.ils(total(on, (x) => x.p.balance)), note: dates.length === 1 ? t('asOf', { date: M.dayHe(dates[0]) }) : '', mix: many ? on.map((x) => ({ value: x.p.balance })) : null }, { label: t('loanEnd'), value: month(on.map((x) => x.s.end).sort().pop()), note: t('aMonth', { x: M.ils(total(on, (x) => x.s.pay), true) }) }, { label: t('loanInterest'), value: M.ils(total(on, (x) => x.s.interest)), note: given(on) }]);
+    if (o.top) o.top();
+    Y.stack(P.card(t('loanYears'), 4), [{ name: t('principal'), color: BLUE }, { name: t('interest'), color: HOT }], r.years.map((y) => ({ label: y.year, values: [y.p, y.i] })), { every: Math.max(1, Math.ceil(r.years.length / (wide() ? 8 : 5))) });
+    { const c = P.card(t('loanParts'), 2); Y.rows(c, on.map(({ p, s, name, n }) => ({ name, color: many ? Y.COLORS[n % Y.COLORS.length] : '', icon: many ? '' : 'loan', sub: [p.rate.toFixed(2) + '% ' + t('type.' + p.type), t('ends', { date: month(s.end) })], value: M.ils(p.balance), note: t('aMonth', { x: M.ils(s.pay, true) }), action: o.edit && { text: t('change'), run: () => o.edit(n) } }))); if (o.foot) o.foot(c); }
+    const c = P.card(t('loanExtra'), 4); Y.form(c, o.sample ? 'x-picture' : 'x-extra' + on.length, [{ id: 'amount', label: t('amount') + ' (' + T.sign.trim() + ')', type: 'amount', value: o.sample ? N0(r.extra) : '' }, ...(many ? [{ id: 'part', label: t('part'), type: 'choice', value: '0', options: on.map((x) => ({ value: String(x.n), name: x.name })) }] : []), { id: 'from', label: t('month'), type: 'month', value: ym(Math.max(on[0].s.start, idx($today()) + 1)) }, { id: 'how', label: t('howOften'), type: 'choice', value: 'once', options: [{ value: 'once', name: t('once') }, { value: 'monthly', name: t('monthly') }] }], (v, out) => {
+      const x = on[+(v.part || 0)] || on[0], at = isMonth(v.from) ? idx(v.from) : -1, s = v.amount > 0 && at >= x.s.start && at < x.s.start + x.s.months ? schedule(x.p, { amount: v.amount, at, monthly: v.how === 'monthly' }) : null, m = s ? x.s.months - s.months : 0; if (!s) return;
+      Y.figure(out, { value: M.ils(cents(x.s.interest - s.interest)), note: t('lessInterest'), tone: 'good', chip: m ? { text: t('sooner', { n: m }), tone: 'good' } : null }); Y.legend(out, [{ name: t('withExtra'), color: '#3DD68C' }, { name: t('asItIs'), color: '#C9CBCF' }]);
+      const first = Math.floor((x.s.start - 1) / 12), ys = [first, ...Object.keys(x.s.left).map(Number).filter((y) => y > first)]; Y.area(out, ys.map((y) => ({ label: String(y), value: y === first ? x.p.balance : s.left[y] ?? 0, other: y === first ? x.p.balance : x.s.left[y] })), { say: t('loanExtra') });
+      Y.rows(out, [{ name: t('loanEnd'), value: month(s.end), note: t('insteadOf', { x: month(x.s.end) }), small: true }, { name: t('loanInterest'), value: M.ils(s.interest), note: [t('insteadOf', { x: M.ils(x.s.interest) }), given([x])], small: true }]);
+    });
+    Y.table(P.card(t('byYear'), 2), [{ name: t('year') }, { name: t('principal'), num: true }, { name: t('interest'), num: true }], r.years.map((y) => ({ cells: [Y.open(y.year), M.ils(y.p), M.ils(y.i)], row: { name: Y.open(y.year), value: M.ils(y.p), note: t('interest') + ' ' + M.ils(y.i), small: true } })), wide() ? 9 : 5);
+  }
+  const N0 = (v) => new Intl.NumberFormat(T.read.decimal === ',' ? 'de-DE' : 'en-US', { maximumFractionDigits: 0 }).format(v);
+  const screenLoan = {
+    draw(box) {
+      const list = (get('loan') || {}).parts || [], P = Y.page(box), today = $today(); if (!list.length && !open.loan) open.loan = { v: {}, key: 'x' + ++turn, bad: '' }; const at = (open.loan || {}).v, n = at && at.n;
+      const form = () => { const c = P.card(t(list.length && n == null ? 'loanAdd' : 'loanSet'), 6); typing(c, 'loan', (v) => [{ id: 'name', label: t('partName'), type: 'text', value: v.name ?? '' }, { id: 'balance', label: t('loanBalance') + ' (' + T.sign.trim() + ')', type: 'amount', value: v.balance ?? '' }, { id: 'at', label: t('balanceDate'), type: 'date', value: v.at || today }, { id: 'rate', label: t('rate'), type: 'number', value: v.rate ?? '' }, { id: 'type', label: t('rateType'), type: 'choice', value: v.type || 'fixed', options: TYPES.map((x) => ({ value: x, name: t('type.' + x) })) }, { id: 'ends', label: t('loanEnd'), type: 'month', value: v.ends || '' }], {
+        check: (v) => (!(v.balance > 0) ? t('badAmount') : !isDay(v.at) || v.at > today ? t('badDay') : v.rate == null || v.rate < 0 || v.rate > 30 ? t('badRate') : !isMonth(v.ends) || idx(v.ends) <= idx(v.at) || idx(v.ends) - idx(v.at) > 600 ? t('badMonth') : ''),
+        save: (v) => { const p = { name: String(v.name || '').trim().slice(0, 40), balance: v.balance, at: v.at, rate: v.rate, type: v.type, ends: v.ends }; put('loan', { parts: n == null ? [...list, p] : list.map((x, i) => (i === n ? p : x)) }); }, cancel: list.length > 0 });
+        c.append(el('p', 'xp-note', t('loanMethod'))); if (n != null) bar(c, button(t('removePart'), () => { delete open.loan; put('loan', { parts: list.filter((_, i) => i !== n) }); }, 'x-drop')); };
+      if (!list.length) { form(); return; } loanView(P, M, loan(list), { top: open.loan && form, edit: open.loan ? null : (i) => edit('loan', { ...list[i], n: i }), foot: open.loan ? null : (c) => bar(c, button(t('loanAdd'), () => edit('loan'), 'x-add')) });
+    },
+    sample(a) { const at = before($today(), 12), y = +at.slice(0, 4), L = t('sampleLoan').split('|'); return { ...loan([{ name: L[0], balance: a(212000), at, rate: 4.8, type: 'fixed', ends: y + 20 + '-12' }, { name: L[1], balance: a(48000), at, rate: 5.6, type: 'variable', ends: y + 10 + '-12' }]), extra: a(10000) }; },
+    view: loanView,
+  };
+
+  /* what is typed isn't kept on the device, so a failed save is said at once, on the screen itself */
+  const unsaved = () => ['failed', 'local'].includes(S.status()) && S.waiting().some((k) => k.startsWith('x.')); let told = false; S.onStatus(() => { const u = unsaved(); if (u !== told) { told = u; again(); } });
+  const ALL = { 'x-household': household, 'x-goal': screenGoal, 'x-trip': screenTrip, 'x-loan': screenLoan };
+  for (const id in ALL) window.Arnak.page(id, (box, _, data) => { if (unsaved()) { const n = el('p', 'xp-bad', t('notSaved')); n.setAttribute('role', 'alert'); box.append(n); bar(box, button(t('tryAgain'), () => S.retry(), 'x-retry')); } ALL[id].draw(box, data); });
+  window.ArnakScreens = { ALL, button, bar, model: { house, goal, trip, loan, schedule } };
+})();
+
+;
+/* ---------- Explore: screens to add with one button, and ideas for the owner's own AI ----------
+   The four screens are in screens.js: a picture here is the real screen over invented figures, marked as an example. The ideas are in ideas.js, made from docs/ideas/library.json: they aren't part of Arnak, so there is no picture of them. */
+(function () {
+  'use strict';
+  const Y = window.ArnakKit, M = window.MN, el = M.el, T = window.ArnakText, S = window.ArnakState, N = window.ArnakModules, X = window.ArnakScreens, IDEAS = window.ARNAK_EXPLORE, t = (k, v) => $t('explore.' + k, v), phone = () => matchMedia('(max-width:640px)').matches, { button, bar } = X;
+  const nav = document.getElementById('nav-explore'), side = document.querySelector('.mn-side'); if (nav && side) side.append(nav);          // the last one of the computer's menu
+  const go = (id) => document.getElementById('nav-' + id).click(), on = (id) => N.state().on.includes(id), here = (id) => !!X.ALL[id] && !!N.get(id).id, screens = () => Object.keys(X.ALL).filter(here);
+  let at = null, from = null, copied = '';
+  const again = () => window.dash.setParams({}), top = () => { const m = document.querySelector('.mn'); if (m) m.scrollIntoView({ block: 'start' }); };
+  const show = (id) => { from = id ? null : at; at = id; copied = ''; again(); top(); requestAnimationFrame(() => { const e = [...document.querySelectorAll(id ? '.xp h2[tabindex]' : `.xp [data-k="xp-${from}"]`)].find((x) => x.offsetWidth); if (e) e.focus({ preventScroll: true }); }); };
+
+  function turn(id, want) {
+    const s = N.state(), rest = s.on.filter((x) => x !== id); N.save('on', want ? [...rest, id] : rest); if (!want) { again(); return; }
+    /* hidden by hand once, and added again: it shows */
+    const d = N.state().desk, p = N.state().phone; if (d.hidden.includes(id)) N.save('desk', { ...d, hidden: d.hidden.filter((x) => x !== id) }); if (p.hidden.includes(id)) N.save('phone', { tabs: p.tabs, hidden: p.hidden.filter((x) => x !== id) }); at = null; go(id);
+  }
+
+  /* ---------- the picture ---------- */
+  const N1 = window.ArnakSample.rate, round = (v) => { const x = v * N1(T.currency); return N1(T.currency) > 20 ? Math.round(x / 100) * 100 : Math.round(x); };
+  function picture(id, big) {
+    const w = phone() ? 390 : 1040, box = el('div', 'xp-pic' + (big ? ' big' : '')), scene = el('div', 'xp-scene my-open'), tag = el('span', 'xp-tag', t('example')); scene.style.width = w + 'px'; scene.inert = true; scene.setAttribute('aria-hidden', 'true'); box.append(scene, tag); box.style.setProperty('--glow', N.get(id).glow);
+    const x = X.ALL[id]; x.view(Y.page(scene), M, x.sample(round), { sample: true });
+    const fit = () => { if (!box.isConnected) return; if (!box.clientWidth) return; const k = big || phone() ? box.clientWidth / w : Math.max(.42, box.clientWidth / w);          // a small picture shows the start of the screen, large enough to read
+    scene.style.transformOrigin = getComputedStyle(box).direction === 'rtl' ? '100% 0' : '0 0'; scene.style.transform = `scale(${k})`; if (big) box.style.height = scene.offsetHeight * k + 'px'; }; new ResizeObserver(fit).observe(box); requestAnimationFrame(fit); return box;
+  }
+  /* the icon of a screen is the one it has in the menu */
+  const icon = (id) => { const n = document.querySelector('#nav-' + id + ' svg'); if (!n) return Y.icon(IDEAS.ideas[id].icon); const b = el('span', 'mn-lg cat'), s = n.cloneNode(true); s.setAttribute('class', 'mn-cati'); b.style.background = 'rgb(' + N.get(id).glow + ')'; b.append(s); return b; };
+  const back = () => { const b = el('button', 'xp-back', t('back')); b.type = 'button'; b.dataset.k = 'xp-back'; b.onclick = () => show(null); return b; }, head = (id, text) => { const d = el('div', 'xp-hd'), h = el('h2', '', text); h.tabIndex = -1; d.append(icon(id), h); return d; };
+
+  /* ---------- one screen ---------- */
+  function screen(id) {
+    const f = el('div', 'xp-one'), b = el('div', 'xp-do'), k = id.slice(2); b.append(...(on(id) ? [button(t('openIt'), () => { at = null; go(id); }, 'xp-open', true), button(t('remove'), () => turn(id, false), 'xp-off')] : [button(t('add'), () => turn(id, true), 'xp-add', true)]));
+    f.append(back(), head(id, N.get(id).name), el('p', 'xp-say', t('about.' + k)), el('p', 'xp-need', t('need.' + k)), b, picture(id, true)); return f;
+  }
+  /* ---------- one idea ---------- */
+  const message = (id) => { const i = IDEAS.ideas[id]; return { read: i.prompt[T.lang] + '\n\n' + IDEAS.frame[T.lang], ai: '\n\n' + IDEAS.for_ai + '\nArnak idea: ' + id }; };
+  async function copy(text, box) {
+    let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { const a = el('textarea', 'xp-ta'); a.value = text; a.readOnly = true; a.setAttribute('aria-label', t('message')); box.after(a); a.select(); try { ok = document.execCommand('copy'); } catch (x) { /* it stays selected */ } if (ok) a.remove(); }
+    copied = ok ? 'copied' : 'selected'; const s = document.querySelectorAll('.xp-told'); s.forEach((e) => { e.textContent = t(copied); });
+  }
+  function idea(id) {
+    const i = IDEAS.ideas[id], m = message(id), f = el('div', 'xp-one'), box = el('div', 'xp-ask', m.read), told = el('p', 'xp-told', copied ? t(copied) : ''), l = el('ol', 'xp-steps'); box.dir = 'auto'; told.setAttribute('role', 'status'); for (const k of window.ArnakPlatform.versions ? ['ai1', 'ai2', 'ai3'] : ['ai1', 'ai2']) l.append(el('li', '', t(k)));
+    f.append(back(), head(id, i.name[T.lang]), el('p', 'xp-say', i.shows[T.lang]), el('p', 'xp-need warn', t('needsAi')), l, el('h3', '', t('message')), box, bar(document.createDocumentFragment(), button(t('copy'), () => { copy(m.read + m.ai, box); if (window.ArnakFirst.on()) window.ArnakFirst.set({ asked: [...new Set([...(window.ArnakFirst.get().asked || []), id])] }); }, 'xp-copy', true)), told); return f;
+  }
+  /* ---------- the library ---------- */
+  function library() {
+    const f = el('div', 'xp-all'), g = el('div', 'xp-cards'), l = el('div', 'xp-ideas'); f.append(el('h2', 'xp-top', t('title')));
+    for (const id of screens()) { const b = el('button', 'xp-card'), x = el('span', 'xp-tx'); b.type = 'button'; b.dataset.k = 'xp-' + id; b.onclick = () => show(id); x.append(el('b', '', N.get(id).name), el('small', '', t('about.' + id.slice(2)))); if (on(id)) x.append(el('i', 'xp-on', t('added'))); const l = el('span', 'xp-nm'); l.append(icon(id), x); b.append(picture(id), l); g.append(b); }
+    f.append(g, el('h2', 'xp-more', t('aiTitle', { n: Object.keys(IDEAS.ideas).length })), el('p', 'xp-say', t('aiIntro')));
+    for (const id in IDEAS.ideas) { const i = IDEAS.ideas[id], b = el('button', 'xp-idea'), x = el('span', 'xp-tx'); b.type = 'button'; b.dataset.k = 'xp-' + id; b.onclick = () => show(id); x.append(el('b', '', i.name[T.lang]), el('small', '', i.shows[T.lang])); b.append(icon(id), x); l.append(b); }
+    f.append(l); return f;
+  }
+  window.Arnak.page('explore', (box) => {
+    const old = document.activeElement, k = old && old.closest && old.closest('.xp') && old.dataset.k, f = el('div', 'xp'); f.append(at && here(at) ? screen(at) : at && IDEAS.ideas[at] ? idea(at) : library()); box.append(f);
+    if (k) requestAnimationFrame(() => { const e = [...f.querySelectorAll('[data-k]')].find((x) => x.dataset.k === k); if (e && e.offsetWidth && document.activeElement === document.body) e.focus({ preventScroll: true }); });
+  });
+  /* the button in the menu always opens the library itself */
+  if (nav) nav.addEventListener('click', (e) => { if (e.isTrusted && at) { at = null; again(); } }, true);
+  window.ArnakExplore = { open: (id) => { at = here(id) || IDEAS.ideas[id] ? id : null; go('explore'); }, on, screen: (idea) => { const id = 'x-' + ({ mortgage: 'loan' }[idea] || idea); return here(id) ? id : null; }, name: (id) => (here(id) ? N.get(id).name : IDEAS.ideas[id] ? IDEAS.ideas[id].name[T.lang] : '') };
+})();
+
+;
 /* A QR code for the address of the page, made here: an address is never sent anywhere. Bytes, error level M, up to 330 characters (ISO/IEC 18004). ArnakQR(text) → rows of true/false, or null when it is too long */
 window.ArnakQR = function (text) {
   const PER = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24], BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9], data = [...new TextEncoder().encode(text)];
@@ -1746,7 +2495,7 @@ window.ArnakQR = function (text) {
 
 ;
 /* ---------- the first dashboard of a new owner ----------
-   Next steps, the parts of the net worth with what is still to be added, empty cards that say what fills them, typing in a balance, and Settings → Your setup.
+   Next steps, the parts of the net worth with what is still to be added, empty cards that say what fills them, and typing in a balance. Settings → Profile is for every owner: ui/settings/profile.js.
    Everything asks ArnakFirst.on() (core/first.js): for an owner who didn't go through the setup nothing here is shown. */
 (function () {
   'use strict';
@@ -1761,7 +2510,6 @@ window.ArnakQR = function (text) {
     shut = () => { shut = null; document.removeEventListener('keydown', key); others.forEach((e) => { e.inert = false; }); w.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); }; host.append(w); fill(b); h.focus({ preventScroll: true }); return b;
   }
   const copy = (text, b, box) => { const all = () => { const r = document.createRange(); r.selectNodeContents(box); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = t('selected'); }; try { navigator.clipboard.writeText(text).then(() => { b.textContent = t('copied'); }, all); } catch (e) { all(); } };
-  const prompt = (i) => win(t('promptH'), (b) => { const box = el('div', 'fs-ask', IDEAS[i].prompt[T.lang]), c = btn('mn-btn pri', t('copy'), () => { copy(IDEAS[i].prompt[T.lang] + '\n\n' + window.ARNAK_IDEAS_AI + '\nArnak idea: ' + i, c, box); done('asked', i); }); box.dir = 'auto'; b.append(el('p', '', IDEAS[i].name[T.lang] + ' · ' + t('notYet')), box, el('p', '', t('promptS')), c); });
   const onPhone = () => win(t('phoneH'), (b) => { const q = window.ArnakQR(url), c = btn('mn-btn', t('copyLink'), () => copy(url, c, a)), a = el('p', '', url); a.dir = 'ltr'; a.style.wordBreak = 'break-all'; if (q) { const n = q.length, d = q.flatMap((r, y) => r.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join(''), box = el('div', 'fs-qr'); box.innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="QR" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`; b.append(box); } b.append(el('p', '', t('phoneS')), a, c); done('asked', 'phone'); });
   const done = (k, v) => F.set({ [k]: [...new Set([...(F.get()[k] || []), v])] });
   const sampleOnly = () => win(t('demoBar'), (b) => b.append(el('p', '', t('demoStop')), btn('mn-btn pri', t('own'), () => { shut(); mineNow(); })));
@@ -1809,7 +2557,7 @@ window.ArnakQR = function (text) {
     if (s.stepsOff) return []; if (!F.track().length) out.push({ k: 'empty', c: '#8d8596', label: t('nTrack'), go: () => edit(2) });
     for (const k of F.track()) if (NAME[k] && (k !== 'cards' || imports())) out.push({ k, c: W.KIND[k], label: t(NAME[k]), ok: has(k), go: () => add(k) });
     if (url && !phone()) out.push({ k: 'phone', c: '#8d8596', label: t('nPhone'), ok: (s.asked || []).includes('phone'), go: onPhone });
-    for (const i of (s.ideas || []).filter((x) => IDEAS[x])) out.push({ k: i, c: '#7b5a95', ai: true, label: t('nIdea', { x: IDEAS[i].name[T.lang] }), ok: (s.asked || []).includes(i), go: () => prompt(i) }); return out.every((x) => x.ok) ? [] : out;
+    for (const i of (s.ideas || []).filter((x) => IDEAS[x])) { const E = window.ArnakExplore, x = E.screen(i); out.push({ k: i, c: '#7b5a95', ai: !x, label: t('nIdea', { x: IDEAS[i].name[T.lang] }), ok: x ? E.on(x) : (s.asked || []).includes(i), go: () => E.open(x || i) }); } return out.every((x) => x.ok) ? [] : out;
   }
   function card() {
     const l = steps(); if (!l.length) return null; const c = el('section', 'mn-card fs-steps'), h = el('div', 'mn-ct', t('steps')), g = el('div', 'fs-tix'); c.setAttribute('aria-label', t('steps')); h.append(btn('fs-btn', t('hideSteps'), () => { F.set({ stepsOff: true }); redraw(); }));
@@ -1851,26 +2599,7 @@ window.ArnakQR = function (text) {
   { const enter = window.ArnakImportUI.enter; window.ArnakImportUI.enter = (p) => (D.on() ? sampleOnly() : enter(p)); const K = window.ArnakSettingsUI.kit.pages.imp; if (K) { const fill = K.fill; K.fill = (b, again) => { if (D.on()) b.append(el('p', 'st-info', t('demoStop'))); else fill(b, again); }; } }
 
   /* ---------- a name isn't needed ---------- */
-  const called = () => { const me = window.ARNAK_ME; document.querySelectorAll('[data-me]').forEach((e) => { e.textContent = me[e.dataset.me] || ''; }); const h = document.querySelector('.mn-hd h1'); if (h && h.firstChild) h.firstChild.data = $t('menu.welcomeBack2').replace(me.firstName ? /$^/ : /[,\s]+$/, '') + ' '; document.documentElement.classList.toggle('fs-noname', !me.name); document.querySelectorAll('.mn-av.no-ph').forEach((e) => { e.dataset.l = (me.firstName || '').slice(0, 1); }); };
-  called();
-
-  /* ---------- Settings → Your setup: every answer, changeable ---------- */
-  const amounts = () => D.on() || F.waiting('transactions', 'income', 'bank', 'investments') || ['transactions', 'income', 'bank', 'investments', 'subscriptions', 'insurance'].some((id) => F.rows(id).length) || A.answers.b_accounts && accounts().length > 0 || loans().length > 0;
-  const kept = async () => { const ST = window.ArnakState; for (let i = 0; i < 60 && !ST.saved(); i++) { await new Promise((r) => setTimeout(r, 150)); if (ST.status() === 'failed') throw new Error('not saved'); } if (!ST.saved()) throw new Error('not saved'); };
-  function edit(step) {
-    const me = window.ARNAK_ME, s = F.get(), order = T.read.order; let w = null; w = W.open({ mode: 'edit', step, lock: step === 1 && amounts(), was: { name: me.name, country: T.country, currency: T.currency, language: T.lang, track: s.track, ideas: s.ideas }, shut: () => stay(),
-      finish: async (a) => {
-        if (step === 2) F.retrack(a.track); else if (step === 3) F.set({ ideas: a.ideas }); else { const old = { country: T.country, currency: T.currency }, ST = window.ArnakState; ST.set('me', { ...(ST.get('me') || {}), name: a.name, country: a.country, currency: a.currency, order: amounts() ? (order === 'MDY' ? 'MDY' : 'DMY') : null }); if (a.country !== old.country || a.currency !== old.currency) { await kept(); w.close(); window.ArnakPlatform.restart(); return; } me.name = a.name; me.firstName = me.nameEn = a.name.split(/\s+/)[0]; called(); }
-        w.close(); redraw(); } });
-  }
-  const K = window.ArnakSettingsUI.kit, stay = () => { if (K.at() === 'setup') K.stay(); };
-  if (!window.__TOUR) {
-    const names = (l) => l.join(', ') || t('none'), row = (k, label, value, f) => { const b = btn('st-row st-link', '', f), x = el('span', 'st-t', label); b.dataset.k = 'setup-' + k; x.append(el('small', '', value)); b.append(x, el('i', 'st-go')); return b; };
-    K.pages.setup = { up: 'general', name: () => t('setH'), live: () => JSON.stringify(F.get()), fill(b) {
-      const s = F.get(), land = new Intl.DisplayNames([T.lang], { type: 'region' }), cur = new Intl.DisplayNames([T.lang], { type: 'currency' });
-      b.append(K.group(null, [row('name', t('nameP'), window.ARNAK_ME.name || '—', () => edit(1)), row('basics', t('basics'), land.of(T.country) + ', ' + cur.of(T.currency), () => edit(1)), row('track', t('tracked'), names(F.track().map((k) => t(k))), () => edit(2)), row('ideas', t('ideas'), names((s.ideas || []).filter((i) => IDEAS[i]).map((i) => IDEAS[i].name[T.lang])), () => edit(3))]), K.group(null, [K.flip(t('steps'), null, !s.stepsOff, (v) => { F.set({ stepsOff: !v }); redraw(); })])); } };
-    const G = K.pages.general, fill = G.fill; G.fill = (b, again) => { fill(b, again); b.lastElementChild.before(K.group(null, [K.link('setup')])); };
-  }
+  window.ArnakProfile.called();
 
   /* ---------- what was chosen as the way to start, once the setup has closed ---------- */
   const start = F.get().start; if (!window.__TOUR && (start === 'import' || start === 'manual' || start === 'empty')) { F.set({ start: null }); if (start !== 'empty') { const go = setInterval(() => { if (document.getElementById('arnak-setup') || F.waiting('holdings', 'b_accounts')) return; clearInterval(go); const l = F.track(), first = ['bank', 'cards', 'invest'].find((k) => l.includes(k)); if (start === 'import' && imports()) window.ArnakImportUI.enter(PURPOSE[first] || ''); else type(); }, 150); } }
