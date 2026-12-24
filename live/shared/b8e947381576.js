@@ -1,0 +1,1 @@
+window.ARNAK_WORDS = {};

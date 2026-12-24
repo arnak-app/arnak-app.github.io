@@ -1,0 +1,24 @@
+# Arnak
+
+> See your spending, investments and net worth in one place. Free for personal use, kept in your own Google Sheet, and changed by your own AI.
+
+Arnak (Hebrew for wallet) is a personal finance app that a person installs for themselves. It shows spending, bank balances, investments, retirement savings and net worth, on a computer and on a phone, in English and Hebrew.
+
+## Facts
+
+- Free for personal use. The code is on GitHub.
+- Your data stays with you. In your own Google Sheet.
+- No Arnak server. Your copy keeps working without us.
+- Your AI does the work. Ask it to add, move or remove anything.
+- The assistant is optional. Everything else works without it.
+- Computer and phone. In English and in Hebrew.
+- Investments: return without deposits, value and deposits, year against year, comparison with a chosen fund, holdings in several currencies, and what changed. A missing price is shown as missing, not guessed.
+- License: https://github.com/arnak-app/arnak/blob/main/LICENSE
+- All names and figures on the website are invented. The pictures are real screens of the app. Pages labeled "Built with AI" are examples of customization and do not come with Arnak.
+
+## Pages
+
+- [English](https://arnak-app.github.io/)
+- [Hebrew](https://arnak-app.github.io/he/)
+- [Installation, for people and AI agents](https://arnak-app.github.io/install.md)
+- [Source code](https://github.com/arnak-app/arnak)

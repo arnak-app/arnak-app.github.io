@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnak: your finances, made personal</title>
+<meta name="description" content="See your spending, investments and net worth in one place. Free for personal use, kept in your own Google Sheet, and changed by your own AI.">
+<meta name="theme-color" content="#17101d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arnak">
+<meta property="og:title" content="Arnak: your finances, made personal">
+<meta property="og:description" content="See your spending, investments and net worth in one place. Free for personal use, kept in your own Google Sheet, and changed by your own AI.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="he_IL">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/">
+<link rel="alternate" hreflang="en" href="https://arnak-app.github.io/">
+<link rel="alternate" hreflang="he" href="https://arnak-app.github.io/he/">
+<link rel="alternate" hreflang="x-default" href="https://arnak-app.github.io/">
+<meta property="og:url" content="https://arnak-app.github.io/">
+<meta property="og:image" content="https://arnak-app.github.io/assets/en/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your finances, made personal.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/shared/icon-96.png">
+<link rel="apple-touch-icon" href="assets/shared/icon-180.png">
+<link rel="alternate" type="text/markdown" title="Arnak for AI agents" href="llms.txt">
+<link rel="preload" as="image" href="assets/en/phone-summary-600.webp" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Arnak","alternateName":"ארנק","description":"See your spending, investments and net worth in one place. Free for personal use, kept in your own Google Sheet, and changed by your own AI.","applicationCategory":"FinanceApplication","operatingSystem":"Web browser","inLanguage":["en","he"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","description":"Free for personal use"},"license":"https://github.com/arnak-app/arnak/blob/main/LICENSE","url":"https://arnak-app.github.io/","image":"https://arnak-app.github.io/assets/en/share.png","screenshot":"https://arnak-app.github.io/assets/en/dashboard-installed-2400.webp","sameAs":"https://github.com/arnak-app/arnak"},{"@type":"WebSite","name":"Arnak","url":"https://arnak-app.github.io/","inLanguage":["en","he"]},{"@type":"VideoObject","name":"Arnak, the 45 second film","description":"A 45 second film about Arnak: cash, investments and pension in one place.","thumbnailUrl":"https://arnak-app.github.io/assets/shared/film-poster-1920.webp","contentUrl":"https://arnak-app.github.io/media/film/film-1080.mp4","duration":"PT45S","uploadDate":"2026-12-24","inLanguage":"en"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top"><img src="assets/shared/icon.webp" width="32" height="32" alt="">Arnak</a>
+  <nav aria-label="Page"><a href="#film">Film</a><a href="#yours">Make it yours</a><a href="#investments">Investments</a><a href="#install">Install</a></nav>
+  <div class="lang" role="group" aria-label="Language"><a href="#top" lang="en" hreflang="en" aria-current="true">English</a><a href="he/" lang="he" hreflang="he">עברית</a></div>
+  <a class="b g sm" href="https://github.com/arnak-app/arnak" target="_blank" rel="noopener" aria-label="Star on GitHub"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg><span>Star on GitHub</span></a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1>Your finances, made personal.</h1>
+  <p>Track your spending, investments and net worth in one place. Customize it with your AI. Keep your data in your own hands.</p>
+  <div class="cta"><a class="b w" href="#install">Get Arnak Free</a><a class="b g" href="#film" data-play>Watch the Film</a></div>
+  <div class="fan" dir="ltr">
+    <button type="button" class="ph p-ask" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;phone&quot;:1,&quot;ai&quot;:1,&quot;ask&quot;:1}"><span><img src="assets/en/phone-ask-600.webp" width="600" height="1298" alt="Arnak on a phone: ask a question about your money"></span></button>
+    <button type="button" class="ph p-inv" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;phone&quot;:1,&quot;ai&quot;:0,&quot;page&quot;:&quot;stocks&quot;}"><span><img src="assets/en/phone-investments-600.webp" width="600" height="1298" alt="Arnak on a phone: investments"></span></button>
+    <button type="button" class="ph p-year" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;phone&quot;:1,&quot;ai&quot;:1,&quot;page&quot;:&quot;year&quot;}"><span><img src="assets/en/phone-year-600.webp" width="600" height="1298" alt="Arnak on a phone: the year by category"></span></button>
+    <button type="button" class="ph p-bank" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;phone&quot;:1,&quot;ai&quot;:1,&quot;page&quot;:&quot;bank&quot;}"><span><img src="assets/en/phone-bank-600.webp" width="600" height="1298" alt="Arnak on a phone: bank account and spending"></span></button>
+    <button type="button" class="ph p-sum" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;phone&quot;:1,&quot;ai&quot;:1}"><span><img src="assets/en/phone-summary-600.webp" width="600" height="1298" fetchpriority="high" alt="Arnak on a phone: net worth and this month"></span></button>
+    <picture class="leather"><source media="(max-width:699px)" srcset="assets/shared/leather-phone.webp"><img src="assets/shared/leather-wide.webp" alt="" fetchpriority="high"></picture>
+    <p class="try" dir="ltr">Press a phone to try it.</p>
+  </div>
+</section>
+
+<section class="film r" id="film" aria-label="Film">
+  <div class="screen" dir="ltr">
+    <video playsinline preload="none" width="1920" height="1080" data-src="media/film/film" aria-label="Arnak, the 45 second film"><track kind="subtitles" srclang="he" label="עברית" src="media/film/film-he.vtt"></video>
+    <img class="poster" src="assets/shared/film-poster-1000.webp" srcset="assets/shared/film-poster-1000.webp 1000w, assets/shared/film-poster-1920.webp 1920w" sizes="(max-width:1440px) 95vw, 1296px" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+    <button type="button" class="play" dir="ltr"><span class="b w"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z"/></svg><span class="lbl">Watch the Film</span></span><span class="len">0:45, with sound</span></button>
+  </div>
+  <noscript><p class="cap"><a href="media/film/film-720.mp4">Watch the Film</a></p></noscript>
+</section>
+
+<section class="yours r glow-a" id="yours">
+  <div class="split rv">
+    <div><h2>Keep the foundation. Change the rest.</h2><p class="t">You get all the code, not a login. Tell your AI what doesn’t fit your life, and it edits your copy.</p></div>
+    <blockquote aria-label="Show this change">I have eight credit cards and <span role="button" tabindex="0" class="spot" data-spot="menu">no insurance</span>. Put my <span role="button" tabindex="0" class="spot" data-spot="inv">investments right under my account summary</span>, with <span role="button" tabindex="0" class="spot" data-spot="cards">my cards beside them</span>. And make <span role="button" tabindex="0" class="spot" data-spot="all">the whole dashboard purple</span>.</blockquote>
+  </div>
+  <div class="ba rv" style="--at:50%" data-spots="{&quot;inv&quot;:[17.2,31.67,42.95,60.44],&quot;cards&quot;:[61.26,31.67,36.17,36],&quot;menu&quot;:[1.18,1.89,14.63,96.22]}">
+    <div class="ba-in">
+      <img src="assets/en/dashboard-personal-1300.webp" srcset="assets/en/dashboard-personal-1300.webp 1300w, assets/en/dashboard-personal-2400.webp 2400w" sizes="(max-width:699px) 700px, 1296px" width="1300" height="813" loading="lazy" decoding="async" alt="After: purple dashboard with investments under the summary and eight cards beside them, no insurance page">
+      <img src="assets/en/dashboard-installed-1300.webp" srcset="assets/en/dashboard-installed-1300.webp 1300w, assets/en/dashboard-installed-2400.webp 2400w" sizes="(max-width:699px) 700px, 1296px" width="1300" height="813" loading="lazy" class="old" decoding="async" alt="Before: the dashboard as installed, dark grey, with recent purchases and cash flow under the summary">
+      <div class="half" data-live="{&quot;app&quot;:&quot;personal&quot;,&quot;w&quot;:1440,&quot;h&quot;:900}"></div><div class="half old" data-live="{&quot;app&quot;:&quot;installed&quot;,&quot;w&quot;:1440,&quot;h&quot;:900}"></div>
+      <i class="hl" aria-hidden="true"></i>
+    </div>
+    <span class="hint" data-tap="">This is live. Press anything.</span>
+    <i class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare the dashboard before and after" data-names="[&quot;As installed&quot;,&quot;Made personal&quot;,&quot;{n}% as installed&quot;]">
+  </div>
+  <div class="ba-foot">
+    <div class="tabs" role="group" aria-label="Show"><button type="button" data-at="100">As installed</button><button type="button" data-at="50" aria-pressed="true">Both</button><button type="button" data-at="0">Made personal</button></div>
+    <button type="button" class="more" data-open="{&quot;app&quot;:&quot;personal&quot;}">Open the app</button>
+  </div>
+  <p class="cap">Two working copies with the same invented figures. Drag the line, or press anything.</p>
+
+  <div class="ideas">
+    <div class="rv"><h3>Then add what’s missing.</h3><p class="t">Example pages we built with an AI and polished. They don’t come with Arnak.</p></div>
+    <div class="xbar"><div class="tabs line" role="tablist" aria-label="Examples built with AI"><button type="button" role="tab" id="x0" aria-controls="idea-household" aria-selected="true">Household</button><button type="button" role="tab" id="x1" aria-controls="idea-mortgage" aria-selected="false">Mortgage</button><button type="button" role="tab" id="x2" aria-controls="idea-salary" aria-selected="false">Job and salary</button></div><span class="tag">Built with AI</span></div>
+    <div class="idea" role="tabpanel" id="idea-household" aria-labelledby="x0">
+      <div class="win livebox" data-live="{&quot;app&quot;:&quot;ideas&quot;,&quot;w&quot;:1440,&quot;h&quot;:900,&quot;page&quot;:&quot;my-months&quot;}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;ideas&quot;,&quot;page&quot;:&quot;my-months&quot;}"><picture><source media="(max-width:699px)" srcset="assets/en/idea-household-phone-780.webp" width="780" height="1594"><img src="assets/en/idea-household-1300.webp" srcset="assets/en/idea-household-1300.webp 1300w, assets/en/idea-household-2400.webp 2400w" sizes="(max-width:999px) 92vw, 860px" width="1300" height="813" loading="lazy" decoding="async" alt="Household page: spending in December, fixed and changing costs beside a usual month, groceries and energy by month"></picture></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div>
+      <figure class="ask"><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>Request for your AI</figcaption><p>Add a &quot;Household&quot; page to my Arnak from my existing purchases and bank lines. Show this month's fixed and changing costs, each beside my usual month, and groceries and energy over the last 12 months. Ask me what counts as fixed.</p><details><summary>Ground rules included</summary><p>Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.</p></details><button type="button" class="b w copy" data-copy="Add a &quot;Household&quot; page to my Arnak from my existing purchases and bank lines. Show this month's fixed and changing costs, each beside my usual month, and groceries and energy over the last 12 months. Ask me what counts as fixed.
+
+Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
+
+Read first: docs/agent/personalize.md
+Arnak idea: household"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span data-done="Copied">Copy request</span></button></figure>
+    </div>
+    <div class="idea" role="tabpanel" id="idea-mortgage" aria-labelledby="x1" data-off>
+      <div class="win livebox" data-live="{&quot;app&quot;:&quot;ideas&quot;,&quot;w&quot;:1440,&quot;h&quot;:900,&quot;page&quot;:&quot;my-loan&quot;}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;ideas&quot;,&quot;page&quot;:&quot;my-loan&quot;}"><picture><source media="(max-width:699px)" srcset="assets/en/idea-mortgage-phone-780.webp" width="780" height="1594"><img src="assets/en/idea-mortgage-1300.webp" srcset="assets/en/idea-mortgage-1300.webp 1300w, assets/en/idea-mortgage-2400.webp 2400w" sizes="(max-width:999px) 92vw, 860px" width="1300" height="813" loading="lazy" decoding="async" alt="Mortgage page: balance, last payment, principal and interest by year, and what an extra payment would save"></picture></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div>
+      <figure class="ask"><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>Request for your AI</figcaption><p>Add a mortgage page. Ask me for each part of the loan: balance, rate, type and end date. Show interest and principal by year, and what an extra payment would change. Compare your schedule with the one from my bank before you show it to me, and tell me about any difference.</p><details><summary>Ground rules included</summary><p>Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.</p></details><button type="button" class="b w copy" data-copy="Add a mortgage page. Ask me for each part of the loan: balance, rate, type and end date. Show interest and principal by year, and what an extra payment would change. Compare your schedule with the one from my bank before you show it to me, and tell me about any difference.
+
+Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
+
+Read first: docs/agent/personalize.md
+Arnak idea: mortgage"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span data-done="Copied">Copy request</span></button></figure>
+    </div>
+    <div class="idea" role="tabpanel" id="idea-salary" aria-labelledby="x2" data-off>
+      <div class="win livebox" data-live="{&quot;app&quot;:&quot;ideas&quot;,&quot;w&quot;:1440,&quot;h&quot;:900,&quot;page&quot;:&quot;my-work&quot;}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;ideas&quot;,&quot;page&quot;:&quot;my-work&quot;}"><picture><source media="(max-width:699px)" srcset="assets/en/idea-salary-phone-780.webp" width="780" height="1594"><img src="assets/en/idea-salary-1300.webp" srcset="assets/en/idea-salary-1300.webp 1300w, assets/en/idea-salary-2400.webp 2400w" sizes="(max-width:999px) 92vw, 860px" width="1300" height="813" loading="lazy" decoding="async" alt="Job and salary page: net pay this year, gross, tax and deductions by month, raise, bonus and days off"></picture></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div>
+      <figure class="ask"><figcaption><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg>Request for your AI</figcaption><p>Add a &quot;Work&quot; page. Create a tab where each payslip is one row: gross, tax, other deductions, net, employer contributions and days off left. Show the year so far and my last raise. Match the net amount with the salary that reached my bank, and don't count it as income twice.</p><details><summary>Ground rules included</summary><p>Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.</p></details><button type="button" class="b w copy" data-copy="Add a &quot;Work&quot; page. Create a tab where each payslip is one row: gross, tax, other deductions, net, employer contributions and days off left. Show the year so far and my last raise. Match the net amount with the salary that reached my bank, and don't count it as income twice.
+
+Work only in my own copy. Ask me what you need, show me a picture before you build, and don't change any existing total. If something is missing, show it as missing, not as zero.
+
+Read first: docs/agent/personalize.md
+Arnak idea: work"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span data-done="Copied">Copy request</span></button></figure>
+    </div>
+  </div>
+</section>
+
+<section class="worth r glow-b" id="worth">
+  <h2 class="rv">All your money, in one number.</h2>
+  <div class="total" id="total" role="img" aria-label="$177,121" data-v="177121" data-mark="$"><div aria-hidden="true" dir="ltr"><span>$</span><b>177,121</b></div></div>
+  <div class="bar" id="bar" role="group" aria-label="What the total is made of"><button type="button" aria-pressed="false" data-v="55034" style="--v:55034;--c:#ae3ef6;--i:0;--p:31.071;--from:0.000"><i></i><b><bdi dir="ltr">$55,034</bdi></b><small>Investments, 31%</small></button><button type="button" aria-pressed="false" data-v="86731" style="--v:86731;--c:#4fa3ff;--i:1;--p:48.967;--from:31.071"><i></i><b><bdi dir="ltr">$86,731</bdi></b><small>Retirement, 49%</small></button><button type="button" aria-pressed="false" data-v="35356" style="--v:35356;--c:#3dd68c;--i:2;--p:19.961;--from:80.039"><i></i><b><bdi dir="ltr">$35,356</bdi></b><small>Bank and savings, 20%</small></button></div>
+</section>
+
+<section class="lunch r">
+  <div class="rv"><h2>From the total down to one lunch.</h2><p class="t">Of <bdi dir="ltr">$1,719</bdi> on cards this month, <bdi dir="ltr">$554</bdi> was food. One team lunch, <bdi dir="ltr">$58.20</bdi>, looks like it was charged twice. Arnak flagged it.</p></div>
+  <div class="rv"><div class="win livebox" data-live="{&quot;app&quot;:&quot;stock&quot;,&quot;w&quot;:900,&quot;h&quot;:640,&quot;page&quot;:&quot;bank&quot;,&quot;only&quot;:&quot;purchases&quot;,&quot;row&quot;:1}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;page&quot;:&quot;bank&quot;}"><img src="assets/en/purchases-900.webp" srcset="assets/en/purchases-900.webp 900w, assets/en/purchases-1500.webp 1500w" sizes="(max-width:899px) 92vw, 740px" width="900" height="640" loading="lazy" decoding="async" alt="List of purchases in Arnak. The same team lunch appears on two days in a row"></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div><div class="under"><p class="cap">Both <bdi dir="ltr">$58.20</bdi> charges, exactly where you would find them.</p><button type="button" class="more" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;page&quot;:&quot;bank&quot;}">Open the app</button></div></div>
+</section>
+
+<section class="inv r glow-c" id="investments">
+  <div class="inv-text rv"><h2>What did your investments really do?</h2><p class="t">Arnak keeps market gains apart from the money you added. If a price is missing, it says so.</p></div>
+  <div class="inv-main rv">
+    <div class="tabs line" role="tablist" aria-label="Investment screens" data-alt="{x}: investments in Arnak"><button type="button" role="tab" id="v0" aria-controls="view" aria-selected="true" data-view="investments-chart" data-cap="What the portfolio was worth on every day of the year. Green dots are deposits.">Chart</button><button type="button" role="tab" id="v1" aria-controls="view" aria-selected="false" data-view="investments-deposits" data-cap="The money that was put in, beside what it’s worth.">With deposits</button><button type="button" role="tab" id="v2" aria-controls="view" aria-selected="false" data-view="investments-years" data-cap="Each year from its first day, one on top of the other.">Years</button><button type="button" role="tab" id="v3" aria-controls="view" aria-selected="false" data-view="investments-compare" data-cap="The same deposits, on the same days, in a fund you choose.">Compare</button><button type="button" role="tab" id="v4" aria-controls="view" aria-selected="false" data-view="investments-holdings" data-cap="Four accounts and three currencies in one list, with cost and gain.">Holdings</button><button type="button" role="tab" id="v5" aria-controls="view" aria-selected="false" data-view="investments-details" data-cap="Deposits, prices, dividends, fees and exchange rates, each on its own line.">Details</button></div>
+    <div class="view" id="view" role="tabpanel" aria-labelledby="v0"><div class="win livebox" data-live="{&quot;app&quot;:&quot;stock&quot;,&quot;w&quot;:1000,&quot;h&quot;:727,&quot;page&quot;:&quot;stocks&quot;,&quot;only&quot;:&quot;stocks&quot;,&quot;show&quot;:&quot;chart&quot;}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;page&quot;:&quot;stocks&quot;}"><img src="assets/en/investments-chart-1100.webp" srcset="assets/en/investments-chart-1100.webp 1100w, assets/en/investments-chart-1796.webp 1796w" sizes="(max-width:999px) 92vw, 860px" width="1100" height="800" loading="lazy" decoding="async" alt="Chart: investments in Arnak"></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div></div>
+    <div class="under"><p class="cap" id="viewcap" aria-live="polite">What the portfolio was worth on every day of the year. Green dots are deposits.</p><button type="button" class="more" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;page&quot;:&quot;stocks&quot;}">Open the app</button></div>
+  </div>
+  <div class="ph inv-ph rv"><span><div class="glass livebox" data-live="{&quot;app&quot;:&quot;stock&quot;,&quot;w&quot;:390,&quot;h&quot;:844,&quot;top&quot;:47,&quot;page&quot;:&quot;stocks&quot;}"><button type="button" class="shot" data-open="{&quot;app&quot;:&quot;stock&quot;,&quot;page&quot;:&quot;stocks&quot;,&quot;phone&quot;:1}"><img src="assets/en/phone-investments-600.webp" srcset="assets/en/phone-investments-600.webp 600w, assets/en/phone-investments-1170.webp 1170w" sizes="380px" width="600" height="1298" loading="lazy" decoding="async" alt="The same investments on a phone"></button><span class="hint" data-tap="Tap to try it">This is live. Press anything.</span></div></span></div>
+</section>
+
+<section class="own r" id="own">
+  <h2 class="rv">It’s yours. All of it.</h2>
+  <dl class="rv"><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></span>Free for personal use</dt><dd>The code is on GitHub.</dd></div><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg></span>Your data stays with you</dt><dd>In your own Google Sheet.</dd></div><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.2h.01M8 16.8h.01M3 21.5L21 2.5"/></svg></span>No Arnak server</dt><dd>Your copy keeps working without us.</dd></div><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span>Your AI does the work</dt><dd>Ask it to add, move or remove anything.</dd></div><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.4A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg></span>The assistant is optional</dt><dd>Everything else works without it.</dd></div><div><dt><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.5M8 20.5h6"/><rect x="16" y="10" width="6" height="11" rx="1.6"/></svg></span>Computer and phone</dt><dd>In English and in Hebrew.</dd></div></dl>
+</section>
+
+<section class="install r glow-a" id="install">
+  <div class="rv">
+    <h2>Set it up once. Keep it for good.</h2>
+    <p class="t">A skill for your AI that sets up your own private money dashboard.</p>
+    <div class="acts"><a class="b g " href="https://github.com/arnak-app/arnak" target="_blank" rel="noopener" aria-label="View on GitHub"><svg class="gh" aria-hidden="true"><use href="#gh"/></svg><span>View on GitHub</span></a></div>
+    <p class="cap">Free for personal use, with the code on GitHub.</p>
+  </div>
+  <div class="ways rv">
+    <div class="say"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><div><h3>Add the skill</h3><p class="paste soon">Opens with the public release.</p><p class="then">Then say: <b>Set up Arnak for me.</b></p><p class="cap">For Claude Code, Codex, Cursor or Gemini CLI, with Node.js 22.20 or newer.</p></div></div>
+    <div class="say"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.4A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg></span><div><h3>Or paste this to your AI</h3><p class="paste soon">Opens with the public release.</p><p class="cap">For any other AI that can open a web page.</p></div></div>
+    
+    <details class="none"><summary>Without AI</summary><p>Make a copy of a ready Google Sheet.</p><p class="cap">Opens with the public release.</p><ol><li>On a computer, open the Arnak link and press <b dir="auto">Make a copy</b>. The app comes with the Google Sheet.</li><li>In your copy, open <b dir="auto">Extensions</b>, then <b dir="auto">Apps Script</b>.</li><li>Press <b dir="auto">Deploy</b>, then <b dir="auto">New deployment</b>, then <b dir="auto">Deploy</b> again. The settings are already filled in, for you alone.</li><li>Press <b dir="auto">Authorize access</b> and choose your account. Google warns that it hasn’t verified the app. For the copy you just made, that’s expected: press <b dir="auto">Advanced</b>, <b dir="auto">Go to Arnak</b>, then <b dir="auto">Allow</b>.</li><li>Open the <b dir="auto">Web app</b> address. The first setup starts there.</li></ol><p class="cap">You need a Google account, and a computer once.</p><p class="cap">This way has worked on two Google accounts, in English and in Hebrew. It hasn’t been tried on Android or a Mac yet.</p><p class="cap">Good to know: Google shows a line of its own above the page.</p></details>
+    <p class="cap agree">Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it.</p><p class="cap agree">By installing Arnak, you agree to the <a href="terms/">Terms</a>. The <a href="privacy/">Privacy</a> page explains how your data is handled.</p>
+  </div>
+</section>
+</main>
+
+<footer class="r"><img src="assets/shared/icon.webp" width="28" height="28" alt=""><span>Arnak is Hebrew for wallet. All names and figures on this page are invented.</span><a href="#film">Film</a><a href="#yours">Make it yours</a><a href="#investments">Investments</a><a href="#install">Install</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="accessibility/">Accessibility</a></footer>
+
+<dialog id="app" aria-label="Arnak, live" data-lang="en"><div class="top"><p>The real app with invented data. Nothing is saved.</p><button type="button" class="b g sm" id="again">Start over</button><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="stage" dir="ltr"></div></dialog>
+<template id="status"><svg class="status" viewBox="0 0 390 47" aria-hidden="true"><rect x="132" y="11" width="126" height="36" rx="18"/><circle cx="238.700" cy="29" r="5.500" fill="#0d1420"/><g fill="#fff"><text x="68" y="36.500" text-anchor="middle" font-size="16.700" font-weight="600">9:41</text><path d="M288 31.500h3v4.500h-3zM293 29h3v7h-3zM298 26h3v10h-3zM303 23.500h3v12.500h-3z"/><rect x="339" y="27" width="21" height="8" rx="2.300"/><rect x="362.700" y="29" width="1.600" height="4" rx=".7" opacity=".5"/></g><g fill="none" stroke="#fff"><path stroke-width="2.600" d="M314.600 28.500a9.500 9.500 0 0 1 13.400 0M317.700 32.300a5 5 0 0 1 7.200 0"/><rect x="337" y="25.300" width="24.600" height="11.400" rx="3.700" opacity=".5"/></g><circle cx="321.300" cy="35.300" r="1.500" fill="#fff"/></svg></template>
+<div id="toast" role="status" data-copied="Copied. Now paste it into your AI." data-failed="Could not copy. Select the text and copy it yourself."></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
+<script src="site.js" defer></script>
+</body>
+</html>

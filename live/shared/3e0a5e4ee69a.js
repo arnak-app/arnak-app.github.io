@@ -1,0 +1,15 @@
+/* A home for the app without Claude or Google, for demonstrations: the invented Sheet is in window.ARNAK_DEMO, and choices stay in this browser.
+   Changes to the Sheet last until the page is closed. The day stands still at the day of the data, so the screens don't grow old. Contract: docs/platform.md */
+(function () {
+  const D = window.ARNAK_DEMO, KEY = 'arnak.demo.choices', copy = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v))), plain = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const Real = Date, shift = Real.parse(D.now) - Real.now(); window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + shift); } static now() { return Real.now() + shift; } };
+  const merge = (a, b) => { const o = plain(a) ? { ...a } : {}; for (const k in b) o[k] = plain(b[k]) ? merge(o[k], b[k]) : b[k]; return o; }, col = (c) => [...c].reduce((n, x) => n * 26 + x.charCodeAt(0) - 64, 0) - 1;
+  const live = new Set(), part = (range) => { const tab = range.split('!')[0].replace(/^'|'$/g, ''), m = /!([A-Z]+)(\d*):?([A-Z]*)(\d*)/.exec(range) || []; return { tab, a: m[1] ? col(m[1]) : 0, r: m[2] ? m[2] - 1 : 0, b: m[3] ? col(m[3]) : null, end: m[4] ? +m[4] : undefined }; };
+  const read = async (range) => { const p = part(range), t = D.tabs[p.tab]; if (!t) throw Object.assign(new Error('no such tab'), { code: 'no_tab', lost: false }); return { rows: t.slice(p.r, p.end).map((r) => r.slice(p.a, p.b == null ? undefined : p.b + 1)), at: Date.now() }; };
+  const pull = (w) => read(w.range).then((r) => live.has(w) && w.on.data(r.rows, r.at), (e) => live.has(w) && w.on.error(e));
+  let kept = null; try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* private window */ } const keep = (v) => { kept = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* stays for this visit */ } }, none = async () => null;
+  window.ArnakPlatform = { name: 'demo', assistant: async () => (window.LIVE && LIVE.ai ? { limits: async () => ({ tools: true }), ask: async () => ({ text: "זו הדגמה עם נתונים מומצאים, ולכן אין כאן חיבור ל־AI. בארנק שלכם התשובות מבוססות על הנתונים שלכם." }) } : null), web: none, dictation: none, desktop: none, record: none, restart: () => location.reload(),
+    sheets: async () => ({ watch(range, on) { const w = { range, on }; live.add(w); setTimeout(() => pull(w), 0); return () => live.delete(w); }, read, refresh(range) { live.forEach((w) => w.range === range && pull(w)); },
+      async write(range, rows) { const p = part(range), t = D.tabs[p.tab]; rows.forEach((r, i) => { const x = (t[p.r + i] = t[p.r + i] || []); r.forEach((v, j) => { x[p.a + j] = String(v); }); }); } }),
+    choices: async () => ({ get: async () => ({ exists: kept != null, data: () => copy(kept === null ? undefined : kept), metadata: { fromCache: false, hasPendingWrites: false } }), set: async (v) => keep(copy(v)), update: async (v) => { if (!kept) throw Object.assign(new Error('no record'), { code: 'invalid_argument' }); keep(merge(kept, copy(v))); }, onSnapshot: () => () => {} }) };
+})();

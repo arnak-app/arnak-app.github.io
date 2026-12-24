@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>window.LIVE_SEED={}</script>
+<script src="../shared/81437e86a8bb.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Arnak</title>
+<link rel="stylesheet" href="../shared/adbcf05d45f4.css">
+<script src="../shared/f2094bbf6141.js"></script>
+<script src="../shared/5799b2f14f01.js"></script>
+<script src="../shared/79a71d42ffdb.js"></script>
+<script src="../shared/b23f96cc9574.js"></script>
+<script src="../shared/9d3b19089fc7.js"></script>
+<script src="../shared/aed04fa48553.js"></script>
+<script src="../shared/c658361cad1b.js"></script>
+<script src="../shared/ca2b690aba58.js"></script>
+<script src="../shared/6fd2f6d8861b.js"></script>
+<link rel="stylesheet" href="../shared/0018c5af1320.css">
+<link rel="stylesheet" href="../shared/916aa4da1e98.css">
+<link rel="stylesheet" href="../shared/774feccf0aa5.css">
+</head>
+<body>
+<div id="dash-root">
+
+<div class="mn">
+<div class="mn-app">
+<aside class="mn-side" aria-label="{{menu.menu}}">
+<div class="mn-brand"><span class="mn-lo" aria-hidden="true">{{menu.a}}</span>Arnak</div>
+<script src="../shared/459cdbe9bccf.js"></script>
+</aside>
+
+<main class="mn-main">
+<div class="mn-hd">
+<h1>{{menu.welcomeBack2}} <span data-me="firstName"></span></h1>
+<select class="mn-tag mn-pick" id="sum-pick" data-draw="sum_month" data-source="buy_months" aria-label="{{menu.monthToSummarize}}"></select>
+<button class="mn-bell" type="button" id="bell" aria-label="{{common.alerts}}" aria-haspopup="dialog" aria-controls="alerts" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg><span class="bd" data-draw="alert_count" data-source="alerts"></span></button>
+<div class="mn-who"><span class="mn-av" style="overflow:hidden"><img data-me-src="photo" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:cover;display:block"></span><div><span data-me="name"></span><small>{{menu.arnak2}}</small></div></div>
+<script>(function(){var M=window.ARNAK_ME||{};document.querySelectorAll("[data-me]").forEach(function(e){e.textContent=M[e.getAttribute("data-me")]||""});document.querySelectorAll("[data-me-src]").forEach(function(e){var v=M[e.getAttribute("data-me-src")],no=function(){e.onerror=null;e.style.display="none";e.parentNode.classList.add("no-ph");e.parentNode.dataset.l=(M.firstName||M.name||"").trim().slice(0,1)};if(v){e.onerror=no;e.src=v}else no()});var L=window.mnPicture&&window.mnPicture("logo"),b=document.querySelector(".mn-lo");if(L&&b){var i=new Image();i.alt="";i.onload=function(){b.replaceChildren(i)};i.src=L.src}})();</script>
+</div>
+<section class="mn-alerts" id="alerts" role="dialog" aria-label="{{common.alerts}}" tabindex="-1" data-draw="alerts" data-source="alerts" hidden></section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="mn-page" id="summary" aria-label="{{common.summary}}">
+<div class="mn-g4">
+<section class="mn-card sv-tile" id="s-worth">
+<div class="mn-ct" style="color:var(--fg)">{{common.netWorth}}</div>
+<div class="sv-v"><span class="n dash-skeleton" data-draw="s_worth" data-source="worth" data-field="total" data-row="0">—</span></div>
+<div data-draw="s_mix" data-source="worth_mix"></div>
+</section>
+<section class="mn-card sv-tile" id="s-inc">
+<div class="mn-ct" style="color:var(--fg)">{{common.income}}</div>
+<div class="sv-v"><span class="n dash-skeleton" data-draw="s_inc" data-source="month_cmp" data-field="income" data-row="0">—</span></div>
+<div class="sv-vs"><span data-draw="s_inc_chip"></span><span data-draw="s_vs1">—</span></div>
+</section>
+<section class="mn-card sv-tile" id="s-exp">
+<div class="mn-ct" style="color:var(--fg)">{{common.spending}}</div>
+<div class="sv-v"><span class="n dash-skeleton" data-draw="s_exp" data-source="month_cmp" data-field="expense" data-row="0">—</span></div>
+<div class="sv-vs"><span data-draw="s_exp_chip"></span><span data-draw="s_vs2">—</span></div>
+</section>
+<section class="mn-card" id="s-flow">
+<div class="mn-ct" style="color:var(--fg)">{{summary.cashFlow}}</div>
+<div class="sv-top"><span class="sv-v n" data-draw="s_net" data-source="month_cmp" data-field="net" data-row="0">—</span><span class="sv-sub" data-draw="s_flow_cap">—</span></div>
+<div class="mn-bars" data-draw="cash_chart" data-source="cash"></div>
+<div class="mn-since" data-draw="cash_since" data-source="cash"></div>
+</section>
+<section class="mn-card" id="s-rec">
+<div class="mn-ct" style="color:var(--fg)">{{common.recentPurchases}}</div>
+<div class="sv-list" data-draw="s_recent" data-source="recent"></div>
+<button class="sv-more" type="button" id="s-all">{{common.allPurchases}}</button>
+</section>
+<section class="mn-card" id="s-bills">
+<div class="mn-ct" style="color:var(--fg)">{{common.upcomingPayments}}</div>
+<div data-draw="bills" data-source="bills" style="margin-top:6px"></div>
+</section>
+</div>
+</section>
+
+<script>ArnakText.fill(document.body);</script>
+<!-- ================= BANK ================= -->
+<section class="mn-page" id="bank" aria-label="{{common.bank3}}" hidden>
+<div class="mn-g">
+<div class="bk-col bk-r">
+<section class="mn-card c3" id="balance">
+<div class="mn-ct">{{common.accountBalance}}<span class="mn-tag" data-draw="bank_name" data-source="bank_now">{{common.bankHapoalim}}</span></div>
+<div class="mn-v" style="font-size:38px"><span class="n dash-skeleton" data-draw="bal_value" data-source="bank_now" data-field="balance" data-row="0">—</span></div>
+<div class="bk-oth" data-draw="bal_more" data-source="holdings"></div>
+<p class="mn-sub" style="margin:8px 0 0">{{common.updated}} <span data-draw="bal_at" data-source="bank_now" data-field="at" data-row="0">—</span></p>
+<div class="bk-in">
+<button type="button" class="bk-in-tog" aria-expanded="false" aria-controls="bk-in-list"><span class="bk-in-h"><span class="mn-ct" style="margin:0"><span data-draw="bk_in_month">—</span></span><span class="mn-v" style="font-size:26px"><span class="n" data-draw="bk_in_total" data-source="income">—</span></span></span><svg class="bk-in-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="bk-in-list" data-draw="bk_in_list" data-source="income" style="margin-top:6px" hidden></div>
+</div>
+</section>
+<section class="mn-card c3" id="bank-cats">
+<div class="mn-ct" style="color:var(--fg)">{{bank.whereTheMoneyWent}}<span class="n bk-tot" data-draw="bk_cat_total" data-source="transactions">—</span><select class="mn-tag mn-pick" id="bank-pick" data-draw="bank_month_pick" data-source="buy_months" aria-label="{{common.1m}}"></select></div>
+<div class="bk-cats" data-draw="bank_cats" data-source="transactions"></div>
+</section>
+</div>
+<div class="bk-col bk-l">
+<section class="mn-card c6" id="cards">
+<div class="mn-ct" style="color:var(--fg)">{{common.myCards}}</div>
+<div class="cc" data-draw="bank_cards" data-source="transactions"></div>
+</section>
+<section class="mn-card c6" id="purchases">
+<div class="mn-ct" style="color:var(--fg)">{{common.allPurchases}}<select class="mn-sel" id="buy-month" data-draw="buy_month" data-source="buy_months" aria-label="{{common.1m}}"></select></div>
+<p class="mn-sub" style="margin:4px 0 0"><span data-draw="buy_count">—</span><span data-draw="buy_filter"></span></p>
+<div class="mn-tbox">
+<table class="mn-t" data-source="transactions" data-row-key="row">
+<thead><tr><th data-field="merchant">{{common.merchant}}</th><th data-field="date">{{common.date}}</th><th data-field="what">{{common.details}}</th><th data-field="amount">{{common.amount}}</th></tr></thead>
+<tbody data-draw="buy_rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</section>
+
+<!-- ================= STOCKS ================= -->
+<section class="mn-page" id="stocks" aria-label="{{common.investments}}" hidden>
+<div class="mn-g inv2">
+<section class="mn-card d-only" id="watchlist" aria-label="{{common.watchlist}}"><div class="wl-root" data-draw="watchlist" data-source="watchlist"></div></section>
+<div class="inv-main">
+<div class="mn-tick" data-draw="tickers" data-source="holdings"></div>
+
+<div class="mn-row2">
+<section class="mn-card m-only" id="split">
+<div class="mn-hd" style="margin-bottom:10px"><div class="mn-ct" style="color:var(--fg)">{{investments.portfolioMix}}</div><div class="mn-seg" role="tablist" aria-label="{{investments.view}}"><button type="button" data-split="value" class="on" aria-selected="true">{{common.value}}</button><button type="button" data-split="pct" aria-selected="false">{{common.percent}}</button></div></div>
+<div data-draw="split" data-source="holdings"></div>
+</section>
+<section class="mn-card wide" id="portfolio">
+<div class="mn-hd pf-hd"><div class="mn-v"><span class="n dash-skeleton" data-draw="pf_now" data-source="worth" data-field="excellence" data-row="0">—</span><span data-draw="pf_chip"></span></div><div class="mn-ct">{{investments.excellencePortfolio}}</div></div>
+<div class="mn-seg pf-mode" role="tablist" aria-label="{{investments.view}}"><button type="button" data-m="" class="on" aria-selected="true">{{common.chart}}</button><button type="button" data-m="jumps" aria-selected="false">{{investments.withDeposits}}</button><button type="button" data-m="seas" aria-selected="false">{{investments.years}}</button><button type="button" data-m="cmp" aria-selected="false" hidden>{{investments.compare}}</button></div>
+<div class="mn-pl" data-draw="pf_chart" data-source="pf_line"></div>
+<div class="pf-ranges" role="tablist" aria-label="{{common.range}}" data-draw="pf_ranges" data-source="pf_line"></div>
+</section>
+<div class="mn-sidecol" style="flex:1 1 250px;min-width:0">
+<section class="mn-card" id="worth">
+<div class="mn-wrow"><div style="min-width:0">
+<div class="mn-ct" style="color:var(--fg)"><span data-draw="inv_month">—</span></div>
+<div class="mn-v" style="margin-top:6px"><span class="n dash-skeleton" data-draw="inv_total" data-source="invested_now" data-field="total" data-row="0">—</span></div>
+<p class="mn-chk" data-draw="inv_sub" data-source="invested_now">—</p>
+</div>
+<div class="mn-wbtn"><button class="mn-btn pri" type="button" id="full-list">{{investments.fullDetails}}</button><button class="mn-btn" type="button" id="refresh-prices">{{investments.refresh}}</button></div></div>
+</section>
+<section class="mn-card" id="trades" style="flex:1">
+<div class="mn-ct" style="color:var(--fg)">{{investments.recentPortfolioActivity}}</div>
+<div class="mn-trh"><span>{{investments.asset}}</span><span>{{investments.amountAction}}</span></div>
+<div data-draw="trades" data-source="trades"></div>
+</section>
+</div>
+</div>
+
+<section class="mn-card c6" id="assets">
+<div class="mn-hd"><div class="mn-ct" style="color:var(--fg)"><span class="d-only">{{common.myPortfolio}}</span><span class="m-only">{{investments.myAssets}}</span></div><div class="mn-seg m-only" role="tablist" aria-label="{{investments.filter}}"><button type="button" data-af="all" class="on" aria-selected="true">{{common.all}}</button><button type="button" data-af="port" aria-selected="false">{{investments.portfolio}}</button><button type="button" data-af="save" aria-selected="false">{{common.savings}}</button></div></div>
+<div class="pf-bar d-only" data-draw="split" data-source="holdings"></div>
+<div class="mn-tbox" style="margin-top:12px">
+<table class="mn-t" data-source="holdings" data-row-key="key" style="min-width:820px">
+<thead><tr><th data-field="name">{{investments.asset}}</th><th data-field="type">{{common.type}}</th><th data-field="price">{{common.lastPrice}}</th><th data-field="day">{{investments.dayChange}}</th><th data-field="value">{{common.value}}</th><th data-field="cost">{{common.cost}}</th><th data-field="pl">{{investments.profitLoss}}</th><th data-field="weight">{{investments.weight}}</th></tr></thead>
+<tbody data-draw="assets_rows"></tbody>
+</table>
+</div>
+<div class="mn-iss d-only" data-draw="inv_issues" data-source="portfolio"></div>
+</section>
+
+</div>
+</div>
+</section>
+
+<!-- ================= YEAR ================= -->
+<section class="mn-page" id="year" aria-label="{{common.ytd}}" hidden>
+<div class="mn-g">
+<section class="mn-card c3" id="ycats">
+<div class="mn-ct" style="color:var(--fg)">{{common.whereTheMoneyWent}}<select class="mn-tag mn-pick" data-draw="year_pick" data-source="buy_months" aria-label="{{year.period}}"></select></div>
+<div class="mn-pie" data-draw="y_pie" data-source="year_cats" style="min-height:240px"></div>
+</section>
+<section class="mn-card c3" id="ytop">
+<div class="mn-ct" style="color:var(--fg)">{{common.whereYouSpentTheMost}}</div>
+<div class="mn-tbox">
+<table class="mn-t" data-source="top_merchants" data-row-key="merchant" style="min-width:0">
+<thead><tr><th data-field="merchant">{{common.merchant}}</th><th data-field="count">{{year.times}}</th><th data-field="total">{{year.total2}}</th></tr></thead>
+<tbody data-draw="y_top"></tbody>
+</table>
+</div>
+</section>
+<section class="mn-card c6" id="ycattx">
+<div class="mn-ct" style="color:var(--fg);margin-bottom:12px" data-draw="y_cat_title">—</div>
+<div class="mn-tbox">
+<table class="mn-t" data-source="transactions" data-row-key="row">
+<thead><tr><th data-field="merchant">{{common.merchant}}</th><th data-field="date">{{common.date}}</th><th data-field="what">{{common.details}}</th><th data-field="amount">{{common.amount}}</th></tr></thead>
+<tbody data-draw="y_cat_rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+</section>
+
+<!-- ================= SUBSCRIPTIONS ================= -->
+<section class="mn-page" id="globe" aria-label="{{common.map}}" hidden>
+<div class="gl">
+<div class="gl-stage" id="gl-stage"><div class="gl-map" data-draw="gl_map" data-source="spend_places"></div>
+<div class="gl-chip" id="gl-online"><span class="gl-l">{{globe.onlineBillsAndTransfersNot}}</span><span class="gl-s">{{globe.notOnTheMap}}</span><span class="n" data-draw="gl_online" data-source="spend_places" data-field="amt" data-where="id=online">—</span></div>
+</div>
+</div>
+</section>
+<section class="mn-page" id="subs" aria-label="{{common.subscriptions}}" hidden>
+<div class="mn-g">
+<section class="mn-card c2 mn-kpi" id="subs-k1"><div class="k">{{common.subscriptionsPerMonth}}</div><div class="v n dash-skeleton" data-draw="s_pm" data-source="subs_summary" data-field="per_month" data-row="0">—</div><div class="h">{{subscriptions.yearlyPlansDividedBy12}}</div></section>
+<section class="mn-card c2 mn-kpi" id="subs-k2"><div class="k">{{common.perYear}}</div><div class="v n dash-skeleton" data-draw="s_py" data-source="subs_summary" data-field="per_year" data-row="0">—</div><div class="h">{{subscriptions.forTheSubscriptionsYouPay}}</div></section>
+<section class="mn-card c2 mn-kpi" id="subs-k3"><div class="k">{{subscriptions.activeSubscriptions}}</div><div class="v n dash-skeleton" data-draw="s_n" data-source="subs_summary" data-field="active" data-row="0">—</div><div class="h">{{subscriptions.paidFromYourCard}}</div></section>
+<section class="mn-card c6" id="subs-list">
+<div class="mn-ct" style="color:var(--fg)">{{subscriptions.allSubscriptions}}</div>
+<div data-draw="s_groups" data-source="subscriptions"></div>
+</section>
+</div>
+</section>
+
+<!-- ================= INSURANCE ================= -->
+<section class="mn-page" id="ins" aria-label="{{common.insurance}}" hidden>
+<div class="mn-g">
+<section class="mn-card c2 mn-kpi" id="ins-k1"><div class="k">{{common.insurancePerMonth}}</div><div class="v n dash-skeleton" data-draw="i_pm" data-source="ins_summary" data-field="per_month" data-row="0">—</div><div class="h">{{insurance.notChargedToYourCredit}}</div></section>
+<section class="mn-card c2 mn-kpi" id="ins-k2"><div class="k">{{common.perYear}}</div><div class="v n dash-skeleton" data-draw="i_py" data-source="ins_summary" data-field="per_year" data-row="0">—</div><div class="h">{{insurance.fromCover}}</div></section>
+<section class="mn-card c2 mn-kpi" id="ins-k3"><div class="k">{{insurance.policies}}</div><div class="v n dash-skeleton" data-draw="i_n" data-source="ins_summary" data-field="policies" data-row="0">—</div><div class="h">{{insurance.active}}</div></section>
+<section class="mn-card c6" id="ins-list">
+<div class="mn-ct" style="color:var(--fg)">{{insurance.yourInsurance}}</div>
+<div class="mn-tbox">
+<table class="mn-t" data-source="insurance" data-row-key="policy">
+<thead><tr><th data-field="policy">{{insurance.insurance}}</th><th data-field="per_month">{{common.perMonth}}</th><th data-field="updated">{{common.updated}}</th><th data-field="note">{{insurance.note}}</th></tr></thead>
+<tbody data-draw="i_rows"></tbody>
+</table>
+</div>
+</section>
+</div>
+</section>
+
+<!-- ================= PENSION ================= -->
+<section class="mn-page" id="pension" aria-label="{{common.pension}}" hidden>
+<div class="mn-g">
+<section class="mn-card c3 mn-kpi" id="pen-k1"><div class="k">{{common.pensionAndLongTermSavings}}</div><div class="v n dash-skeleton" data-draw="p_total" data-source="pension_sum" data-field="total" data-row="0">—</div><div class="h" data-draw="p_names" data-source="pension_rows"></div></section>
+<section class="mn-card c3 mn-kpi" id="pen-k2"><div class="k">{{pension.lastUpdated}}</div><div class="v dash-skeleton" data-draw="p_upd" data-source="pension_sum" data-field="updated" data-row="0" style="font-size:22px">—</div><div class="h">{{common.fromCover}}</div></section>
+<div class="mn-pen" id="pen-cards" data-draw="p_cards" data-source="pension_rows"></div>
+<section class="mn-card c6" id="pen-hist">
+<div class="mn-hd"><div class="mn-ct" style="color:var(--fg)" data-draw="ph_title" data-source="pension_rows">{{phone.pensionOverTime}}</div><span class="mn-tag" data-draw="ph_gain" data-source="pension_history">—</span></div>
+<div class="ph-leg"><span><i class="a"></i>{{common.value}}</span><span><i class="b"></i>{{pension.paidIn2}}</span></div>
+<div class="ph-chart" data-draw="ph_chart" data-source="pension_history"></div>
+</section>
+</div>
+</section>
+</main>
+</div>
+<div class="mn-sheet" id="hsheet" hidden role="dialog" aria-modal="true" aria-labelledby="hs-title">
+<div class="mn-sheet-bg" data-close></div>
+<div class="mn-sheet-panel">
+<button type="button" class="mn-sheet-x" data-close aria-label="{{common.close2}}">✕</button>
+<div class="mn-sheet-scroll" id="hs-scroll"><div data-draw="hsheet" data-source="lots"></div></div>
+</div>
+</div>
+</div>
+
+<script>ArnakText.fill(document.body);</script>
+<script src="../shared/b0ffe137538f.js"></script>
+<script src="../shared/6412c0ded1c5.js"></script>
+<script src="../shared/dc36c951a688.js"></script>
+</div>
+<script src="../shared/1593af8564a7.js"></script>
+<script>window.ArnakData.boot();</script>
+<script src="../shared/508b6eea276d.js"></script>
+<script src="../shared/23901db74133.js"></script>
+<script src="../shared/e4a3c306d5e9.js"></script>
+</body>
+</html>
