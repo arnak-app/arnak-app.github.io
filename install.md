@@ -41,7 +41,7 @@ Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1G
 
 ## What was tried without AI
 
-- A test version has worked this way on two Google accounts, in English and in Hebrew. It hasn’t been tried on Android or a Mac yet.
+- It has worked this way on three Google accounts, one of them set up by someone outside the project. We haven’t checked it on Android or a Mac yet.
 - An earlier test page opened from Safari and from the Home Screen on one iPhone, in about 2 to 3 seconds. The icon there was a plain letter.
 - Good to know: Google shows a line of its own above the page.
 
