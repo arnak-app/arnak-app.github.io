@@ -35,7 +35,7 @@ Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1O
 
 ## Adding data after the setup
 
-- Attach your statements: PDF, photo or Excel, up to 10 at a time. It adds the lines straight to your Google Sheet.
+- Attach your statements: PDF, photo or Excel, up to 10 at a time. It adds the lines straight to your Google Sheet. More history is better: the last 2 to 4 years, if you have them.
 - Or use a folder: Keep your statements in one Google Drive folder. It adds only what is new.
 - The app itself does not read files. Without an AI that can edit Google Sheets, a person can type balances, but not bring in statements. Your AI must be able to edit Google Sheets, and it sees the documents, as does the company behind it. Tried only with Claude and invented statements.
 

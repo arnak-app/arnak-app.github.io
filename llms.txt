@@ -12,7 +12,7 @@ Arnak (Hebrew for wallet) is a personal finance app that a person installs for t
 - Your AI does the work. Ask it to add, move or remove anything.
 - The assistant is optional. Everything else works without it.
 - Computer and phone. In English and in Hebrew.
-- Adding data. Attach your statements: PDF, photo or Excel, up to 10 at a time. It adds the lines straight to your Google Sheet.
+- Adding data. Attach your statements: PDF, photo or Excel, up to 10 at a time. It adds the lines straight to your Google Sheet. More history is better: the last 2 to 4 years, if you have them.
 - Adding data. Or use a folder: Keep your statements in one Google Drive folder. It adds only what is new. Your AI must be able to edit Google Sheets, and it sees the documents, as does the company behind it. Tried only with Claude and invented statements.
 - Investments: return without deposits, value and deposits, year against year, comparison with a chosen fund, holdings in several currencies, and what changed. A missing price is shown as missing, not guessed.
 - License: https://github.com/arnak-app/arnak/blob/main/LICENSE
