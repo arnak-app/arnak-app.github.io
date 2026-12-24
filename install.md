@@ -18,7 +18,7 @@ No AI has done a whole setup yet, so check each step yourself.
 
 ## Without AI
 
-Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy
+Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1GQNPbpuNwQxW4L_9c1hEVELrtcfgXhpyrHFU9HI44G4/copy
 
 1. On a computer, open the Arnak link and press **Make a copy**. The app comes with the Google Sheet.
 2. In your copy, open **Extensions**, then **Apps Script**.
