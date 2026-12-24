@@ -36,7 +36,7 @@ Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/1G
 ## Adding data after the setup
 
 - In the app: Import a CSV or Excel file from your bank, card or broker.
-- Through your AI: Give it a PDF, a scan or a photo of a bank or card statement. If it can edit Google Sheets, it adds the lines straight to yours.
+- Through your AI: Give it a PDF, a scan or a photo of a bank, card or investment statement. If it can edit Google Sheets, it adds the lines straight to yours.
 - The app itself does not read PDF files. Your AI, and the company behind it, see the document. Not every bank or document will work.
 
 ## What was tried without AI
