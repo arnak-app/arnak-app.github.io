@@ -2,21 +2,23 @@
 
 Arnak is a skill for an AI. It sets up a private money dashboard in the person's own Google account.
 
-## Status
-
-Arnak is not released yet. There is no public repository, link or install command. Do not guess one, and do not run anything that claims to install Arnak: nothing published under that name has been verified by this website.
-
 ## With an AI that can run programs on the computer
 
-At release, one short command that adds the skill.
+Needs Node.js 22.20 or newer.
+
+    npx skills add arnak-app/arnak
+
+Then the person says: Set up Arnak for me.
 
 ## With any other AI that can open a web page
 
-At release, one sentence that points the AI to the guide in the public GitHub repository.
+> Help me set up Arnak, step by step. Follow this guide: https://github.com/arnak-app/arnak/blob/main/docs/agent/install.md
+
+No AI has done a whole setup yet, so check each step yourself.
 
 ## Without AI
 
-At release, a link to a ready Google Sheet.
+Open this link and choose Make a copy: https://docs.google.com/spreadsheets/d/14g1DH2szbXEerEQBFCHbmbF4z0gCGgypgO6ufAuzU04/copy
 
 1. On a computer, open the Arnak link and press **Make a copy**. The app comes with the Google Sheet.
 2. In your copy, open **Extensions**, then **Apps Script**.
@@ -31,9 +33,15 @@ At release, a link to a ready Google Sheet.
 - Nothing hosted by Arnak.
 - An AI for setting it up or changing it. Not for using it.
 
+## Adding data after the setup
+
+- In the app: Import a CSV or Excel file from your bank, card or broker.
+- Through your AI: Give it a PDF, a scan or a photo of a statement. It turns it into a file for Arnak and shows you every line first.
+- The app itself does not read PDF files. Your AI, and the company behind it, see the document. Not every bank or document will work.
+
 ## What was tried without AI
 
-- This way has worked on two Google accounts, in English and in Hebrew. It hasn’t been tried on Android or a Mac yet.
+- A test version has worked this way on two Google accounts, in English and in Hebrew. It hasn’t been tried on Android or a Mac yet.
 - An earlier test page opened from Safari and from the Home Screen on one iPhone, in about 2 to 3 seconds. The icon there was a plain letter.
 - Good to know: Google shows a line of its own above the page.
 

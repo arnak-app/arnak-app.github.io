@@ -12,6 +12,8 @@ Arnak (Hebrew for wallet) is a personal finance app that a person installs for t
 - Your AI does the work. Ask it to add, move or remove anything.
 - The assistant is optional. Everything else works without it.
 - Computer and phone. In English and in Hebrew.
+- Adding data. In the app: Import a CSV or Excel file from your bank, card or broker.
+- Adding data. Through your AI: Give it a PDF, a scan or a photo of a statement. It turns it into a file for Arnak and shows you every line first. Your AI, and the company behind it, see the document. Not every bank or document will work.
 - Investments: return without deposits, value and deposits, year against year, comparison with a chosen fund, holdings in several currencies, and what changed. A missing price is shown as missing, not guessed.
 - License: https://github.com/arnak-app/arnak/blob/main/LICENSE
 - All names and figures on the website are invented. The pictures are real screens of the app. Pages labeled "Built with AI" are examples of customization and do not come with Arnak.

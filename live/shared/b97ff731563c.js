@@ -9,7 +9,9 @@
   if (window === parent) return;
   try { navigator.vibrate = () => false; } catch {}
   /* scrolling and focus inside the app never move the website around it */
-  const focus = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { return focus.call(this, { ...o, preventScroll: true }); };
+  /* the app writes its page in the address (#id). While a frame still loads, the browser then goes to that id and drags the website along */
+  history.replaceState = history.pushState = () => {};
+  const focus = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (o) { /* before anyone has pressed or tabbed in here, focus would pull the whole website down to this frame */ if (!document.hasFocus()) return; return focus.call(this, { ...o, preventScroll: true }); };
   Element.prototype.scrollIntoView = function (o) { const b = o && o.behavior === 'smooth' ? 'smooth' : 'instant', mid = o && o.block; for (let p = this.parentElement; p; p = p.parentElement) { if (p.scrollHeight <= p.clientHeight + 1 || (!/auto|scroll/.test(getComputedStyle(p).overflowY) && p !== document.scrollingElement)) continue; const r = this.getBoundingClientRect(), top = p === document.scrollingElement ? 0 : p.getBoundingClientRect().top, h = p.clientHeight, d = r.top - top; if (mid === 'nearest' && d >= 0 && r.bottom - top <= h) return; p.scrollBy({ top: mid === 'center' ? d - (h - r.height) / 2 : mid === 'nearest' && d > 0 ? d - h + r.height : d, behavior: b }); return; } };
   const tell = (m) => parent.postMessage({ arnak: 1, ...m }, '*'); let used = false;
   /* the wheel moves the website, until someone has pressed something in here */
