@@ -38,7 +38,7 @@
       const now = nowWall();
       const out = health.map((s) => ({ ...s, state: judge(s, now) }));
       /* bank checks write a status row (Source "Bank check", Note "hapoalim ✓ · isracard ✓") at the end of every run */
-      const checks = bank.filter((b) => /^bank check$/i.test(b.source)).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+      const checks = window.mnInOrder(bank.filter((b) => /^bank check$/i.test(b.source)), bank);
       const last = checks[checks.length - 1], good = checks.filter((b) => !/✗/.test(b.note)).pop();
       const bad = last ? (String(last.note).match(/✗/g) || []).length : 0;
       const row = { key: 'bank_check', name: 'Bank check', attempt: last ? last.date + (last.time ? ' ' + last.time : '') : '', finished: last ? last.date + (last.time ? ' ' + last.time : '') : '',
@@ -316,7 +316,7 @@
   let sample = null, turns = [], ctl = null, busy = false;
   /* starter questions built from the owner's own numbers, so they change with the data */
   const HE_CAT = window.ArnakText.cats;
-  const BROKER = (window.ARNAK_ME || {}).brokerName || 'Excellence', AI = (window.ARNAK_ME || {}).ai || {};
+  const BROKER = window.ArnakText.broker(), AI = (window.ARNAK_ME || {}).ai || {};
   const PLACE = new Intl.DisplayNames(['en'], { type: 'region' }).of(window.ArnakText.country) || window.ArnakText.country;
   const HE_MON = Array.from({ length: 12 }, (_, i) => $d({ month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2001, i, 15))));
   const nis = (v) => window.ArnakText.sign + Math.round(v).toLocaleString('en-US');
@@ -355,14 +355,14 @@
       const un = rows('unusual').filter((u) => ymd(u.date) >= cutoff).sort((a, b) => (ymd(a.date) < ymd(b.date) ? 1 : -1))[0];
       if (un && un.amount) { const d = ymd(un.date); out.push($t('ask.isThereSomethingInMy')); }
       // 4. money sitting idle in the bank
-      const bal = rows('bank').filter((x) => x.balance != null && x.balance !== '').sort((a, b) => (ymd(a.date) < ymd(b.date) ? -1 : 1)).pop();
+      const bal = window.mnInOrder(rows('bank').filter((x) => x.balance != null && x.balance !== ''), rows('bank')).pop();
       if (bal && avgT > 0 && Number(bal.balance) > avgT * 1.5) out.push($t('ask.isMoneyJustSittingIn'));
       // 5. subscriptions
       const subs = rows('subscriptions').filter((x) => /active/i.test(x.status || 'active'));
       const perM = subs.reduce((a, x) => a + (Number(x.per_month) || 0), 0);
       if (subs.length >= 3 && perM > 0) out.push($t('ask.whichSubscriptionsCouldICancel'));
       // 6. a big payment coming up (money that only passes through, ARNAK_ME.passThrough, is left out)
-      const up = rows('upcoming').filter((x) => /open/i.test(x.status || '') && Number(x.amount) >= 500 && !window.ARNAK_ME.passThrough.test((x.what || '') + ' ' + (x.note || ''))).sort((a, b) => (ymd(a.date) < ymd(b.date) ? -1 : 1))[0];
+      const up = rows('upcoming').filter((x) => /open/i.test(x.status || '') && x.dir !== 'In' && Number(x.amount) >= 500 && !window.ARNAK_ME.passThrough.test((x.what || '') + ' ' + (x.note || ''))).sort((a, b) => (ymd(a.date) < ymd(b.date) ? -1 : 1))[0];
       if (up) out.push($t('ask.howDoIPlanThe'));
     } catch (e) { console.warn('sugs', e); }
     for (const g of GENERIC) { if (out.length >= 5) break; out.push(g); }
@@ -784,9 +784,10 @@
     return out.join('\n');
   }
   /* rows that no total holds: the assistant says so instead of quoting a total as whole */
-  function lostNote(id) { const l = window.mnLost(id === 'transactions' ? 'spending' : id === 'income' ? 'income' : ''); return l.length ? 'INCOMPLETE: ' + l.length + ' rows without an exchange rate are not listed or counted, so totals of these months are partial. Say so: ' + l.slice(0, 20).map((x) => x.date + ' ' + x.was + ' ' + x.currency).join('; ') + '\n' : ''; }
+  function lostNote(id) { const all = window.mnLost(id === 'transactions' ? 'spending' : id === 'income' ? 'income' : ''), l = all.filter((x) => !x.why || !/^(bill|unread)$/.test(x.why)), unread = all.filter((x) => x.why === 'unread'), bills = id === 'transactions' ? window.mnBillsOpen() : []; return (bills.length ? 'INCOMPLETE: ' + bills.length + ' card bills were paid from the bank, but the purchases of that card were never added, so spending is too low in ' + [...new Set(all.filter((x) => x.why === 'bill').map((x) => x.date.slice(0, 7)))].sort().join(', ') + '. Say so: ' + bills.slice(0, 20).map((x) => x.date + ' ' + x.amount + ' ' + x.currency + ' ' + x.what).join('; ') + '\n' : '') + (l.length ? 'INCOMPLETE: ' + l.length + ' rows without an exchange rate are not listed or counted, so totals of these months are partial. Say so: ' + l.slice(0, 20).map((x) => x.date + ' ' + x.was + ' ' + x.currency).join('; ') + '\n' : '') + (unread.length ? 'INCOMPLETE: ' + unread.length + ' rows can\'t be read and are not listed or counted, so totals of these months are partial. Say so: ' + unread.slice(0, 20).map((x) => x.date + ' ' + x.what).join('; ') + '\n' : ''); }
   function context() {
     const names = { transactions: 'Card purchases (positive = spent, negative = refund)', income: 'Income', bank: 'Bank account movements and balance', upcoming: 'Expected payments', subscriptions: 'Subscriptions', insurance: 'Insurance', investments: 'Pension and savings (current values; the investment account is in the snapshot below)', live_prices: 'Live stock prices', trades_all: 'Stock trades (from the statements)', portfolio_history: BROKER + ' account value by month', pension_history: 'Pension value over time vs. deposited', price_history: 'Daily stock prices (last 60 days)' };
+    const own = D().rows('pension_rows'), typed = own && own.status === 'ok' && own.data.some((r) => r.own); if (typed) names.pension_rows = 'Pension and savings accounts of the owner, the ones the Pension page counts (no value = unknown, not 0)';
     return Object.keys(names).map((id) => '## ' + names[id] + '\n' + lostNote(id) + table(id, null, id === 'price_history' ? { last: 60 } : id === 'investments' ? { where: (x) => !/^Excellence/i.test(x.account || '') } : null)).join('\n\n')
       + '\n\n## Investing snapshot (computed by Arnak from the Sheet)\n' + investSnapshot()
       + '\n\n## ' + BROKER + ' account history\n' + (statementFacts() || '(nothing recorded)')
@@ -928,7 +929,7 @@
         say: refund ? $t('ask.aRefundOfCameIn', { amount: nis(a) }) : pick([$t('ask.cameInNiceNowDont', { amount: nis(a) }), $t('ask.landedInYourAccountThats', { amount: nis(a) })]) });
     });
     rows('upcoming').forEach((u) => {
-      const a = Number(u.amount), d = ymd(u.date); if (!/open/i.test(u.status || '') || !(a >= 300) || !/^\d{4}-\d\d-\d\d$/.test(d)) return;
+      const a = Number(u.amount), d = ymd(u.date); if (!/open/i.test(u.status || '') || u.dir === 'In' || !(a >= 300) || !/^\d{4}-\d\d-\d\d$/.test(d)) return;
       if (window.ARNAK_ME.passThrough.test((u.what || '') + ' ' + (u.note || ''))) return;
       const days = Math.round((new Date(d + 'T12:00:00') - today) / 864e5); if (days < 0 || days > 4) return;
       ev.push({ key: 'u' + u.row + d, mood: 'bad', w: 2.5, section: 's-bills', text: String(u.what || '').split(' ')[0],

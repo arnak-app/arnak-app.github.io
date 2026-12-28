@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add an investment statement to their Sheet yourself · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-data/investments/">
+<link rel="icon" href="../../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href="../.././">Arnak</a></p>
+<article>
+<h1 id="add-an-investment-statement-to-their-sheet-yourself">Add an investment statement to their Sheet yourself</h1>
+<p>For a broker, pension or fund statement, when you can <a href="https://arnak-app.github.io/ai-data/connect/">edit their Sheet</a>. First <a href="https://arnak-app.github.io/ai-data/read/">read it</a>. <a href="https://arnak-app.github.io/ai-data/bank/">Add-rows</a> holds here too: look first, ask about what is unclear or perhaps already there, only below the last row, read it back, tell them, <b>Undo</b>.</p>
+<h2 id="which-way">Which way</h2>
+<table>
+<thead><tr><th>Their account</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td dir="auto">Not in <code>Accounts</code>, or Detail <code>positions</code>; the statement lists the holdings</td><td dir="auto"><b>A. The holdings</b></td></tr>
+<tr><td dir="auto">Detail <code>movements</code>, <code>Open</code></td><td dir="auto"><b>B. The movements</b></td></tr>
+<tr><td dir="auto">New, and you have every statement since it was opened</td><td dir="auto"><b>B</b>, with Detail <code>movements</code></td></tr>
+</tbody>
+</table>
+<p><b>Don't add, and say why:</b> Detail is anything else, or the tab <code>Ledger</code> already follows this account (it would count twice) · a short position, an option, a merger or a spin-off: Arnak has no type for it.</p>
+<p><b>A new account, and there are older ones?</b> First follow <a href="https://arnak-app.github.io/ai-data/read/#a-new-account-beside-older-ones">the rule</a>.</p>
+<p><b>Prices in pence or agorot:</b> write pounds or shekels, a hundredth, with Currency <code>GBP</code> or <code>ILS</code>. Check that quantity × price then fits the amount.</p>
+<p><b>A</b> shows value and gain, not dividends or returns. Say so. Those need B.</p>
+<h2 id="a-the-holdings">A. The holdings</h2>
+<p>Check: all values + cash = the account value printed on the statement. Exactly, in one currency. Otherwise show every line and wait for a yes.</p>
+<p><code>Positions</code>, one row for each holding, <b>all of them</b>, also the unchanged ones: only the newest date of an account counts.</p>
+<ul>
+<li>Account = the Account ID · Date = the statement's last day · Symbol · Quantity · Price · Currency · Cost = what was paid for all units, empty when not printed · Value · Import = the code.</li>
+<li><b>Cash</b> is a row too: Symbol, Quantity, Price and Cost empty, Value = the amount.</li>
+<li>The same account and date is there already: don't add. Ask.</li>
+</ul>
+<h2 id="b-the-movements">B. The movements</h2>
+<p>Check, for every holding and for the cash: what <code>Activity</code> gives before + the new rows = what the statement prints at the end. Units and money, exactly. Not printed, or it differs? Don't add: movements are probably missing before it. Show the difference and ask.</p>
+<p><code>Activity</code>, oldest first:</p>
+<ul>
+<li>Date · Account · Symbol · Quantity in units, without a minus · Price · Currency · Fee · Tax · Import = the code · Fingerprint = the code and the line number · Note</li>
+<li>Type: <code>buy</code> <code>sell</code> <code>dividend</code> <code>reinvest</code> <code>interest</code> <code>fee</code> <code>tax</code> <code>deposit</code> <code>withdrawal</code> <code>contribution</code> <code>employer_match</code>. Others (split, exchange of currency, transfer of shares, cancelled trade): first read <a href="https://github.com/arnak-app/arnak/blob/main/docs/book.md#the-tabs">their rules</a>, then show the lines and wait for a yes.</li>
+<li><b>Amount = what the cash changed</b>, after fee and tax: a purchase of 100 with a fee of 1 is <code>-101</code>, a sale of 100 is <code>99</code>, a dividend is what arrived. <code>fee</code> and <code>tax</code> as types: with a minus.</li>
+<li>A dividend that bought new units is two rows: <code>dividend</code> with a plus, <code>reinvest</code> with a minus.</li>
+</ul>
+<p>Then add the statement's holdings as in <b>A</b>, without the cash row, under a second code of their own. That gives Arnak their prices.</p>
+<h2 id="both">Both</h2>
+<ul>
+<li><b>Symbol:</b> the one in <code>Securities</code> for this security. The same letters with another currency, exchange or ISIN is another company: it gets a longer name, such as <code>BP@LSE</code>. Never look up a symbol: use the printed one, or the ISIN.</li>
+<li><b><code>Securities</code></b>, a row for each new symbol: Symbol, Name, Currency, and ISIN if printed and the column exists.</li>
+<li><b><code>Imports</code>:</b> as in add-rows, with Kind <code>positions</code> (A) or <code>activity</code> (B). Rows counts only the rows in <code>Positions</code> or <code>Activity</code>. One code for each account.</li>
+<li><b>An account that says <code>Undone</code>:</b> write <code>Open</code> in its Status.</li>
+<li><b><code>Accounts</code>, new only:</b> Account ID · Name · Institution · Type, such as <code>Brokerage account</code> · Group = <code>investments</code> or <code>retirement</code> · Currency · Detail = <code>positions</code> (A) or <code>movements</code> (B) · Status = <code>Open</code> · Cost method = <code>average</code> · Note = the code.</li>
+</ul>
+<p>Order: <code>Imports</code>, <code>Accounts</code>, <code>Securities</code>, then the rows.</p>
+</article>
+</main>
+</body>
+</html>

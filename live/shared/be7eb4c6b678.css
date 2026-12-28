@@ -303,10 +303,11 @@ html.mn-locked,body.mn-locked{overflow:hidden}
 #s-rec .sv-list{flex:1 1 auto;min-height:0;overflow:auto;margin-top:6px}
 .sv-more{display:block;width:100%;margin-top:12px;background:#26272B;border:0;border-radius:10px;min-height:40px;font:inherit;font-size:13px;font-weight:500;color:var(--fg);cursor:pointer}
 @media (hover:hover) and (pointer:fine){.sv-more:hover{background:#2E2F33}}
-#s-bills [data-draw="bills"]{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-#s-bills .mn-bill:nth-child(2){border-top:0}
+/* two columns only where the card itself has room for them, whatever the window's width */
+#s-bills{container-type:inline-size}#s-bills [data-draw="bills"]{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px}#s-bills .mn-bt{overflow-wrap:anywhere}
+@media (min-width:1001px){@container (min-width:440px){#s-bills [data-draw="bills"]{grid-template-columns:repeat(2,minmax(0,1fr))}#s-bills .mn-bill:nth-child(2){border-top:0}}}
 .mn-hd .mn-pick{margin-inline-start:0}
-@media (max-width:1000px){.mn-g4{grid-template-columns:1fr 1fr}#s-worth,#s-flow,#s-rec,#s-bills{grid-column:1 / -1;grid-row:auto}#s-inc,#s-exp{grid-row:auto;grid-column:auto}#s-bills [data-draw="bills"]{grid-template-columns:1fr}#s-bills .mn-bill:nth-child(2){border-top:1px solid var(--line)}}
+@media (max-width:1000px){.mn-g4{grid-template-columns:1fr 1fr}#s-worth,#s-flow,#s-rec,#s-bills{grid-column:1 / -1;grid-row:auto}#s-inc,#s-exp{grid-row:auto;grid-column:auto}}
 /* ---- bank: categories that filter the purchases ---- */
 .bk-in{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .bk-cat{display:block;width:100%;background:none;border:0;border-top:1px solid #26272B;padding:10px 4px;font:inherit;color:inherit;text-align:var(--start);cursor:pointer;border-radius:8px}
@@ -329,7 +330,7 @@ html.mn-locked,body.mn-locked{overflow:hidden}
 #s-flow .sv-lgd{margin-top:12px}
 /* tighter tiles: number and comparison sit right under the title, no empty band */
 .sv-tile{display:flex;flex-direction:column;padding-top:16px;padding-bottom:16px}
-.sv-tile .sv-v{margin:8px 0 0}
+.sv-tile .sv-v{margin:8px 0 0}.sv-tile .sv-v>.n{white-space:nowrap}.sv-tile .sv-v>.n{display:inline-block}.sv-tile .sv-v.under>.mn-part::after{display:table;margin:4px 0 0}.sv-tile .sv-v.wrap>.n{white-space:normal;overflow-wrap:anywhere}
 #s-worth .sv-v{font-size:38px;margin:6px 0 0;line-height:1.1}
 #s-worth .sv-mix{margin-top:14px}
 #s-worth .sv-mixl{margin-top:10px}

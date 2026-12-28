@@ -69,8 +69,8 @@
   const tabs = (list, pick) => list.forEach((t, i) => { t.tabIndex = i ? -1 : 0; const go = (x) => { list.forEach((y) => { y.setAttribute('aria-selected', String(x === y)); y.tabIndex = x === y ? 0 : -1; }); const l = x.parentElement; if (l.scrollWidth > l.clientWidth) { const a = l.getBoundingClientRect(), b = x.getBoundingClientRect(); l.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: calm ? 'auto' : 'smooth' }); } pick(x); };
     t.onclick = () => go(t); t.onkeydown = (e) => { const d = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key], n = e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1] : d && list[(i + d + list.length) % list.length]; if (!n) return; e.preventDefault(); n.focus(); go(n); }; });
   tabs($$('.ideas [role=tab]'), (x) => $$('.idea').forEach((p) => p.toggleAttribute('data-off', p.getAttribute('aria-labelledby') !== x.id)));
-  const view = $('#view'), vb = $('.livebox', view), vi = $('img', view), cap = $('#viewcap'), alt = $('[data-alt]').dataset.alt, vt = $$('[data-view]'); let turn = 0;
-  const named = (t) => { view.setAttribute('aria-labelledby', t.id); cap.textContent = t.dataset.cap; };
+  const view = $('#view'), vb = $('.livebox', view), vi = $('img', view), alt = $('[data-alt]').dataset.alt, vt = $$('[data-view]'); let turn = 0;
+  const named = (t) => { view.setAttribute('aria-labelledby', t.id); };
   tabs(vt, async (t) => {
     const me = ++turn, n = A + t.dataset.view, app = frames.get(vb); named(t); if (app && app.ok) return app.send({ show: t.dataset.view.split('-')[1] });
     const next = new Image(); next.sizes = vi.sizes; next.srcset = `${n}-1100.webp 1100w, ${n}-1796.webp 1796w`; view.classList.add('sw'); await Promise.all([next.decode().catch(() => {}), new Promise((r) => setTimeout(r, calm ? 0 : 200))]); if (me !== turn) return;

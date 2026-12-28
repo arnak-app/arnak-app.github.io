@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add the attached documents, then file them in Drive · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-data/">
+<link rel="icon" href="../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href=".././">Arnak</a></p>
+<article>
+<h1 id="add-the-attached-documents-then-file-them-in-drive">Add the attached documents, then file them in Drive</h1>
+<p>&quot;Add these documents to my Arnak dashboard, then file them in my Arnak documents folder&quot;: one message with the documents attached to the chat. <b>The dashboard comes first, the folders second</b>, so that a file that can't be saved never costs them their data.</p>
+<p>You must be able to <a href="https://arnak-app.github.io/ai-data/connect/">edit their Sheet</a>. To file, you also need a Google Drive connection that saves files. Without that one: do part 1, and say that they can drag the documents into Drive themselves.</p>
+<h2 id="1-add">1. Add</h2>
+<p>Follow <a href="https://arnak-app.github.io/ai-data/folder/">add-folder</a> from &quot;2. Ask once&quot;, with the attached documents in place of the folder: one yes for all, one document at a time, oldest first, don't stop at a problem. Also ask in that one question: &quot;Then I save the documents in your Google Drive, in a private folder. All right?&quot;</p>
+<ul>
+<li>Compare each with <code>Imports</code> first, by name, account and period. Added before? Leave it out.</li>
+<li>Leave Signature empty for now.</li>
+<li>Read all of them. A long chat can lose the first ones: many documents, then about ten at a time.</li>
+</ul>
+<h2 id="2-file">2. File</h2>
+<ol>
+<li>Make the folders, or use the ones that are there: <a href="https://arnak-app.github.io/ai-data/folder/#the-folder">the rule</a>.</li>
+<li>Save each document in the folder it belongs to, by what is in it: <b>the original file, unchanged.</b> Never a text or a copy you wrote yourself. Switch off any conversion: Drive otherwise may turn a PDF into a Google Doc.</li>
+<li>Keep its name. A photo without a real name (<code>image.png</code>): give it one, such as <code>card 2026-11.png</code>, and write the same name under File in its <code>Imports</code> row.</li>
+<li>A file with that name is in the folder already? Don't save a second one. Say so.</li>
+<li><b>Write Signature</b> in the document's own <code>Imports</code> row: <code>drive:</code> and the ID of the saved file. That is how &quot;add everything new&quot; knows it later. It is the only cell of an older row you may fill, and only when it is empty.</li>
+</ol>
+<p>A document with an open question is filed too: it comes up again next time. Not a statement: don't file it, and say so.</p>
+<p><b>A file couldn't be saved?</b> Name it, with its folder. They drag it in themselves, under the same name. Its row keeps an empty Signature; next time it is recognized by name, account and period, and the Signature is written then.</p>
+<h2 id="3-one-short-report">3. One short report</h2>
+<p>As in <a href="https://arnak-app.github.io/ai-data/folder/">add-folder</a>, with one more line: where each document is now. Give the link to the folder.</p>
+<p>After their first documents, add one sentence, once, as encouragement and never as a requirement: &quot;More history is better: the last 2 to 4 years, if you have them. You can add older documents later.&quot;</p>
+<h2 id="what-is-known">What is known</h2>
+<p><b>Claude:</b> its help page says that chats can send attached files to a connected app: up to 10 at a time, after an approval, and a photo may arrive smaller. Not in incognito chats or in the new projects, and not on every free account yet. <a href="https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them">The page</a>. Tried with invented files in Claude's coding environment only, not in an ordinary chat.</p>
+<p><b>Other AIs:</b> not tried.</p>
+</article>
+</main>
+</body>
+</html>

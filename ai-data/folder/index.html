@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add everything in their documents folder · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-data/folder/">
+<link rel="icon" href="../../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href="../.././">Arnak</a></p>
+<article>
+<h1 id="add-everything-in-their-documents-folder">Add everything in their documents folder</h1>
+<p>&quot;Add everything in my Arnak documents folder&quot;: the owner keeps statements in one folder in their Google Drive, and you add what is new, when they ask. You must be able to read it and <a href="https://arnak-app.github.io/ai-data/connect/">edit their Sheet</a>. No access to the folder? <a href="https://arnak-app.github.io/ai-data/read/">One by one, in the chat</a>.</p>
+<h2 id="the-folder">The folder</h2>
+<ul>
+<li><b>They name it.</b> Any name is fine. More than one fits: show them and ask.</li>
+<li>They have one already? Use it as it is.</li>
+<li><b>Only read.</b> Never move, rename, change, share or delete anything in it. Read no other folder.</li>
+<li>It is shared with someone? Tell them: whoever can open it sees the statements.</li>
+<li>A folder on their computer works the same way.</li>
+</ul>
+<p><b>&quot;Create my Arnak documents folders in Google Drive&quot;:</b> a private folder <code>Arnak documents</code>, and in it an empty one for each name in their message. No names? <code>Bank</code>, <code>Credit cards</code>, <code>Investments</code>, <code>Pension and savings</code>; in Hebrew <code>מסמכים לארנק</code> with <code>בנק</code>, <code>כרטיסי אשראי</code>, <code>השקעות</code>, <code>פנסיה וחסכונות</code>. <b>Search first:</b> the main folder is there? Add only the names it lacks, and leave everything in it alone. Compare names yourself: Drive also finds similar ones. Two are the same: ask. Give them the link. You can't make folders? Give them the names. The document says what it is, not its folder.</p>
+<h2 id="1-what-is-new">1. What is new?</h2>
+<p>List every file, also in the folders inside. Drive gives the list in parts, even a short one: read on to the end. Don't open them yet. Read the tab <code>Imports</code>. A file is known by its Signature, <code>drive:</code> and the file's ID; older rows only by File, its name.</p>
+<table>
+<thead><tr><th>In <code>Imports</code></th><th>Do</th></tr></thead>
+<tbody>
+<tr><td dir="auto">Not there</td><td dir="auto">New</td></tr>
+<tr><td dir="auto">There</td><td dir="auto">Skip it, unopened, except for these:</td></tr>
+<tr><td dir="auto">· the file was changed in Drive after Date</td><td dir="auto">Ask</td></tr>
+<tr><td dir="auto">· all its rows in <code>Activity</code> or <code>Positions</code> are <code>cancelled</code></td><td dir="auto">They undid it. Ask, never add it again on your own</td></tr>
+<tr><td dir="auto">· fewer rows than Rows says</td><td dir="auto">It stopped halfway: add only what is missing</td></tr>
+<tr><td dir="auto">· only the name is the same</td><td dir="auto">Compare account and period. The same: fill its empty Signature</td></tr>
+</tbody>
+</table>
+<p>Nothing new? Say so and stop.</p>
+<h2 id="2-ask-once">2. Ask once</h2>
+<p>Name the new documents. Then, for all: &quot;To add these I have to read them, so the company behind me receives what is in them: names, amounts, perhaps account numbers. Is that all right?&quot; Go on only after a yes, and leave out what they name.</p>
+<h2 id="3-one-document-at-a-time">3. One document at a time</h2>
+<p>See first which account and period each one covers. Then the oldest period first, and finish one before you open the next:</p>
+<ol>
+<li>Read and check it: <a href="https://arnak-app.github.io/ai-data/read/">import-pdf</a>, steps 1 and 2. A total doesn't come out? Text from a PDF can lose columns and minus signs: look at the page.</li>
+<li>Read the Sheet again, then add it: <a href="https://arnak-app.github.io/ai-data/bank/">bank or card</a>, <a href="https://arnak-app.github.io/ai-data/investments/">investments</a>. Every rule there holds, also &quot;already there?&quot;: two documents may be the same statement twice.</li>
+<li>In <code>Imports</code>, also write Signature = <code>drive:</code> and the file's ID. That is how the next time knows it. One document with two accounts: two rows, the same Signature.</li>
+<li>Read the new rows back.</li>
+</ol>
+<p><b>Don't stop at a problem.</b> Doesn't add up, unreadable, a line in doubt, an account you can't place: leave it out, note the question, go on with the next.</p>
+<p>CSV or Excel: the same rules. Not a statement (contract, payslip, insurance policy): add nothing. Only a balance (often a pension): tell them the balance and its date, to type into Arnak.</p>
+<p>Many? Stop after about ten, report, and offer to go on. <code>Imports</code> remembers where you were.</p>
+<h2 id="4-one-short-report">4. One short report</h2>
+<ul>
+<li><b>Added:</b> document, account, period, number of lines, and whether the statement's total confirms it.</li>
+<li><b>Not added:</b> document and why: known already, no statement, or a question.</li>
+<li><b>A month missing</b> between two statements of an account: name it.</li>
+<li>Your questions, numbered.</li>
+<li>What wasn't added comes up again next time, unless they take it out of the folder.</li>
+<li>The first time, say once: more history is better, 2 to 4 years back if they have it (optional).</li>
+</ul>
+<p>Undo one document, in Arnak: <b>Add your data → Added data</b>.</p>
+</article>
+</main>
+</body>
+</html>

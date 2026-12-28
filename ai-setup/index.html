@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Arnak for someone · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-setup/">
+<link rel="icon" href="../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href=".././">Arnak</a></p>
+<article>
+<h1 id="set-up-arnak-for-someone">Set up Arnak for someone</h1>
+<p>For any AI, also one that only chats. No download. The other guides are linked on this page.</p>
+<h2 id="1-first-tell-them-what-it-is">1. First tell them what it is</h2>
+<p>In their language:</p>
+<blockquote>
+<p><b>Arnak is a dashboard for your money, and it starts empty.</b> You add your own data: you give me your statements and I add them, or you type in a balance. It doesn't connect to your bank by itself.</p>
+<p><b>Your data stays with you.</b> It lives in a Google Sheet in your own Google Drive, and the page that shows it opens only for your Google account. There is no Arnak account or server, and the people who make Arnak can't see your data. Someone else can see the Sheet only if you share it, or if they get into your Google account. An AI sees what you show it or let it open, and that includes me.</p>
+<p>The code is open to read on GitHub. Arnak is free and provided as is, without any warranty. You use it at your own responsibility. As far as the law allows, its maker takes no responsibility for lost or wrong data, or for anything else that results from using it. Terms: <a href="https://arnak-app.github.io/terms/">https://arnak-app.github.io/terms/</a></p>
+</blockquote>
+<p>In Hebrew, word for word: ארנק ניתן בחינם וכמות שהוא, בלי אחריות מכל סוג. השימוש בו הוא באחריותכם. ככל שהחוק מאפשר, מי שמפתח את ארנק לא אחראי לנתונים שאבדו או שגויים, ולא לכל דבר אחר שיקרה בעקבות השימוש.</p>
+<h2 id="2-ask-once">2. Ask once</h2>
+<ul>
+<li><b>Do you already use Arnak?</b> Set up nothing new: <a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/reconnect.md">https://github.com/arnak-app/arnak/blob/main/docs/agent/reconnect.md</a></li>
+<li><b>Are you at a computer, signed in to Google?</b></li>
+<li><b>Is more than one Google account signed in there?</b> Click their picture on google.com to see. It can block the page. First <a href="https://arnak-app.github.io/ai-setup/help/">a window with one account</a>.</li>
+</ul>
+<h2 id="3-the-ready-made-sheet">3. The ready-made Sheet</h2>
+<p><b>Address:</b> <a href="https://docs.google.com/spreadsheets/d/1GbddCpMH8z3Vy-qmRcmWELYPUXkHtlws60im__aNreE/copy">https://docs.google.com/spreadsheets/d/1GbddCpMH8z3Vy-qmRcmWELYPUXkHtlws60im__aNreE/copy</a> Use no other Sheet.</p>
+<p><b>First:</b> open the address, check the account picture at the top; they press <b>Make a copy</b>. The copy is theirs. Then seven steps, as in its first tabs, with pictures. One at a time, and wait. <a href="https://arnak-app.github.io/ai-setup/hebrew/">Buttons in Hebrew</a></p>
+<ol>
+<li>In the copy: <b>Extensions → Apps Script</b>. Change nothing there.</li>
+<li><b>Deploy → New deployment</b>.</li>
+<li>It should say Web app, Execute as <b>Me</b>, access <b>Only myself</b>. If not, choose these (Web app: behind the gear). <b>Deploy</b>. No Only myself? Stop.</li>
+<li><b>Authorize access</b>, and choose the Google account.</li>
+<li>Google warns that it hasn't reviewed the app. It should name their own address as developer. Another one? Stop. To go on: <b>Advanced → Go to Arnak</b>.</li>
+<li>Tick any boxes, then <b>Allow</b>. It asks for this one Sheet and their email address. More? Stop.</li>
+<li>Open the link under <b>Web app</b>. It ends in <code>/exec</code>. <b>They bookmark it now</b> and open Arnak from there.</li>
+</ol>
+<p><b>Done only when they see Arnak's first questions there.</b> Figures, or the name Riley Bennett? A demo: never pass off <code>demo/</code>, the website's example or a preview as theirs. Not finished? Say so.</p>
+<p><b>Stop</b> means: allow nothing and close the window. Check that copy and account are theirs, try again.</p>
+<p><b>Can you use their browser?</b> Offer steps 1, 2, 3 and 7. No? Say that you explain and they click. Never ask for a password or code.</p>
+<p><b>Stuck or link lost:</b> <a href="https://arnak-app.github.io/ai-setup/help/">https://arnak-app.github.io/ai-setup/help/</a></p>
+<h2 id="4-their-own-data">4. Their own data</h2>
+<p>After Arnak's questions:</p>
+<ul>
+<li><b>They give you a statement</b> or <a href="https://arnak-app.github.io/ai-data/folder/">a Drive folder</a>, and you add it. You need edit access to their Sheet; you and the company behind you see it: <a href="https://arnak-app.github.io/ai-data/read/">https://arnak-app.github.io/ai-data/read/</a></li>
+<li>Say once: more history is better, 2 to 4 years.</li>
+<li><b>Only a balance:</b> they type it in Arnak. No AI sees it.</li>
+<li>No bank is promised to work. &quot;—&quot; means not known.</li>
+</ul>
+<p>Phone: same link and Google account, then <b>Share → Add to Home Screen</b>. Then offer <b>two extras</b>: <a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/extras.md">https://github.com/arnak-app/arnak/blob/main/docs/agent/extras.md</a></p>
+<h2 id="later">Later</h2>
+<ul>
+<li><b>Changes</b>, if you can run programs: <a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/install-files.md">https://github.com/arnak-app/arnak/blob/main/docs/agent/install-files.md</a></li>
+<li>Never offer the bank sign-in tools. Asked? First the notice: <a href="https://github.com/arnak-app/arnak/blob/main/bank-extension/README.md">https://github.com/arnak-app/arnak/blob/main/bank-extension/README.md</a></li>
+<li>Money questions: ask first; you could then read their records.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

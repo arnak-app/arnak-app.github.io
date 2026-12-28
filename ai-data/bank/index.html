@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add statement lines to their Sheet yourself · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-data/bank/">
+<link rel="icon" href="../../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href="../.././">Arnak</a></p>
+<article>
+<h1 id="add-statement-lines-to-their-sheet-yourself">Add statement lines to their Sheet yourself</h1>
+<p>&quot;Add this data to my Arnak&quot;: you can <a href="https://arnak-app.github.io/ai-data/connect/">edit their Google Sheet</a>, and you have <a href="https://arnak-app.github.io/ai-data/read/">read and checked</a> the lines. Arnak can undo what you add.</p>
+<h2 id="only-when-all-of-this-is-true">Only when all of this is true</h2>
+<ul>
+<li>It is a <b>bank account or a credit card</b>. A broker, pension or fund: <a href="https://arnak-app.github.io/ai-data/investments/">add-investments</a>.</li>
+<li>It is their own Arnak Sheet, with the tabs <code>Accounts</code>, <code>Activity</code> and <code>Imports</code>. Not sure which Sheet? Ask.</li>
+<li>Its account is in <code>Accounts</code> with Group <code>bank</code>, Detail <code>movements</code>, Status <code>Open</code>. Or it is a new account. Status is <code>Undone</code>, or <code>Closed</code> with only <code>cancelled</code> rows: write <code>Open</code> there.</li>
+</ul>
+<p><b>A new account, and there are older ones?</b> First follow <a href="https://arnak-app.github.io/ai-data/read/#a-new-account-beside-older-ones">the rule</a>.</p>
+<h2 id="1-look-before-you-write">1. Look before you write</h2>
+<p>Read the three tabs, and <code>Transactions</code>, <code>Income</code> and <code>Bank</code>.</p>
+<ul>
+<li><b>Already there?</b> The same account, or one of the older tabs, has the same amount up to three days apart: ask. Rows with Status <code>cancelled</code> don't count. Two equal lines are two purchases, unless the Sheet has them.</li>
+<li>Find each column by its heading in row 1. A heading is missing: after a yes, add it in the first free cell. A tab is missing: <a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/upgrade.md">upgrade</a> first.</li>
+</ul>
+<h2 id="2-add-now-or-ask-first">2. Add now, or ask first?</h2>
+<p>Their &quot;add this&quot; is the yes for clear lines. <b>Add them without asking</b> when the statement confirms them: the check in <a href="https://arnak-app.github.io/ai-data/read/">step 2</a> comes out exactly.</p>
+<p><b>Show every line and wait for a yes</b> when it doesn't come out, when no total or balance is printed, or when they ask to.</p>
+<p>An unclear line, or one perhaps already there: leave it out, name it and ask. If only that line explains the difference, add the rest, but don't work its amount out. After the answer: a new code, and if this line is now the last one, the closing balance stands on it too.</p>
+<h2 id="3-write-in-this-order-only-below-the-last-row">3. Write, in this order, only below the last row</h2>
+<p>Never change or delete an older row. Dates as <code>2026-11-30</code>. Put <code>'</code> before text, so that it stays text.</p>
+<p><b><code>Imports</code>, one row:</b> Import = a new code such as <code>ai-20261130-1</code> · Date = today · File = its name · Kind = <code>cash</code> · Account = the Account ID · Rows = how many you add · From, To = its printed period · Left out = how many lines.</p>
+<p><b><code>Accounts</code>, only for a new one:</b> Account ID = <code>everyday-card</code> (new) · Name (a card: with its last 4 digits) · Institution · Type = <code>Bank account</code>, <code>Savings account</code> or <code>Credit card</code> · Group = <code>bank</code> · Currency = <code>USD</code> · Detail = <code>movements</code> · Status = <code>Open</code> · Note = the import code.</p>
+<p><b><code>Activity</code>, one row for each line, oldest first:</b></p>
+<table>
+<thead><tr><th>Column</th><th>What</th></tr></thead>
+<tbody>
+<tr><td dir="auto">Date, Account, Currency</td><td dir="auto">the day, the Account ID, the account's currency</td></tr>
+<tr><td dir="auto">Type</td><td dir="auto"><code>spending</code>; <code>income</code>; <code>own_transfer</code> between their own accounts and for a card's bill</td></tr>
+<tr><td dir="auto">Amount</td><td dir="auto">out with a minus, in without. A refund is <code>spending</code> without a minus</td></tr>
+<tr><td dir="auto">Import</td><td dir="auto">the same code</td></tr>
+<tr><td dir="auto">Fingerprint</td><td dir="auto">the code and the number of the line: <code>ai-20261130-1-1</code>. Written twice, it counts once</td></tr>
+<tr><td dir="auto">Note</td><td dir="auto">the text of the line</td></tr>
+<tr><td dir="auto">Category</td><td dir="auto"><code>Card bill</code> for paying a card's bill. For spending: <code>Food &amp; Drinks</code>, <code>Transport</code>, <code>Travel</code>, <code>Health</code>, <code>Bills</code>, <code>Going out</code>, <code>Studies</code>, <code>Subscriptions</code>, <code>Shopping</code>, <code>Hobbies</code> or <code>Other</code></td></tr>
+<tr><td dir="auto">Balance</td><td dir="auto">on the last row: the closing balance printed on the statement. For a card, what is owed, with a minus. Not printed: empty</td></tr>
+</tbody>
+</table>
+<p>Leave other columns empty. Whose transfer is unclear? Ask.</p>
+<p><b>A card's bill, and the card isn't in Arnak?</b> The month stays partial: ask for the card's statement. Never add the bill as spending.</p>
+<h2 id="4-check">4. Check</h2>
+<p>Read them back: number, sum, dates. Failed halfway? Add the rest.</p>
+<p><b>Tell them:</b> how many lines you added, to which account, money in and out beside the statement's own total, what you left out and why, your questions. Wrong? <b>Add your data → Added data</b>, this one, <b>Undo this import</b>. Not Arnak's currency? It shows &quot;—&quot; until they press <b>Settings → Data &amp; upkeep → Exchange rates → Get exchange rates → Save</b>. Never convert.</p>
+</article>
+</main>
+</body>
+</html>

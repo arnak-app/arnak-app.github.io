@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a step of the setup gets stuck · Arnak</title>
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="canonical" href="https://arnak-app.github.io/ai-setup/help/">
+<link rel="icon" href="../../assets/shared/icon-96.png">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<main class="r legal ai"><p><a href="../.././">Arnak</a></p>
+<article>
+<h1 id="when-a-step-of-the-setup-gets-stuck">When a step of the setup gets stuck</h1>
+<p>The steps and their numbers are those of <a href="https://arnak-app.github.io/ai-setup/">install</a>. Ask what they see before you explain.</p>
+<h2 id="more-than-one-google-account">More than one Google account</h2>
+<p>Google may open a page with another account than the one that made it: &quot;You need access&quot;, &quot;Sorry, unable to open the file&quot;, or an empty page. Choose one way, before copying the Sheet:</p>
+<ul>
+<li><b>Chrome:</b> the round picture at the top right of the window → <b>Add Chrome profile</b> (or <b>Add</b>) → sign in with only the account they want for Arnak. A new window opens; do everything in it, and open Arnak from it later too. An AI's browser extension isn't in it: they add it there, or you explain and they click.</li>
+<li><b>Another browser</b> in which only that account is signed in.</li>
+<li><b>Sign out of all</b>, then in with the one: <a href="https://accounts.google.com/Logout">https://accounts.google.com/Logout</a>. Say first that it signs them out of Gmail and the rest in this browser.</li>
+</ul>
+<p>A work or school account may forbid this kind of page. Use a private one.</p>
+<p>Copied into the wrong account already? Nothing is lost: they make a new copy in the right one. They delete the other copy themselves, if they want.</p>
+<h2 id="by-step">By step</h2>
+<table>
+<thead><tr><th>Stuck at</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td dir="auto">1, no new tab</td><td dir="auto">The browser blocked it. Usual when an AI controls the browser: ask them to click <b>Extensions → Apps Script</b> themselves, or to allow pop-ups for docs.google.com</td></tr>
+<tr><td dir="auto">1, an error page</td><td dir="auto">Nearly always the account. See above</td></tr>
+<tr><td dir="auto">3</td><td dir="auto">Can't press Deploy: choose <b>Web app</b> behind the gear, <b>Me</b>, <b>Only myself</b></td></tr>
+<tr><td dir="auto">4, nothing opens</td><td dir="auto">Allow pop-ups for script.google.com, press again</td></tr>
+<tr><td dir="auto">5, no &quot;Advanced&quot;</td><td dir="auto">A work or school account, or Google's extra protection. Don't work around it: another account of theirs, or stop</td></tr>
+<tr><td dir="auto">The box with the link is closed</td><td dir="auto"><b>Deploy → Manage deployments</b>: the link is under <b>Web app</b>. No second deployment is needed</td></tr>
+<tr><td dir="auto">7, an error page</td><td dir="auto">The account again, or a link that doesn't end in <code>/exec</code></td></tr>
+</tbody>
+</table>
+<h2 id="it-shows-somebody-else-or-figures-they-never-added">It shows somebody else, or figures they never added</h2>
+<p>That is the demo (its person is called Riley Bennett), or sample data they chose themselves. Look at the address: their own Arnak begins with <code>https://script.google.com/</code> and ends in <code>/exec</code>. A private page in Claude, made for them, is theirs too. Another address: the setup hasn't been done yet. Start at <b>First</b> in <a href="https://arnak-app.github.io/ai-setup/">install</a>. The right address with sample data: they press the button there that ends the sample.</p>
+<h2 id="they-want-to-try-it-with-fake-data">They want to try it with fake data</h2>
+<p>Set it up as always, with the ready-made Sheet: <a href="https://github.com/arnak-app/arnak/blob/main/docs/agent/install-files.md">files</a> skip the first questions, so there is no sample there. In those questions they choose the <b>sample data</b>: Arnak marks it on every page, writes none of it into their Sheet, and one button ends it. Never write invented rows into their Sheet, and never use the settings or figures of <code>demo/</code>: nothing would mark them as invented, and the first questions would not come.</p>
+<p>Invented rows are in their Sheet already? Say which ones you know of. Nothing of their own in it yet: the clean way is a new copy of the ready-made Sheet. They delete the old one themselves.</p>
+<h2 id="it-still-doesnt-work">It still doesn't work</h2>
+<p>Report it without personal details: <a href="https://github.com/arnak-app/arnak/issues">https://github.com/arnak-app/arnak/issues</a></p>
+<h2 id="the-link-is-lost">The link is lost</h2>
+<p>In the Sheet's menu: <b>Arnak → Open Arnak</b>. It shows the address after Arnak was opened once; they copy it into a new tab. It doesn't open, as in copies from before 28 December 2026? Then: <b>Extensions → Apps Script → Deploy → Manage deployments</b>, the link under <b>Web app</b>.</p>
+</article>
+</main>
+</body>
+</html>

@@ -28,6 +28,19 @@
   'common.close': 'סגירה',
   'common.more': 'עוד',
   'common.partial': 'חלקי',
+  'common.partialBills': 'סכום חלקי: חסרות הקניות של {n} {n|חיוב כרטיס אשראי ששולם|חיובי כרטיסי אשראי ששולמו}',
+  'common.partialCount': 'סכום חלקי: {n} {n|תשלום לא נספר|תשלומים לא נספרו}',
+  'common.partialUnknown': 'סכום חלקי: {n} {n|תשלום|תשלומים} בלי מחיר, סטטוס או תדירות חיוב ברורים',
+  'common.statusUnclear': 'סטטוס לא ברור',
+  'every.Weeks': 'כל {n} שבועות',
+  'every.Months': 'כל {n} חודשים',
+  'every.Years': 'כל {n} שנים',
+  'every.Weekly': 'שבועי',
+  'every.TwoWeeks': 'כל שבועיים',
+  'every.TwoMonths': 'כל חודשיים',
+  'every.Quarterly': 'כל 3 חודשים',
+  'every.HalfYear': 'כל חצי שנה',
+  'every.TwoYears': 'כל שנתיים',
   'common.partialNoRate': 'סכום חלקי: {n} {n|תשלום לא נכלל|תשלומים לא נכללו} כי אין להם שער חליפין',
   'summary.cantCompare': 'אין השוואה',
   'common.date': 'תאריך',
@@ -46,6 +59,8 @@
   'common.noIncomeRecorded': 'לא נרשמו הכנסות',
   'common.noSpendingData': 'אין נתוני הוצאות',
   'common.incomeFrom': 'יש נתוני הכנסות רק מ־{date}',
+  'common.spendingUntil': 'יש נתוני הוצאות רק עד {date}',
+  'common.noStatementYet': 'עדיין אין דף חשבון',
   'common.incomeUntil': 'יש נתוני הכנסות רק עד {date}',
   'common.recentPurchases': 'קניות אחרונות',
   'common.upcomingPayments': 'תשלומים קרובים',
@@ -151,6 +166,8 @@
   'common.detailsFor': 'פרטים על {name}',
   'common.couldntLoad': 'לא הצלחנו לטעון {x}.',
   'common.bankHapoalim': 'בנק הפועלים',
+  'common.myBank': 'הבנק שלי',
+  'common.bankAccounts': '{n} חשבונות',
   'common.moreOf': 'עוד {n} מתוך {n2}',
   'common.last12Months': '12 החודשים האחרונים',
   'common.spendingIn': 'הוצאות ב-{x}',
@@ -178,17 +195,18 @@
   'phone.what': 'מה',
   'phone.purchase': 'קנייה',
   'phone.moreAt': 'עוד ב-{name}',
-  'phone.text': '{n} קניות{x}',
+  'phone.text': '{n} {n|קנייה|קניות}{x}',
   'phone.noPurchases': 'אין קניות',
   'phone.straightFromTheBank': 'ישר מהבנק',
   'phone.partialMissing': 'חלקי · חסר {x}',
-  'phone.vs': '{pct} מול {x}{month}',
+  'phone.vsSame': '⁧⁦{pct}⁩ · {a} מול {b}⁩',
+  'phone.vs': '⁧⁦{pct}⁩ מול {x}{month}⁩',
   'phone.leftOver': 'נשאר',
   'phone.last12MonthsWhatWas': '12 חודשים · כמה נשאר כל חודש',
   'phone.noPurchasesThisMonth': 'אין קניות החודש',
   'phone.purchases': 'הקניות',
   'phone.spendingIn': 'הוצאות ב{month}',
-  'phone.text2': '{n} העברות',
+  'phone.text2': '{n} {n|העברה|העברות}',
   'phone.whereFrom': 'מאיפה',
   'phone.noIncome': 'אין הכנסות',
   'phone.sinceTheStart': 'מאז ההתחלה',
@@ -221,7 +239,7 @@
   'phone.dragToReorder': 'גרירה לשינוי הסדר',
   'phone.dragToReorderTapA': 'גרור את ☰ כדי לשנות סדר · לחץ על שם כדי להעביר לרשימה או לקטע אחר',
   'phone.card': 'כרטיס •••• {x} · {month}',
-  'phone.myCards': 'הכרטיסים שלי, {n} כרטיסים',
+  'phone.myCards': 'הכרטיסים שלי, {n} {n|כרטיס|כרטיסים}',
   'phone.updated': '{bank} · עודכן {date}',
   'phone.moneyIn': 'נכנס',
   'phone.spentOnCards': 'יצא בכרטיסים',
@@ -231,16 +249,16 @@
   'phone.withoutTripsAndSubscriptionsA': 'בלי טיולים ומנויים: {amount} בחודש בממוצע',
   'phone.byCategory': 'לפי קטגוריה',
   'phone.12Months': '12 חודשים',
-  'phone.text3': '{category} · {n} פעמים',
+  'phone.text3': '{category} · {n} {n|פעם|פעמים}',
   'phone.perMonth': 'בחודש',
   'phone.nextRenewal': 'חידוש הבא',
   'phone.billing': 'חיוב',
   'phone.aMonth': 'לחודש',
   'phone.status': 'סטטוס',
   'phone.active': 'פעיל',
-  'phone.aYearActive': '{amount} בשנה · {x} פעילים',
+  'phone.aYearActive': '{amount} בשנה · {x} {x|פעיל|פעילים}',
   'phone.noSubscriptions': 'אין מנויים',
-  'phone.aYear': '{amount} בשנה · {x} פוליסות',
+  'phone.aYear': '{amount} בשנה · {x} {x|פוליסה|פוליסות}',
   'phone.noInsurance': 'אין ביטוחים',
   'phone.policies': 'הפוליסות',
   'phone.updated2': 'עודכן {date}',
@@ -290,7 +308,7 @@
   'phone.toReview': '⁧{x} לבדיקה⁩',
   'phone.editTabBar': 'עריכת הסרגל',
 
-  'summary.text': '{n} תשלומים',
+  'summary.text': '{n} {n|תשלום|תשלומים}',
   'summary.1Payment': 'תשלום אחד',
   'summary.noneYet': 'אין עדיין',
   'summary.incomeBuildingUpThroughThe': 'הכנסות מצטברות לאורך החודש',
@@ -315,6 +333,7 @@
   'summary.partialMissing': 'חלקי — חסר: {x}',
   'summary.text2': '⁦{x}{x2}⁩ ב',
   'summary.vs': 'לעומת {x}{month}',
+  'summary.vsSame': '{a} מול {b}',
   'summary.vs2': 'מול ',
   'summary.noEarlierData': 'אין נתון קודם',
   'summary.12MonthsTo2': '{month} · 12 החודשים עד {month2}',
@@ -343,14 +362,14 @@
   'summary.nothingInvestedThisMonthYet': 'עוד לא הושקע כסף החודש',
   'summary.cashFlow': 'תזרים',
 
-  'bank.andMore': 'ועוד {n} חשבונות',
+  'bank.andMore': 'ועוד {n} {n|חשבון|חשבונות}',
   'bank.noMoneyInThisMonth': 'עוד לא נכנס כסף החודש.',
   'bank.salary': 'משכורת',
   'bank.scholarship': 'מלגה',
   'bank.other': 'אחר',
   'bank.noActivityYetOnceText': 'עוד אין תנועות. ברגע שהודעות SMS מ{bank} יתחילו להגיע לגיליון, כל חיוב, זיכוי והעברת Bit יופיעו כאן עם היתרה המעודכנת.',
 
-  'purchases.total': '{n} קניות · סה״כ {amount}',
+  'purchases.total': '{n} {n|קנייה|קניות} · סה״כ {amount}',
 
   'year.pctOfAllSpending': '{x}% מכל ההוצאות',
   'year.noSpendingInThisPeriod': 'אין הוצאות בתקופה הזאת.',
@@ -360,7 +379,7 @@
   'year.under1Pct': 'פחות מ-1%',
   'year.purchasesIn': 'הקניות ב{category}',
   'year.purchasesByCategory': 'הקניות בקטגוריה',
-  'year.totalClickTheCategoryAgain': '{n} קניות {period} · סה״כ {amount} · לחץ שוב על הקטגוריה כדי לסגור',
+  'year.totalClickTheCategoryAgain': '{n} {n|קנייה|קניות} {period} · סה״כ {amount} · לחץ שוב על הקטגוריה כדי לסגור',
   'year.clickACategoryInThe': 'לחץ על קטגוריה בגרף כדי לראות את הקניות שלה.',
   'year.period': 'תקופה',
   'year.times': 'פעמים',
@@ -390,8 +409,9 @@
   'pension.active': 'פעילה',
   'pension.accordingToCoverTheFee': 'לפי {source}, דמי הניהול גבוהים ביחס לשכר שלך ואפשר להוריד אותם.',
   'pension.accordingToCoverTheFee.plain': 'לפי הגיליון, אפשר להוריד את דמי הניהול.',
-  'pension.nFunds': '{n} קרנות',
+  'pension.nFunds': '{n} {n|קרן|קרנות}',
   'summary.debts': 'חובות',
+  'data.maybeTwice': '{x} (אולי נספר פעמיים)',
   'data.oldDebt': '{x} (יתרה מ-{date})',
   'data.oldPrice': '{x} (מחיר מ-{date})',
   'data.rowsLeftOut': '{n} {n|שורה|שורות} לא נספרו: לא קריאות',
@@ -408,6 +428,9 @@
   'data.book_differs': '{n} {n|החזקה שונה|החזקות שונות} מהרשימה של הברוקר',
   'data.book_cancel_alone': '{n} {n|ביטול|ביטולים} בלי העסקה המקורית',
   'data.book_cancel_unsure': '{n} {n|ביטול שמתאים|ביטולים שמתאימים} ליותר מעסקה אחת',
+  'data.book_value_differs': '{n} {n|החזקה שהשווי שלה שונה|החזקות שהשווי שלהן שונה} מכמות כפול מחיר',
+  'data.book_price_per_100': '{n} {n|החזקה בלי שווי ברור|החזקות בלי שווי ברור}: באג״ח המחיר עשוי להיות ל-100, באופציה למניה אחת',
+  'data.book_cash_below': '{n} {n|חשבון|חשבונות} עם מזומן מתחת לאפס: ייתכן שחסרות הפקדות',
   'data.book_two_markets': '{n} {n|נייר|ניירות} עם מחיר בשני מטבעות',
   'data.book_price_before_split': '{n} {n|החזקה|החזקות} בלי מחיר מאז הפיצול',
   'data.book_split_missing': '{n} {n|החזקה|החזקות} שחסר בהן פיצול',
@@ -716,7 +739,7 @@
   'import.type.correction': 'תיקון',
   'import.type.cash_in_lieu': 'כסף על שבר מניה',
   'import.type.cancel': 'ביטול עסקה',
-  'data.rowsNotRead': '{n} {n|שורה|שורות} לא נספרו: לא קריאות או במטבע אחר',
+  'data.rowsNotRead': '{n} {n|שורה לא נספרה: לא קריאה|שורות לא נספרו: לא קריאות} או במטבע אחר',
   'pension.lastUpdated': 'עודכן לאחרונה',
   'pension.paidIn2': 'כמה הופקד',
 
@@ -730,7 +753,7 @@
   'globe.spendingInTheArea': 'הוצאה באזור',
   'globe.less': 'מעט',
   'globe.more': 'הרבה',
-  'globe.text': '{n} קניות · {x}',
+  'globe.text': '{n} {n|קנייה|קניות} · {x}',
   'globe.onlineBillsAndTransfersNot': 'אונליין, חשבונות והעברות · לא על המפה',
   'globe.notOnTheMap': 'לא על המפה',
 
@@ -770,9 +793,9 @@
   'investments.dividendTax': 'מס על דיבידנד',
   'investments.fee': 'עמלה',
   'investments.oneRowWasntMatchedTo': 'שורה אחת לא שויכה לנייר ערך ולא נספרה ברווח: ',
-  'investments.rowsWerentMatchedToA': '{n} שורות לא שויכו לנייר ערך ולא נספרו ברווח: ',
+  'investments.rowsWerentMatchedToA': '{n} {n|שורה לא שויכה|שורות לא שויכו} לנייר ערך ולא {n|נספרה|נספרו} ברווח: ',
   'investments.andMore': ' ועוד',
-  'investments.theSheetSaysUnitsThe': '{symbol}: בגיליון כתוב {x} יחידות, לפי התנועות יש {x2}. מוצג לפי התנועות',
+  'investments.theSheetSaysUnitsThe': '{symbol}: בגיליון כתוב {x} {x|יחידה|יחידות}, לפי התנועות יש {x2}. מוצג לפי התנועות',
   'investments.moreUnitsSoldThanBought': '{symbol}: נמכרו יותר יחידות ממה שנקנו לפי התנועות, לכן אין רווח סופי',
   'investments.couldntLoadYourAssets': 'לא הצלחנו לטעון את הנכסים.',
   'investments.aYear2': '{pct} בשנה',
@@ -798,12 +821,12 @@
 
   'holding.1Year': 'שנה',
   'holding.2Years': 'שנתיים',
-  'holding.years': '{x} שנים',
+  'holding.years': '{x} {x|שנה|שנים}',
   'holding.1Month': 'חודש',
   'holding.2Months': 'חודשיים',
-  'holding.months': '{x} חודשים',
+  'holding.months': '{x} {x|חודש|חודשים}',
   'holding.2Days': 'יומיים',
-  'holding.days': '{x} ימים',
+  'holding.days': '{x} {x|יום|ימים}',
   'holding.1w': 'שבוע',
   'holding.all': 'הכול',
   'holding.overThePastWeek': 'בשבוע האחרון',
@@ -931,7 +954,7 @@
   'returns.comparison': 'השוואה',
   'returns.all': 'כל ההשקעות',
   'returns.accounts': 'חשבונות',
-  'returns.nAccounts': '{n} חשבונות',
+  'returns.nAccounts': '{n} {n|חשבון|חשבונות}',
   'returns.showIn': 'מטבע תצוגה',
   'returns.ago.5d': 'ב-5 הימים האחרונים',
   'returns.ago.1m': 'בחודש האחרון',
@@ -946,12 +969,20 @@
   'returns.noPrices': 'חסרה היסטוריית מחירים של {x}',
   'returns.noDeposits': 'חסרות ההפקדות ששילמו על הקניות',
   'returns.noMoves': 'ידועה רק יתרה, בלי קניות ומכירות',
+  'type.pension': 'פנסיה',
+  'type.brokerage': 'תיק השקעות',
+  'type.savings': 'חיסכון',
+  'type.bank': 'חשבון בנק',
+  'type.bond': 'אג״ח',
+  'type.crypto': 'קריפטו',
+  'returns.noMovesOf': 'ידועה רק היתרה של {x}',
   'returns.tooNew': 'עדיין אין מספיק ימים',
   'returns.check': 'משהו לא מסתדר: {x}',
   'returns.without': 'אין מחיר ל־{x}',
+  'returns.withoutRate': 'אין שער חליפין ל־{x}',
   'returns.covers': 'התשואה מכסה {p} מהתיק',
   'returns.coversKnown': 'התשואה מכסה {p} מהשווי הידוע',
-  'returns.accountsOf': '{a} מתוך {b} חשבונות',
+  'returns.accountsOf': '{a} מתוך {b} {b|חשבון|חשבונות}',
   'returns.estimated': 'תשואה משוערת',
   'returns.estimate': 'משוער: בחלק מהימים אין מחיר',
   'returns.noPrice': 'אין מחיר',
@@ -1006,7 +1037,7 @@
   'returns.holding': 'החזקה',
   'returns.holdings': 'אחזקות',
   'returns.units': 'יחידות',
-  'returns.nUnits': '{n} יחידות',
+  'returns.nUnits': '{n} {n|יחידה|יחידות}',
   'returns.average': 'עלות ממוצעת',
   'returns.shareOf': 'חלק מהתיק',
   'returns.priceDate': 'תאריך המחיר',
@@ -1021,15 +1052,18 @@
 
   'history.title': 'היסטוריית מחירים',
   'history.get': 'הבאת היסטוריית מחירים',
+  'history.rates': 'שערי חליפין',
+  'history.getRates': 'הבאת שערי חליפין',
+  'history.noRate': 'אין שער חליפין',
   'history.asking': 'פונה ל־Google Finance… {a} מתוך {b}',
   'history.found': 'נמצאו',
   'history.notFound': 'לא בשימוש',
   'history.missing': 'אין היסטוריית מחירים',
   'history.ready': 'מוכן',
   'history.save': 'שמירת {n}',
-  'history.saved': '{n} נשמרו. המספרים יתעדכנו בעוד רגע',
+  'history.saved': '{n} {n|נשמר|נשמרו}. המספרים יתעדכנו בעוד רגע',
   'history.notSaved': 'זה לא נשמר. אפשר לנסות שוב',
-  'history.fitsAll': 'מתאים למחירים ששילמת ({n} נבדקו)',
+  'history.fitsAll': 'מתאים למחירים ששילמת ({n} {n|נבדק|נבדקו})',
   'history.fitsSome': 'מתאים ל־{a} מתוך {b} מחירים ששילמת',
   'history.odd': 'ימים שלא בשימוש, קפיצה וחזרה מיד: {n}',
   'history.noPurchase': 'אין קנייה לבדוק מולה',
@@ -1059,6 +1093,7 @@
   'history.err.table': 'צריך שתי עמודות: התאריך ומחיר הסגירה (לא המתואם)',
   'history.err.same': 'לימים האלה כבר יש מחיר',
   'history.why.unknown': 'ל־Google אין היסטוריית מחירים שלו',
+  'history.why.days': 'ל־Google אין שער לימים החסרים',
   'history.why.currency': 'המחירים ב־Google הם ב־{x}, לא ב־{y}',
   'history.why.split': 'המחירים הישנים שלך שונים פי {k}. היה פיצול? צריך להוסיף אותו קודם לפעולות',
   'history.why.unit': 'המחירים שונים פי 100 מהמחירים שלך',
@@ -1185,6 +1220,7 @@
   'settings.backToTheAutomaticValue': '{name}: חזרה לערך האוטומטי',
   'settings.tryAgain': 'ניסיון נוסף',
   'settings.language': 'שפה',
+  'investments.addFirst': 'הנתונים יופיעו כאן אחרי הוספת דוח ההשקעות הראשון',
   'investments.notInThisCurrency': 'פירוט ביצועים עדיין לא זמין במטבע הזה',
   'settings.general': 'כללי',
   'settings.phoneOnly': 'רק בטלפון',
@@ -1211,7 +1247,7 @@
   'settings.showTheComparisonIn': 'אופן הצגת ההשוואה',
   'settings.amounts': 'שקלים',
   'settings.1ManualValue': 'ערך אחד ידני',
-  'settings.manualValues': '{x} ערכים ידניים',
+  'settings.manualValues': '{x} {x|ערך ידני|ערכים ידניים}',
   'settings.resetComparisonPreferences': 'איפוס העדפות ההשוואה',
   'settings.comparisonPreferencesWereReset': 'העדפות ההשוואה אופסו',
   'settings.advancedSimulationSettings': 'הגדרות סימולציה מתקדמות',
@@ -1252,7 +1288,7 @@
   'settings.bankAndCards': 'בנק ואשראי',
   'settings.investmentStatements': 'דוחות השקעה',
   'settings.1WaitingForApproval': 'אחד ממתין לאישור',
-  'settings.waitingForApproval': '{x} ממתינים לאישור',
+  'settings.waitingForApproval': '{x} {x|ממתין|ממתינים} לאישור',
   'settings.approveThemInTheSheets': 'מאשרים בגיליון, בלשונית Statements',
   'settings.backup': 'גיבוי',
   'settings.aboutArnak': 'על Arnak',
@@ -1485,7 +1521,7 @@
   'health.interrupted': 'נקטע באמצע',
   'health.minAgo': 'לפני {x} דק׳',
   'health.ago': 'לפני {x} שע׳',
-  'health.ago2': 'לפני {x} ימים',
+  'health.ago2': 'לפני {x} {x|יום|ימים}',
   'health.okNothingNew': 'תקין · לא היה חדש',
 
   'holdings.etf': 'קרן סל',
@@ -1499,6 +1535,10 @@
   'holdings.portfolioCash': 'מזומן בתיק',
   'holdings.basedOnTheTrades': 'לפי התנועות',
 
+  'news.figuresChange': 'מספרים מדויקים יותר: השווי הנקי, התשואות והסכומים החודשיים יכולים להשתנות אחרי העדכון',
+  'news.ratesInOnePlace': 'כפתור אחד לשערי המטבע של כל החשבונות, הכרטיסים וההלוואות',
+  'news.openBillsOnSummary': 'התשלומים הקרובים בסיכום כוללים גם חשבונות לתשלום שרשמת',
+  'news.choicesKept': 'בחירות משני מכשירים בו זמנית נשמרות',
   'news.aiAddsYourData': 'נותנים את המסמכים ל-AI שלך, והוא מוסיף אותם לארנק',
   'news.exploreScreens': 'לגלות עוד: מסכים שאפשר להוסיף לארנק שלך',
   'news.moneyAssistant': 'עוזר אישי לכסף: שואלים את Claude על הכסף שלך',
@@ -1533,10 +1573,10 @@
   'alerts.yourAlerts': 'את ההתראות',
   'alerts.showHiddenAlerts': 'הצג התראות שהסתרת ({n})',
   'alerts.alerts': 'התראות{n}{x}',
-  'alerts.unread2': ', {n} שלא נקראו',
+  'alerts.unread2': ', {n} {n|שלא נקראה|שלא נקראו}',
   'alerts.overdue': ', {x} באיחור',
 
-  'subscriptions.yearlyPlansDividedBy12': 'שנתיים מחולקים ל-12',
+  'subscriptions.yearlyPlansDividedBy12': 'העלות החודשית של כל מנוי',
   'subscriptions.forTheSubscriptionsYouPay': 'על המנויים שאתה משלם',
   'subscriptions.activeSubscriptions': 'מנויים פעילים',
   'subscriptions.paidFromYourCard': 'משולמים מהכרטיס שלך',
@@ -1577,13 +1617,15 @@
   'import.warn.debt': 'כרטיסים בלשונית Debts. לא אותו כרטיס?',
   'data.book_balance_gap': '{n} {n|פער|פערים} בין יתרות הבנק',
   'data.cash_no_rate': '{n} {n|שורה|שורות} בלי שער חליפין, לא נספרו',
+  'data.unsureTransfer': 'העברה להשקעות או קנייה?',
+  'data.card_bill': '{n} {n|חיוב כרטיס אשראי ששולם|חיובי כרטיסי אשראי ששולמו}, והקניות שלהם חסרות',
   'data.cash_half': '{n} {n|שורה|שורות} שאולי הן העברות בין החשבונות שלך',
   'explore.notSaved': 'לא נשמר. כדאי להשאיר את העמוד פתוח ולנסות שוב.',
   'explore.tryAgain': 'לנסות שוב',
   'explore.nothingPaid': 'אין תשלומים בימים האלה',
   'explore.menu': 'לגלות עוד',
   'explore.title': 'לגלות עוד מסכים שאפשר להוסיף לארנק שלך',
-  'explore.aiTitle': 'עוד {n} רעיונות לבנייה עם ה-AI שלך',
+  'explore.aiTitle': 'עוד {n} {n|רעיון|רעיונות} לבנייה עם ה-AI שלך',
   'explore.aiIntro': 'מתאים ל-AI שיודע לעבוד עם קבצים במחשב. צ׳אט רגיל לא יכול לבנות אותם.',
   'explore.added': 'נוסף',
   'explore.add': 'הוספה לארנק שלי',
@@ -1689,6 +1731,7 @@
   'explore.type.variable': 'משתנה',
   'explore.type.linked': 'צמודה',
   'explore.ends': 'סיום {date}',
+  'explore.ended': 'הסתיים {date}',
   'explore.loanExtra': 'פירעון מוקדם חלקי',
   'explore.amount': 'סכום',
   'explore.month': 'חודש',
@@ -1735,6 +1778,19 @@
   'common.close': 'Close',
   'common.more': 'More',
   'common.partial': 'Partial',
+  'common.partialBills': 'Partial: the purchases behind {n} paid card {n|bill|bills} are missing',
+  'common.partialCount': 'Partial: {n} {n|payment is|payments are} not counted',
+  'common.partialUnknown': 'Partial: {n} {n|payment|payments} without a clear price, status, or how often it is paid',
+  'common.statusUnclear': 'Status not clear',
+  'every.Weeks': 'Every {n} weeks',
+  'every.Months': 'Every {n} months',
+  'every.Years': 'Every {n} years',
+  'every.Weekly': 'Weekly',
+  'every.TwoWeeks': 'Every 2 weeks',
+  'every.TwoMonths': 'Every 2 months',
+  'every.Quarterly': 'Quarterly',
+  'every.HalfYear': 'Every 6 months',
+  'every.TwoYears': 'Every 2 years',
   'common.partialNoRate': 'Partial: {n} {n|payment|payments} without an exchange rate not counted',
   'summary.cantCompare': 'can\'t compare',
   'common.date': 'Date',
@@ -1753,6 +1809,8 @@
   'common.noIncomeRecorded': 'No income recorded',
   'common.noSpendingData': 'No spending data',
   'common.incomeFrom': 'Income recorded only from {date}',
+  'common.spendingUntil': 'Spending recorded only until {date}',
+  'common.noStatementYet': 'No statement yet',
   'common.incomeUntil': 'Income recorded only until {date}',
   'common.recentPurchases': 'Recent purchases',
   'common.upcomingPayments': 'Upcoming payments',
@@ -1858,6 +1916,8 @@
   'common.detailsFor': 'Details for {name}',
   'common.couldntLoad': 'Couldn\'t load {x}.',
   'common.bankHapoalim': 'Bank Hapoalim',
+  'common.myBank': 'My bank',
+  'common.bankAccounts': '{n} accounts',
   'common.moreOf': '{n} more of {n2}',
   'common.last12Months': 'Last 12 months',
   'common.spendingIn': 'Spending in {x}',
@@ -1889,6 +1949,7 @@
   'phone.noPurchases': 'No purchases',
   'phone.straightFromTheBank': 'Straight from the bank',
   'phone.partialMissing': 'Partial · missing {x}',
+  'phone.vsSame': '{pct} · {a} vs. {b}',
   'phone.vs': '{pct} vs. {x}{month}',
   'phone.leftOver': 'Left over',
   'phone.last12MonthsWhatWas': 'Last 12 months · what was left each month',
@@ -2022,6 +2083,7 @@
   'summary.partialMissing': 'Partial, missing: {x}',
   'summary.text2': '⁦{x}{x2}⁩ ',
   'summary.vs': 'vs. {x}{month}',
+  'summary.vsSame': '{a} vs. {b}',
   'summary.vs2': 'vs. ',
   'summary.noEarlierData': 'no earlier data',
   'summary.12MonthsTo2': '{month} · 12 months to {month2}',
@@ -2097,8 +2159,9 @@
   'pension.active': 'Active',
   'pension.accordingToCoverTheFee': 'According to {source}, the fee is high for your salary and can be lowered.',
   'pension.accordingToCoverTheFee.plain': 'Your Sheet says this fee could be lowered.',
-  'pension.nFunds': '{n} funds',
+  'pension.nFunds': '{n} {n|fund|funds}',
   'summary.debts': 'Debts',
+  'data.maybeTwice': '{x} (may be counted twice)',
   'data.oldDebt': '{x} (balance from {date})',
   'data.oldPrice': '{x} (price from {date})',
   'data.rowsLeftOut': '{n} {n|row|rows} left out: not readable',
@@ -2115,6 +2178,9 @@
   'data.book_differs': '{n} {n|holding|holdings} different from the broker\'s list',
   'data.book_cancel_alone': '{n} cancelled {n|trade|trades} without the original',
   'data.book_cancel_unsure': '{n} cancelled {n|trade|trades} that fit more than one original',
+  'data.book_value_differs': '{n} {n|holding|holdings} whose value isn\'t quantity times price',
+  'data.book_price_per_100': '{n} {n|holding|holdings} without a clear value: a bond’s price may be for 100, an option’s for one share',
+  'data.book_cash_below': '{n} {n|account|accounts} with cash below zero: deposits may be missing',
   'data.book_two_markets': '{n} {n|security|securities} priced in two currencies',
   'data.book_price_before_split': '{n} {n|holding|holdings} without a price since the split',
   'data.book_split_missing': '{n} {n|holding|holdings} missing a split',
@@ -2479,7 +2545,7 @@
   'investments.oneRowWasntMatchedTo': 'One row wasn\'t matched to a security and isn\'t in the profit: ',
   'investments.rowsWerentMatchedToA': '{n} rows weren\'t matched to a security and aren\'t in the profit: ',
   'investments.andMore': ' and more',
-  'investments.theSheetSaysUnitsThe': '{symbol}: the sheet says {x} units, the trades add up to {x2}. Shown by the trades',
+  'investments.theSheetSaysUnitsThe': '{symbol}: the sheet says {x} {x|unit|units}, the trades add up to {x2}. Shown by the trades',
   'investments.moreUnitsSoldThanBought': '{symbol}: more units sold than bought according to the trades, so there is no final profit',
   'investments.couldntLoadYourAssets': 'Couldn\'t load your assets.',
   'investments.aYear2': '{pct} a year',
@@ -2505,12 +2571,12 @@
 
   'holding.1Year': '1 year',
   'holding.2Years': '2 years',
-  'holding.years': '{x} years',
+  'holding.years': '{x} {x|year|years}',
   'holding.1Month': '1 month',
   'holding.2Months': '2 months',
-  'holding.months': '{x} months',
+  'holding.months': '{x} {x|month|months}',
   'holding.2Days': '2 days',
-  'holding.days': '{x} days',
+  'holding.days': '{x} {x|day|days}',
   'holding.1w': '1W',
   'holding.all': 'All',
   'holding.overThePastWeek': 'over the past week',
@@ -2638,7 +2704,7 @@
   'returns.comparison': 'Comparison',
   'returns.all': 'All investments',
   'returns.accounts': 'Accounts',
-  'returns.nAccounts': '{n} accounts',
+  'returns.nAccounts': '{n} {n|account|accounts}',
   'returns.showIn': 'Show in',
   'returns.ago.5d': 'past 5 days',
   'returns.ago.1m': 'past month',
@@ -2653,12 +2719,20 @@
   'returns.noPrices': 'Price history is missing for {x}',
   'returns.noDeposits': 'The deposits that paid for the purchases are missing',
   'returns.noMoves': 'Only a balance is known, without purchases and sales',
+  'type.pension': 'Pension',
+  'type.brokerage': 'Brokerage',
+  'type.savings': 'Savings',
+  'type.bank': 'Bank account',
+  'type.bond': 'Bond',
+  'type.crypto': 'Crypto',
+  'returns.noMovesOf': 'Only a balance is known for {x}',
   'returns.tooNew': 'Not enough days yet',
   'returns.check': 'Something doesn\'t add up: {x}',
   'returns.without': '{x} has no price',
+  'returns.withoutRate': 'No exchange rate for {x}',
   'returns.covers': 'Return covers {p} of your portfolio',
   'returns.coversKnown': 'Return covers {p} of the value that is known',
-  'returns.accountsOf': '{a} of {b} accounts',
+  'returns.accountsOf': '{a} of {b} {b|account|accounts}',
   'returns.estimated': 'Estimated return',
   'returns.estimate': 'Estimated: some days have no price',
   'returns.noPrice': 'No price',
@@ -2713,7 +2787,7 @@
   'returns.holding': 'Holding',
   'returns.holdings': 'Holdings',
   'returns.units': 'Shares',
-  'returns.nUnits': '{n} shares',
+  'returns.nUnits': '{n} {n|share|shares}',
   'returns.average': 'Average cost',
   'returns.shareOf': 'Share of portfolio',
   'returns.priceDate': 'Price date',
@@ -2728,6 +2802,9 @@
 
   'history.title': 'Price history',
   'history.get': 'Get price history',
+  'history.rates': 'Exchange rates',
+  'history.getRates': 'Get exchange rates',
+  'history.noRate': 'No exchange rate',
   'history.asking': 'Asking Google Finance… {a} of {b}',
   'history.found': 'Found',
   'history.notFound': 'Not used',
@@ -2766,6 +2843,7 @@
   'history.err.table': 'Two columns are needed: the date and the closing price (not the adjusted one)',
   'history.err.same': 'These days already have a price',
   'history.why.unknown': 'Google has no price history for it',
+  'history.why.days': 'Google has no rate for the missing days',
   'history.why.currency': 'Google\'s prices are in {x}, not {y}',
   'history.why.split': 'Your older prices are {k} times different. Was there a split? Add it to your activity first',
   'history.why.unit': 'Its prices are 100 times yours, or the other way round',
@@ -2892,6 +2970,7 @@
   'settings.backToTheAutomaticValue': '{name}: back to the automatic value',
   'settings.tryAgain': 'Try again',
   'settings.language': 'Language',
+  'investments.addFirst': 'Add your first broker statement to see it here',
   'investments.notInThisCurrency': 'Detailed performance isn’t available in this currency yet',
   'settings.general': 'General',
   'settings.phoneOnly': 'Phone only',
@@ -2918,7 +2997,7 @@
   'settings.showTheComparisonIn': 'Show the comparison in',
   'settings.amounts': 'Amounts',
   'settings.1ManualValue': '1 manual value',
-  'settings.manualValues': '{x} manual values',
+  'settings.manualValues': '{x} manual {x|value|values}',
   'settings.resetComparisonPreferences': 'Reset comparison preferences',
   'settings.comparisonPreferencesWereReset': 'Comparison preferences were reset',
   'settings.advancedSimulationSettings': 'Advanced simulation settings',
@@ -3206,6 +3285,10 @@
   'holdings.portfolioCash': 'Portfolio cash',
   'holdings.basedOnTheTrades': 'Based on the trades',
 
+  'news.figuresChange': 'More accurate figures: net worth, returns and monthly totals can change after this update',
+  'news.ratesInOnePlace': 'One button for the exchange rates of every account, card and loan',
+  'news.openBillsOnSummary': 'Upcoming payments on Summary also show the open bills you wrote down',
+  'news.choicesKept': 'What you choose on two devices at once is kept',
   'news.aiAddsYourData': 'Give your documents to your AI, and it adds them to Arnak',
   'news.exploreScreens': 'Explore: more screens you can add to your Arnak',
   'news.moneyAssistant': 'Money assistant: ask Claude about your money',
@@ -3243,7 +3326,7 @@
   'alerts.unread2': ', {n} unread',
   'alerts.overdue': ', {x} overdue',
 
-  'subscriptions.yearlyPlansDividedBy12': 'Yearly plans divided by 12',
+  'subscriptions.yearlyPlansDividedBy12': 'What each one costs a month',
   'subscriptions.forTheSubscriptionsYouPay': 'For the subscriptions you pay',
   'subscriptions.activeSubscriptions': 'Active subscriptions',
   'subscriptions.paidFromYourCard': 'Paid from your card',
@@ -3284,13 +3367,15 @@
   'import.warn.debt': 'Cards in the Debts tab. Not the same one?',
   'data.book_balance_gap': '{n} {n|gap|gaps} between bank balances',
   'data.cash_no_rate': '{n} {n|row|rows} without an exchange rate, not counted',
+  'data.unsureTransfer': 'Investment transfer, or a purchase?',
+  'data.card_bill': '{n} paid card {n|bill|bills} without the purchases behind {n|it|them}',
   'data.cash_half': '{n} {n|row|rows} that may be your own transfers',
   'explore.notSaved': 'Not saved. Keep this page open and try again.',
   'explore.tryAgain': 'Try again',
   'explore.nothingPaid': 'No payments in these days',
   'explore.menu': 'Explore',
   'explore.title': 'Explore screens you can add to your Arnak',
-  'explore.aiTitle': '{n} more ideas to build with your own AI',
+  'explore.aiTitle': '{n} more {n|idea|ideas} to build with your own AI',
   'explore.aiIntro': 'For an AI that can work with files on your computer. A regular chat can’t build them.',
   'explore.added': 'Added',
   'explore.add': 'Add to my Arnak',
@@ -3396,6 +3481,7 @@
   'explore.type.variable': 'variable',
   'explore.type.linked': 'index-linked',
   'explore.ends': 'ends {date}',
+  'explore.ended': 'Ended {date}',
   'explore.loanExtra': 'If you pay extra',
   'explore.amount': 'Amount',
   'explore.month': 'Month',
@@ -3445,7 +3531,7 @@
     if (SOURCE) v = { source: SOURCE, ...v }; else if (words[key + '.plain'] != null) key += '.plain';
     let s = own[key] != null ? own[key] : words[key]; if (s == null) { if (!missing.has(key)) { missing.add(key); console.warn('[arnak] no text for ' + key + ' (' + lang + ')'); } s = ALL.he[key]; if (s == null) return key; }
     if (sign !== '₪' && s.includes('₪')) s = s.split('₪').join(sign);
-    return v ? s.replace(/\{(\w+)(?:\|([^|}]*)\|([^}]*))?\}/g, (all, k, one, many) => (!(k in v) ? all : one === undefined ? String(v[k]) : String(v[k]) === '1' ? one : many)) : s;
+    return v ? s.replace(/\{(\w+)(?:\|([^|}]*)\|([^}]*))?\}/g, (all, k, one, many) => (!(k in v) ? all : one === undefined ? String(v[k]) : String(v[k]).replace(/[\u2066-\u2069]/g, '') === '1' ? one : many)) : s;
   }
   /* month before day in English only where people write it so */
   const monthFirst = R.dateFormat ? R.dateFormat === 'MDY' : R.country === 'US', EN = {};
@@ -3462,9 +3548,11 @@
     return lang === 'he' ? n(d) + '.' + n(m) + (year ? '.' + y.slice(2) : '') : $d({ day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(new Date(y + '-' + m + '-' + d + 'T00:00:00Z'));
   }
   const cats = {}; for (const k in ALL.he) if (k.startsWith('cat.')) cats[k.slice(4)] = $t(k);
+  /* the bank and the broker followed in detail. Without a name in the settings: the example owner's, and only in their country */
+  const bank = () => (window.ARNAK_ME || {}).bankName || $t(R.country === 'IL' ? 'common.bankHapoalim' : 'common.myBank'), broker = () => (window.ARNAK_ME || {}).brokerName || (R.country === 'IL' ? 'Excellence' : $t('import.nameBroker'));
   /* the page's own markup: {{area.key}} in texts and attributes */
   function fill(root) {
-    const put = (s) => s.replace(/\{\{([\w.-]+)\}\}/g, (all, k) => $t(k, { broker: (window.ARNAK_ME || {}).brokerName || 'Excellence' })), w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    const put = (s) => s.replace(/\{\{([\w.-]+)\}\}/g, (all, k) => $t(k, { broker: broker() })), w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) { if (n.nodeType === 3) { if (n.data.includes('{{')) n.data = put(n.data); } else if (n.nodeName === 'SCRIPT') continue; else for (const a of n.attributes) if (a.value.includes('{{')) a.value = put(a.value); }
   }
   document.documentElement.style.setProperty('--partial', JSON.stringify($t('common.partial'))); document.documentElement.lang = lang; document.documentElement.dataset.lang = lang;
@@ -3473,7 +3561,7 @@
   window.$t = $t; window.$d = $d; window.$today = $today;
   window.ArnakText = { lang, rtl, dir: rtl ? 'rtl' : 'ltr', cats, sign, currency: R.currency, home: R.currency === 'ILS', timeZone: R.timeZone, country: R.country,
     /* how amounts and dates are written in the Sheet. An installation without a region keeps reading dates as 2026-12-31 only */
-    read: { decimal: R.decimal || '', order: R.dateFormat || (R.country === 'US' ? 'MDY' : ''), dates: SET }, short, side, fill, missing, languages: [['he', 'עברית'], ['en', 'English']],
+    read: { decimal: R.decimal || '', order: R.dateFormat || (R.country === 'US' ? 'MDY' : ''), dates: SET }, short, side, fill, bank, broker, missing, languages: [['he', 'עברית'], ['en', 'English']],
     follow() { const l = known(kept()); if (l && l !== lang) window.ArnakPlatform.restart(); },
     choose(l) { if (l === lang || !known(l)) return; window.ArnakState.set('language', l); const go = () => { if (kept() === l) window.ArnakPlatform.restart(); }; const t0 = Date.now(), wait = () => (window.ArnakState.status() === 'saving' && Date.now() - t0 < 4000 ? setTimeout(wait, 80) : go()); wait(); } };
 })();
@@ -3497,6 +3585,7 @@
     let neg = false; const w = /^([^()<>\d]*)([(<])([^()<>]*\d[^()<>]*)([)>])([^()<>\d]*)$/.exec(s);
     if (w) { if ((w[2] === '(') !== (w[4] === ')') || /\+/.test(s) || /\p{L}{4,}/u.test(w[1] + ' ' + w[5]) || (s.match(/-/g) || []).length > 1) return null; neg = true; s = (w[1] + ' ' + w[3] + ' ' + w[5]).replace('-', ' ').trim(); }
     else { s = s.replace(/\([^()\d]*\)/g, ' ').trim(); if (/[()<>[\]{}]/.test(s)) return null; }
+    s = s.replace(/(\p{L})\.(?=\d)/gu, '$1 ').replace(/[.,]?-+$/, (m) => (/[.,]/.test(m) ? '' : m)).replace(/(\p{L})-(?=\p{L})/gu, '$1 ');          // Rs.500, CHF 50.- and bi-weekly: neither a decimal point nor a minus
     s = s.replace(/[^\d.,\-+'’ /:\u00a0\u202f\u2009]/g, ' ').trim();                        // signs and names of currencies, %
     if (/^[-+]/.test(s) || /-$/.test(s)) { if (/^-|-$/.test(s)) neg = true; s = s.replace(/^[-+]|-$/g, '').trim(); }
     if (/^-/.test(s)) return null;
@@ -3550,11 +3639,36 @@
   const ACCOUNT = /broker|portfolio|\baccount\b|תיק|חשבון|ברוקר|מסחר/i;
   /* what the words mean and how they are combined: core/accounts.js */
   const he = (w) => '(?:^|[^א-ת])[ולבמה]?' + w + '(?![א-ת])', en = (w) => '(?:^|[^a-z])' + w + '(?![a-z])';
-  const SURE = new RegExp(['ישראכרט', 'isracard', 'מא?סטרקארד', 'mastercard', he('דיינרס'), en('diners club'), he('לאומי ?קארד'), en('leumi ?card'), he('כרטיסי אשראי'), he('אמריקן אקספרס'), en('american express'), en('amex'), he('פרימיום אקספרס'), en('premium express'), he('מקס איט'), en('max it'), he('ויזה כאל'), he('כאל ויזה'), en('visa cal'), en('cal visa')].join('|'), 'i');
+  const SURE = new RegExp(['ישראכרט', 'isracard', 'מא?סטרקא?רד', he('אמקס'), 'mastercard', he('דיינרס'), en('diners club'), he('לאומי ?קארד'), en('leumi ?card'), he('כרטיסי אשראי'), he('אמריקן אקספרס'), en('american express'), en('amex'), he('פרימיום אקספרס'), en('premium express'), he('מקס איט'), en('max it'), he('ויזה כאל'), he('כאל ויזה'), en('visa cal'), en('cal visa')].join('|'), 'i');
   const SHORT = /^(?:[ולבמה]?(?:כאל|מקס|ויזה|אקספרס)|cal|max|visa|express|diners)$/i, MAX = /^(?:[ולבמה]?מקס|max)$/i, MOVED = /^(?:העברה|transfer)$/i, FEE = /עמל(?:ת|ה|ות)|דמי (?:כרטיס|ניהול)|ריבית|\bfees?\b|commission|interest/i;
-  const BILLING = new RegExp('^(?:\\d+|x+\\d*|[ולבמה]?(?:' + 'חיוב|חיובי|לחיוב|חיובים|תשלום|פירעון|פרעון|כרטיס|כרטיסי|כרטיסים|אשראי|הוראת|קבע|הוק|הרשאה|חודשי|חודש|סליקה|בעמ|פיננסים|פיננסי|פיננסית|ישראל|חול|מטח|זהב|פלטינום|עסקי|בנק|לאומי|דיסקונט|פועלים|מזרחי|טפחות|בינלאומי' + ')|card|cards|credit|bill|billing|payment|payments|charge|monthly|direct|debit|finance|financial|ltd|israel|gold|platinum|business|club|standing|order)$', 'i');
+  const BILLING = new RegExp('^(?:\\d+|x+\\d*|[ולבמה]?(?:' + 'חיוב|חיובי|לחיוב|חיובים|תשלום|פירעון|פרעון|כרטיס|כרטיסי|כרטיסים|אשראי|הוראת|קבע|הוק|הרשאה|חודשי|חודש|סליקה|בעמ|פיננסים|פיננסי|פיננסית|ישראל|חול|מטח|זהב|פלטינום|עסקי|בנק|לאומי|דיסקונט|פועלים|מזרחי|טפחות|בינלאומי|פלייקארד' + ')|card|cards|credit|bill|billing|payment|payments|charge|monthly|direct|debit|finance|financial|ltd|israel|gold|platinum|business|club|standing|order)$', 'i');
+  /* a card's bill in English, as banks write it: words for a card, and after them only words that are on every bill (PLAIN), with a word for paying (PAYING). 'Card payment' with a shop's name after it is a purchase. COMPANY: a card company beside a word for paying and nothing else: 'Chase home payment' is a mortgage.
+     NOT_CARD: another kind of account, money sent to a person, or a card that isn't a credit card */
+  const PLAIN = /^(pay|paid|payments?|paymts?|pymts?|pmts?|ccpymt|crcardpmt|autopay|autopmt|e|epay|epayment|pmnt|recurring|scheduled|bills?|billpay|cards?|cardmember|credit|creditcard|debit|crd|cd|cr|cc|ach|web|ppd|tel|ref|reference|confirmation|via|faster|online|internet|electronic|thank|thanks|you|mobile|app|direct|dd|sepa|standing|order|monthly|charge|transfer|to|from|the|for|your|my|ending|ends|in|full|minimum|balance|statement|visa|master|mastercard|mc|us|usa|inc|llc|bank|company|co|services?|serv|srvc|srv|ltd|id|[x*#.\d]+)$/i;
+  const CARD_PAID = /^credit ?cards?$|\bcr ?ca?rd ?(pmt|payment)|\bcrcardpmt|\bcard ?member|\bapple ?card\b|\bbarclay ?card/i, CARD = /^(.*?)\b(credit ?cards?|credit ?crd|credit ?cd|cards?)\b(.*)$/i, PAYING = /\b(pmt|payment|pymt|paymt|ccpymt|auto ?pay|e ?pay|epayment|bill|bill ?pay|autopay|crd|card)\b/i;
+  const COMPANY = /\b(chase|citi|discover|capital ?one|synchrony|gs ?bank|wells ?fargo card|us ?bank card|(bank of america|bk of amer\w*|bofa) (visa|card|mc))\b/i, NOT_CARD = /saving|checking|deposit|invest|broker|money market|\bloan|\bln\b|mortgage|\bira\b|\b401 ?\(?k|\b360\b|zelle|venmo|\bwire\b|(debit|gift|greeting|library|id|sim|bus|green|business|oyster|kav|transit|metro|travel|phone|loyalty|member|membership|birthday|christmas|score|report|key|memory|graphics|video|sd|post|playing|trading|pokemon|sports?|check|atm|ebt|charge) ?cards?\b|^(payment to )?cards? (id|direct|\d+ payment)\b|visa (debit|direct)|\b(with|by|using|purchase|withdrawal|cash) .*\bcards?\b|הלווא|קני[יה]|משיכ|רכיש/i;
+  /* AUTO: written only by the bank for a bill, so whatever stands after it is the name of the owner or a reference. PRODUCT: names of cards. OTHER: the same company's loans, homes and shops. ISSUER: companies that only have cards, and shops' cards */
+  const AUTO = /\b(autopay|epay)\b|\bdes: ?(web |mobile |online |ach |auto )?(pmt|payment|pymt|epay|autopay|crcardpmt|creditcard|bill)|\bcrcardpmt|\bcard online\b/i, CREDIT = /\b(credit ?cards?|credit ?crd|cr ?card)\b|\b(to|payment) crd x*\d{4}\b/i, PAY = /\b(pmt|payment|pymt|paymt|autopay|epay|bill|billpay)\b/i, PRODUCT = /\b(freedom( unlimited| flex)?|sapphire( preferred| reserve)?|slate( edge)?|quicksilver|venture( x)?|savor(one)?|double cash|custom cash|platinum|visa signature|signature|rewards|cash ?back)\b/gi;
+  const OTHER = /\bauto\b|\bcar\b|carpay|\bhome\b|house|\brent|manor|student|personal|\bbike|\bfield\b|energy|magazine|\bcafe|travel|theatre|reader|processing|surcharge|annual|advance|\bfinanc|\bmtge?\b|\bheloc\b|\bhoa\b|\blease|parking|storage|health|\batm\b|withdrawal|purchase|insurance|yoga|\bcar care\b/i, ISSUER = /\bsyncb\b|\bsyf (paymnt|pymt|pmt|payment)|\bcomenity\b.*\b(pymt|pmt|payment|pay)\b|\bcc (pymt|pmt|payment|dd)( [\dx]+)*$|\bbank cc$|\b(bank|santander) cards( dd)?$|^(mbna|newday|vanquis)( ltd| limited| bank)?( [\dx]+)*$|\bwells fargo\b.*\bvisa( [\dx]+)?$/i;
+  const HE_CARD = /(?:^|[^א-ת])[ולה]?כרטיסי? ?אשראי(?![א-ת])/, HE_PAID = /(?:^|[^א-ת])(?:חיוב|תשלום|פירעון|פרעון) ל?כרטיס(?![א-ת])(.*)$/;
+  /* words beside a broker's name on a bank line: for a transfer, of a broker only, of any payment, of any bank line (they say nothing by themselves), and of other businesses with such a name */
+  const SENT = /^(transfer|transferred|wire|ל?ה?העברה|העברת|העברות|העברתי|העב|הועבר)$/i, BROKER = /^(invest\w*|broker\w*|nessuah?|securities|portfolio|trading|trade|ה?נשואה|ה?בורסה|ל?השתלמות|ל?גמל|ל?פנסיה|ניירות|ניע|טרייד|מסחר|קרנות|קרן|נאמנות|בטוחות|[לב]?תיק|ל?תיקים)$/i,
+    PAID = /^(to|payment|pmt|paid|pay|bill|billpay|order|account|acct|acc|ltd|limited|inc|llc|deposit|deposits|funds?|funding|ach|eft|sepa|bacs|fps|faster|zelle|dd|autopay|savings?|ל?חשבון|הוק|הוראת|הוראה|קבע|קבועה|הרשאה|בעמ|מסב|זהב|תשלום|כסף|כספים|הפקדה|הפקדת|הפקדתי|פקדון|השקעות|חיוב|זיכוי)$/i,
+    LINE = /^(from|the|for|of|a|c|standing|so|bank|online|internet|web|no|ref|reference|monthly|automatic|recurring|scheduled|israel|ils|nis|usd|eur|gbp|jan\w*|feb\w*|mar(ch)?|apr\w*|may|june?|july?|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*|באינטרנט|אינטרנט|באפליקציה|מספר|מס|אסמכתא|בנק|בנקאית|ל?חודש|חודשי|חודשית|בית|שרותי|שירותי|שוק|ההון)$/i;
+  const SHOP = /^([הבל]?(ספא|מספר[הת]|מלון|מלונות|מרפא[הת]|קליניק[הת]|מסעד[הת]|קפה|חנות|יופי|ביוטי|קוסמטיקה|שיניים|אופטיקה|אופטיק|ניקיון|רהיטים|מכון|מכללה|מכללת|ספר|גן|גני|מעון|צהרון|אולם|אולמי|אירועים|מוסך|מוטורס|קייטרינג|הסעות|נדלן|עיצוב|שיער)|spa|hotels?|resorts?|salon|clinic|dental|beauty|hair|school|academy|tutoring|restaurant|coffee|cafe|shop|store|show|clean\w*|punta|cancun|playa|cruises?|gym|fitness|car|auto|learning|medical)$/i;
+  /* in the note of such a line: it was a purchase. And where the name of the broker's branch begins */
+  const BOUGHT = /^(spending|spent|purchases?|bought|ה?הוצא(ה|ות)|ה?קני(י?ה|ות)|ה?רכיש(ה|ות))$/i, NOT = /^(not|לא|אינה|אינו|איננה|איננו)$/i, BRANCH = /(?:^|\s)(?:סניף|branch|רמת.גן|גן העיר)(?=\s|$)(.*(אקסלנס|excellence))?.*/;
+  /* words of the owner's own accounts on a bank line: savings, a broker, 'my'. AGENT: a broker of homes or insurance, a deposit for a flat, a fee */
+  const SAVE = /^([לב]?ה?(חיסכון|חסכון|חסכונות|פיקדון|פקדון)|savings?|sav)$/i, SHARES = /^(broker|brokers|brokerage|investments?|investing|portfolio|securities|trading|[לב]?ה?(ברוקר|ברוקראז|השקעות|מסחר))$/i, MY = /^(own|my|our|xfer|tfr|[לב]?ה?תיק|שלי|עצמית)$/i;
+  const TO = / ל(?=[א-ת])/g;          // 'to' as one letter at the beginning of a Hebrew word
+  const OWN = /internal transfer|\bown accounts?\b|between (my |own |your )?accounts|העברה עצמית|בין חשבונות/i;
+  /* on such a line these say nothing about whose account it is: how it was sent, and what a savings account is called. HOUSES: big banks and brokers. FIRM: a company, so perhaps not the owner. CODE: a reference number */
+  const EXTRA = /^(banking|confirmation|conf|transactions?|trans|trx|ending|ends|in|joint|high|yield|emergency|individual|taxable|main|daily|via|mobile|app|instant|between|and|יומי|יומית|שקלי|משותף|אישי|מעוש|מהעוש|מחשבון|מהחשבון|מועד|קצר|ארוך|טווח)$/i, HOUSES = /^(chase|ally|citi|citibank|marcus|discover|schwab|fidelity|vanguard|hsbc|barclays|לאומי|פועלים|הפועלים|דיסקונט|מזרחי|טפחות)$/i, TWO_WORDS = /\b(capital one|wells fargo)\b/g, FIRM = /^(ltd|limited|inc|llc|llp|plc|corp|company|בעמ)$/i, CODE = /\b(ref|reference|confirmation|conf|transaction) (?=[a-z]*\d)[a-z\d]+\b/g;
+  const AGENT = /real estate|realt|\bhomes?\b|\bhouse|\brent|mortgage|insur|\bfees?\b|commission|customs|freight|\bcar\b|\bloan|\btax(es)?\b|tuition|\bvet\b|נדלן|נדל ן|תיווך|מתווך|ביטוח|משכנתא|שכירות|שכר דירה|דירה|עמל(ת|ה|ות)|דמי |מכס/i;
   /* names the Watchlist tab is written with. They are stored in the Sheet and in saved choices, so they stay as they are; the screen shows them translated */
   const WATCH = { list: 'ראשית', stocks: 'מניות', funds: 'קרנות', indices: 'מדדים' };
-  const API = { PENSION, BANK, INVEST, ACCOUNT, SURE, SHORT, MAX, MOVED, FEE, BILLING, WATCH };
+  /* one part of a purchase paid in instalments, as card companies write it: 'תשלום 2 מתוך 10', 'installment 2 of 10' */
+  const INSTALMENT = /(תשלום|instal?lment|payment|part)\s*(no\.?\s*)?\d{1,2}\s*(מתוך|מ-|of|\/)\s*\d{1,3}/i;
+  const API = { INSTALMENT, PENSION, BANK, INVEST, ACCOUNT, SURE, SHORT, MAX, MOVED, FEE, BILLING, CARD_PAID, CARD, PLAIN, HE_CARD, HE_PAID, COMPANY, PAYING, NOT_CARD, AUTO, CREDIT, PAY, PRODUCT, OTHER, ISSUER, SENT, BROKER, PAID, LINE, SHOP, BOUGHT, NOT, BRANCH, SAVE, SHARES, AGENT, MY, OWN, TO, EXTRA, HOUSES, TWO_WORDS, FIRM, CODE, WATCH };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ArnakRules = API;
 })(typeof window !== 'undefined' ? window : globalThis);

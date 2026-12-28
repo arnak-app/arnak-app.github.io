@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const BLUE = '79,163,255', MAX = 4, MIN = 2, HOME = 'summary';
-  const perMonth = (id) => (one, ils) => { const s = one(id); return s ? $t('menu.aMonth', { amount: ils(s.per_month) }) : ''; };
+  const perMonth = (id) => (one, ils) => { const s = one(id); return s ? $t('menu.aMonth', { amount: ils(s.per_month) }) + (s.missing && s.per_month != null ? ' · ' + $t('common.partial') : '') : ''; };
   /* group: main | fixed · phone: tab | more | off · optional: not shown anywhere until the user turns it on · needs: the data it reads */
   const LIST = [
     { id: 'summary', icon: '<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>', name: $t('common.summary'), group: 'main', phone: 'tab', glow: '238,95,30', needs: ['transactions', 'income', 'bank', 'investments'] },
@@ -14,7 +14,7 @@
     { id: 'globe', icon: '<circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"></path>', name: $t('common.map'), group: 'main', phone: 'off', needs: ['transactions'] },
     { id: 'subs', icon: '<path d="M4 9h13l-3-3M20 15H7l3 3"></path>', name: $t('common.subscriptions'), group: 'fixed', phone: 'more', needs: ['subscriptions'], value: perMonth('subs_summary') },
     { id: 'ins', icon: '<path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z"></path>', name: $t('common.insurance'), group: 'fixed', phone: 'more', needs: ['insurance'], value: perMonth('ins_summary') },
-    { id: 'pension', icon: '<path d="M5 10.5 12 5l7 5.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"></path><path d="M10 20.5V15h4v5.5"></path>', name: $t('common.pension'), group: 'fixed', phone: 'more', needs: ['investments', 'pension_history'], value: (one, ils) => { const s = one('pension_sum'); return s ? ils(s.total) : ''; } },
+    { id: 'pension', icon: '<path d="M5 10.5 12 5l7 5.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19z"></path><path d="M10 20.5V15h4v5.5"></path>', name: $t('common.pension'), group: 'fixed', phone: 'more', needs: ['investments', 'pension_history'], value: (one, ils) => { const s = one('pension_sum'); return s ? ils(s.total) + (s.missing && s.total != null ? ' · ' + $t('common.partial') : '') : ''; } },
     /* screens that are off until the owner adds them in Explore (app/explore/) */
     { id: 'x-household', icon: '<path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-6h4v6"></path>', name: $t('explore.household'), group: 'main', phone: 'more', glow: '124,108,240', needs: ['transactions', 'income', 'bank'], optional: true, own: true },
     { id: 'x-goal', icon: '<circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><path d="M12 12h.01"></path>', name: $t('explore.goal'), group: 'main', phone: 'more', glow: '61,214,140', needs: [], optional: true, own: true },
