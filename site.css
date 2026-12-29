@@ -166,6 +166,10 @@ footer a{white-space:nowrap}
 @media(max-width:699px){.ba-foot{flex-wrap:wrap}.ba-foot .tag{order:3}}
 .own ul{list-style:none;padding:0}
 @media(min-width:1585px){footer.r{padding-left:calc(50vw - 720px);padding-right:calc(50vw - 720px)}}
-/* Explore, the fourth tab, has no request beside it: the picture takes the whole width */
-.idea.wide{grid-template-columns:minmax(0,1fr)}
-@media(max-width:699px){.xbar .tabs.line{font-size:clamp(13.5px,3.75vw,16px)}} /* all four fit on a phone */
+/* Explore, the first tab: white, so that it stands out. Its panel has the same measures as the other three */
+.tabs .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:11px;background:var(--ink);color:#1d1226!important;font-weight:600;transition:background .25s,box-shadow .25s}.tabs .pill[aria-selected=true]{box-shadow:0 0 0 2px #17101d,0 0 0 4px var(--leather)}.pill .i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.tabs .pill:hover{background:#e7d3f7}}
+.xbar .tabs{align-items:center;padding-block:5px;margin-block:-5px;padding-inline-start:4px;margin-inline-start:-4px}
+.own4 h4{display:flex;align-items:center;gap:10px;color:#dcc6ee;font:600 16px/1.4 inherit;font-family:inherit;margin:0 0 10px}
+@media(max-width:699px){.xbar .tabs.line{font-size:clamp(13px,3.7vw,16px);gap:7px}.tabs .pill{padding:0 9px}.pill .i{display:none}} /* all four fit on a phone */
+@media(min-width:1000px) and (max-width:1199px){.idea{align-items:start}} /* the window stays where it is on every tab */
