@@ -68,7 +68,9 @@
   /* tabs: arrows move between them, in the reading direction */
   const tabs = (list, pick) => list.forEach((t, i) => { t.tabIndex = i ? -1 : 0; const go = (x) => { list.forEach((y) => { y.setAttribute('aria-selected', String(x === y)); y.tabIndex = x === y ? 0 : -1; }); const l = x.parentElement; if (l.scrollWidth > l.clientWidth) { const a = l.getBoundingClientRect(), b = x.getBoundingClientRect(); l.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: calm ? 'auto' : 'smooth' }); } pick(x); };
     t.onclick = () => go(t); t.onkeydown = (e) => { const d = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key], n = e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1] : d && list[(i + d + list.length) % list.length]; if (!n) return; e.preventDefault(); n.focus(); go(n); }; });
-  tabs($$('.ideas [role=tab]'), (x) => $$('.idea').forEach((p) => p.toggleAttribute('data-off', p.getAttribute('aria-labelledby') !== x.id)));
+  /* Explore is a part of Arnak, so there the label says only that the figures are invented */
+  const tag = $('.xbar .tag'), made = tag.textContent;
+  tabs($$('.ideas [role=tab]'), (x) => { tag.textContent = x.dataset.label || made; $$('.idea').forEach((p) => p.toggleAttribute('data-off', p.getAttribute('aria-labelledby') !== x.id)); });
   const view = $('#view'), vb = $('.livebox', view), vi = $('img', view), alt = $('[data-alt]').dataset.alt, vt = $$('[data-view]'); let turn = 0;
   const named = (t) => { view.setAttribute('aria-labelledby', t.id); };
   tabs(vt, async (t) => {

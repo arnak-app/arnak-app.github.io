@@ -166,6 +166,6 @@ footer a{white-space:nowrap}
 @media(max-width:699px){.ba-foot{flex-wrap:wrap}.ba-foot .tag{order:3}}
 .own ul{list-style:none;padding:0}
 @media(min-width:1585px){footer.r{padding-left:calc(50vw - 720px);padding-right:calc(50vw - 720px)}}
-/* "Then add what's missing" and the button that opens Explore in the live app */
-.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 28px}.xhead .b{flex:none}.xhead .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:699px){.xhead .b{width:100%}}
+/* Explore, the fourth tab, has no request beside it: the picture takes the whole width */
+.idea.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:699px){.xbar .tabs.line{font-size:clamp(13.5px,3.75vw,16px)}} /* all four fit on a phone */
